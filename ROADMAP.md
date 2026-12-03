@@ -1,67 +1,31 @@
-# Project milestones
+# Roadmap and milestone gates
 
-Proposed work packages; unchecked items are planned, not completed. Dates and round targets are subject to team and organizer confirmation.
+Proposed as of 4 December 2026. All gates remain open until evidence and team review. Round 1 target submission: 5 December 2026, 11:59 PM Qatar time (participant handbook; verify organizer updates). Future dates are planning targets.
 
-## M01 — Evidence and scope
+| Work package | Existing issue | Deliverables | Gate |
+|---|---|---|---|
+| M01 Evidence and scope | #1 | Tamween data, mentor feedback, scope decision | Before implementation freeze |
+| M02 Digital twin & simulator | #2 | Dynamic state model, reproducible scenarios, conservation tests | Round 1 |
+| M03 Recovery optimization | #3 | Exact solver, portfolio selection, fair baselines and metrics | Round 1 |
+| M04 ThermoReserve | #4 | Storage and expiry assumptions first; thermal extension later | Pilot / Round 2 |
+| M05 Adaptive dashboard | #5 | Scenario controls, result interface and human approval | Round 1 |
+| M06 Submission | #6 | Deck ≤8 slides, proof of concept or storyboard, video ≤2 min, sharing checks | Dec 5 |
+| M07 Validation and pilot | #7 | Held-out scenarios, sensitivity, operational partner validation | Round 2/3 |
+| M08 Research and commercialization | #8 | Literature benchmark, algorithm study, customer validation, GCC extension | Future |
 
-**Target:** Round 1 • Dec 3–5, 2026
+## Round 1 release gate
 
-- [ ] Confirm buyer/distributor pilot and user needs
-- [ ] Document trade and nutrition data provenance
-- [ ] Define hypothetical geopolitical disruption scenarios and assumptions
+- [ ] Mentor validates or refines the problem and scope.
+- [ ] Traceable public data and labeled synthetic operational assumptions.
+- [ ] Working simulated inventory and scenario controls.
+- [ ] Joint solver and equal-budget fixed/greedy comparisons, if feasible; otherwise show honest prototype limits.
+- [ ] Dashboard linked to outputs or visibly labeled mockup.
+- [ ] Test conservation, feasibility, nonanticipativity and explainability.
+- [ ] Report limitations and avoid unverified novelty/performance claims.
+- [ ] Team reviews deck, proof of concept, video and access permissions.
 
-## M02 — Digital twin and scenario simulator
+## Subsequent gates
 
-**Target:** Round 1 prototype
+Round 2: working integrated prototype, richer validation and practical constraints. Round 3: operational pilot if a partner agrees and data access is authorized. Long-term: wider nutrition, refrigeration energy, advanced risk intelligence, GCC cooperation and research publication.
 
-- [ ] Model inventory, demand, procurement and delivery lead times
-- [ ] Implement scenario inputs and inventory conservation tests
-- [ ] Separate synthetic operational data from public observations
-
-## M03 — Recovery optimization core
-
-**Target:** Round 1 prototype
-
-- [ ] Implement robust portfolio selection using SciPy/HiGHS
-- [ ] Compare fixed, greedy and jointly selected portfolios at equal total budget
-- [ ] Validate feasibility and nonanticipativity
-
-## M04 — ThermoReserve
-
-**Target:** Round 2 target
-
-- [ ] Model ambient, chilled and frozen storage capacity
-- [ ] Add shelf life, energy and cost constraints
-- [ ] Validate temperature and food safety assumptions with specialists
-
-## M05 — Adaptive decision dashboard
-
-**Target:** Round 1 mockup; Round 2 working prototype
-
-- [ ] Build scenario controls and continuity/cost charts
-- [ ] Present recommended actions and assumptions
-- [ ] Implement rolling-horizon updates and human approval
-
-## M06 — Hackathon submission
-
-**Target:** Target Dec 5, 2026
-
-- [ ] Prepare deck, proof of concept and short video
-- [ ] Review judging criteria and check sharing permissions
-- [ ] Obtain team sign-off before submission
-
-## M07 — Validation and pilot
-
-**Target:** Round 2/3 target
-
-- [ ] Test held-out scenarios, sensitivity and runtime
-- [ ] Validate against operational partner data if available
-- [ ] Evaluate voluntary GCC cooperation with participant safeguards
-
-## M08 — Research and commercialization
-
-**Target:** Future
-
-- [ ] Systematic novelty review and benchmark comparison
-- [ ] Evaluate continuity–complexity frontier and complementarity heuristic
-- [ ] Validate business model and plan research publication
+See [issues](https://github.com/othmanayari049-wq/ZAD-ALKHALEEJ/issues), [implementation](docs/IMPLEMENTATION.md) and [strategy](docs/STRATEGY.md).
