@@ -45,3 +45,6 @@ Observe → Update twin → Simulate → Optimize → Verify → Approve → Eva
 
 ## 7. Evidence state and next steps
 Documentation consolidated; earlier narrow synthetic proof reported (one commodity, one period, three fictional businesses, four scenarios); no operational claims or full application implementation. Future work: five-product age-structured multi-period engine, scenario optimization, protected transfers, CGPO evaluation, Pareto and sensitivity, independent MATLAB checks, integrated dashboard, customer evidence, academic report and eight-slide/two-minute pitch. See [roadmap](../ROADMAP.md). No software created by this document revision.
+
+## Final decisions supplement
+See [FINAL_DECISIONS](FINAL_DECISIONS.md), [QATAR_ECOSYSTEM](QATAR_ECOSYSTEM.md), [MARKET_EVIDENCE](MARKET_EVIDENCE.md), [COMPETITIVE_ADVANTAGE](COMPETITIVE_ADVANTAGE.md), [MATHEMATICAL_PROTOCOL](MATHEMATICAL_PROTOCOL.md) and [EXECUTION_PLAN](EXECUTION_PLAN.md). Team scope/framework alignment reported by owner; exact SKU and real operational data remain open.

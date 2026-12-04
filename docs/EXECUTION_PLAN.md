@@ -1,0 +1,21 @@
+# Execution plan — next step after framework freeze
+No software is created in this documentation revision. Prioritize evidence and core solver, not dashboard decoration. Storytelling/presentation responsibilities are deferred to the team's later coordination.
+
+| Gate | Work and deliverable | Acceptance |
+|---|---|---|
+| G0 | Consolidate master decisions, evidence and protocol | Current commit and issue tracker |
+| G1 **NEXT** | Reproducible five-commodity synthetic instance and data contract: 3 firms, daily demand/stock by SKU, arrivals, prices/costs, storage/expiry, service floors, transfer rights, budget, planning/held-out scenarios, seed | Units consistent, every assumption explicit, no national data inferred, peer-reviewed constraints |
+| G2 | Minimal exact LP/MILP: conservation, procurement, lead times, shortages, expiry; independent no-sharing B1 | Hand-solvable tests, solver status, independent feasibility check |
+| G3 | Ni'mah and risk-aware adaptive joint model: protected fixed vs conditional release, budget/participation, CVaR and Pareto | Same information/resources; donor protections and trade-off verified |
+| G4 | Extend age structure, rolling horizon and candidate CGPO search | Exact baselines, runtime/gap and fail-safe checks |
+| G5 | Scientific comparisons, ablation, sensitivity, held-out evaluation and independent MATLAB reduced model | Reproducible outputs, no constraint violations in accepted plans, limitations documented |
+| G6 | Application/PoC using actual solver outputs if ready; otherwise honest allowed storyboard | No fabricated outputs; user can see recommendation and rationale |
+| G7 | Technical report and business validation | Cited evidence, results/limitations, customer hypothesis and pilot plan |
+| G8 | Eight slides, <=2-minute video and submission | Handbook requirements and access checked |
+
+G1 and G2 are prerequisites for credible five-food results. Run Python data/solver/tests first in later implementation; MATLAB independent validation next, then application. Do not spend deadline time on GNN, DRO, blockchain or large-scale CGPO if basic model and submission are unfinished. Prior narrow proof remains historical, not full five-food evidence.
+
+## Deadline risk
+Round 1 deadline per handbook: 5 Dec 2026 11:59 PM Qatar time (confirm organizer updates). The full research plan is not a prerequisite for the required proof of concept; use a truthful storyboard/wireframe if full working system is not ready. Reserve time to prepare mandatory submission materials even if experiments are incomplete. Do not claim tomorrow's full implementation is guaranteed. No video, deck, dashboard or new experiments made in this commit.
+
+Parallel work: data/engineering define G1 and G2; commercial lead validates buyers and evidence; domain teammate reviews food safety/logistics and cooperation rules. Team confirms owners. No private data or external outreach without consent.

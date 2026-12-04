@@ -28,3 +28,6 @@ Food is ni'mah, a blessing. Every grain represents labor, water, energy and reso
 
 ## Pilot and growth
 One company first, independently validated planning and integration; then willing partners with legally reviewed Ni'mah terms, traceability and service protections; then more product/location coverage only after validation; GCC later. Pricing, market size, ROI, customer interest and contracts pending. No promise of retail affordability unless measured.
+
+## Final positioning update (4 Dec 2026)
+See [market evidence](MARKET_EVIDENCE.md), [Qatar ecosystem](QATAR_ECOSYSTEM.md) and [competitive advantage](COMPETITIVE_ADVANTAGE.md). Single-company entry first, then voluntary protected cooperation. Potential interview example: Qatar Flour Mills; no partnership. Retain name for competition; commercial trademark/name check required due to existing Zad Holding. Exact milk SKU and market validation pending.

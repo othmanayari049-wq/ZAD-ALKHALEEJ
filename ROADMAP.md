@@ -50,3 +50,6 @@ Do not delay required deliverables for optional technologies. Current request do
 
 ## Future stages
 Round 2 (Jan 21–24 2027 per earlier handbook plan, verify updates): integrated prototype, practical constraints, broader tests. Round 3 (March TBC): real authorized pilot if partner agrees. Later finale (April TBC) and commercialization. Long-term calibrated DFL/DRO/GNN, scalable decomposition, optional permissioned audit if justified, regional voluntary Ni'mah and broader commodities only if explicitly approved. No chicken or frozen scope currently. 
+
+## Latest decision gate — 4 December
+Team alignment and five-food scope confirmed by project owner. [Final decisions](docs/FINAL_DECISIONS.md), [market evidence](docs/MARKET_EVIDENCE.md), [Qatar ecosystem](docs/QATAR_ECOSYSTEM.md), [mathematical protocol](docs/MATHEMATICAL_PROTOCOL.md), and [execution plan](docs/EXECUTION_PLAN.md) now govern next work. G1: freeze reproducible synthetic five-food dataset and scenario inputs; then exact baseline solver and feasibility tests. Presentation/storytelling deferred to separate coordination, but protect submission deadline. No new software in this commit.

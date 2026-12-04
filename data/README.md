@@ -15,3 +15,6 @@ MOCI published Tamween packs: rice 40 kg/bag, sugar 25 kg/bag, oil 12 L, milk 96
 
 ## Data sources and provenance
 Official Qatar GCO/MOCI/QNA, UN Comtrade, World Bank WITS, FAOSTAT; FoodData Central and FoodKeeper as supplementary references, verify product labels/local requirements. National imports are not company orders or Tamween-specific quantities. Distinguish kg, L, packs, cans, gross/net, product variants. Mark source, date, year, HS code, unit, method, limitations and origin (observed/synthetic/assumption). No mixing units. Actual commercial stocks, demand, lead times, capacities and cost not obtained. Leave unknown observations unknown and synthetic inputs explicit. No confidential operational data.
+
+## Next data gate
+See [market evidence](../docs/MARKET_EVIDENCE.md) for sourced 2024 trade context; these figures must not be used as actual company demand or UHT-specific imports. The next deliverable is a reproducible synthetic five-commodity instance with explicit units, seed, assumptions, supplier/demand scenarios and protected transfer conditions. See [execution plan](../docs/EXECUTION_PLAN.md).

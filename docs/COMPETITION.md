@@ -28,3 +28,6 @@ See [research](RESEARCH.md) for closest methods. Digital twins, inventory poolin
 - Academic novelty narrow; compare strong exact, robust and adaptive baselines, not only simple reorder rules.
 - No real company data or customer confirmation; obtain authorized anonymized records and interviews.
 - Pooling may fail when disruption is market-wide or donors lack surplus; report limitation.
+
+## Final ecosystem comparison
+See [Qatar ecosystem](QATAR_ECOSYSTEM.md), [competitive advantage](COMPETITIVE_ADVANTAGE.md) and [market evidence](MARKET_EVIDENCE.md). Government monitoring and scenario capabilities acknowledged; no proprietary absence claim.

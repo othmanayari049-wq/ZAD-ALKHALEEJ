@@ -33,3 +33,6 @@ Versioned data/schema/config, code commit, solver version, seeds, assumptions, o
 
 ## Expected failure modes
 Correlated shortages, excessive protection preventing transfers, poor forecast calibration, high transport/handling costs, expiry during transit, insufficient data, optimizer slow/infeasible, participation refusal. Report these as useful findings, not hide them.
+
+## Selected final protocol
+Use [MATHEMATICAL_PROTOCOL](MATHEMATICAL_PROTOCOL.md) for method selection and test gates, [EXECUTION_PLAN](EXECUTION_PLAN.md) for implementation order. Prior proof not a five-food result. No new tests executed in this update.

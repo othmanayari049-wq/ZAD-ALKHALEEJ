@@ -8,7 +8,11 @@
 
 ZAD is a proposed Qatar-first enterprise decision-support platform for food importers, wholesalers and distributors. It determines how businesses should purchase, reserve, share and allocate food under uncertain deliveries, demand and prices, with protected business interests and human authorization.
 
-**Frozen application scope: five commodities** — rice (الأرز), sugar (السكر), cooking oil (زيت الطعام), wheat flour (دقيق القمح), milk (الحليب). Initial milk modeling assumption: unopened shelf-stable long-life milk; the team must confirm SKU/pack/units. Tamween evaporated milk is a distinct optional use case, not a substitute for all milk. No poultry, frozen foods, unrelated produce, or complete nutritional-diet claim.
+**Frozen application scope: five commodities** — rice (الأرز), sugar (السكر), cooking oil (زيت الطعام), wheat flour (دقيق القمح), milk (الحليب). Initial milk modeling assumption: unopened shelf-stable long-life milk; milk scope confirmed by project owner; exact operational SKU/pack/units remain to be specified. Tamween evaporated milk is a distinct optional use case, not a substitute for all milk. No poultry, frozen foods, unrelated produce, or complete nutritional-diet claim.
+
+## Final decisions and next step
+
+The owner reports team alignment. Read [Final Decisions](docs/FINAL_DECISIONS.md), [Qatar Ecosystem](docs/QATAR_ECOSYSTEM.md), [Market Evidence](docs/MARKET_EVIDENCE.md), [Competitive Advantage](docs/COMPETITIVE_ADVANTAGE.md), [Mathematical Protocol](docs/MATHEMATICAL_PROTOCOL.md) and [Execution Plan](docs/EXECUTION_PLAN.md). **Next: G1 reproducible five-commodity synthetic data and scenario specification, then G2 exact baseline solver.** No software added in this revision.
 
 ## Read in this order
 
