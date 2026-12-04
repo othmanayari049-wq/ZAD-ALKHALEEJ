@@ -1,0 +1,6 @@
+PASS lead time and shortage: objective 20.000000 QAR
+PASS expiry and FEFO: objective 2.200000 QAR
+PASS cash budget: objective 56.000000 QAR
+PASS nonanticipative first-stage order: objective 20.000000 QAR
+PASS terminal soft target: objective 8.000000 QAR
+5/5 hand-derived cases passed

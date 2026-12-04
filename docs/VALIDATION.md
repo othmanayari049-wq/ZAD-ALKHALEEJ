@@ -36,3 +36,6 @@ Correlated shortages, excessive protection preventing transfers, poor forecast c
 
 ## Selected final protocol
 Use [MATHEMATICAL_PROTOCOL](MATHEMATICAL_PROTOCOL.md) for method selection and test gates, [EXECUTION_PLAN](EXECUTION_PLAN.md) for implementation order. Prior proof not a five-food result. No new tests executed in this update.
+
+## G2 actual verification
+[Results](../g2/results/SUMMARY.md) and [tests](../g2/test_log.txt): 12 planning paths, 274 observation nodes, 3/3 solver optimal status, independent batch/pipeline and financial replay. 5/5 hand-checks, 8/8 offline stress diagnostics, separate hard terminal sensitivity. No Ni'mah comparison, held-out online test or MATLAB validation yet.

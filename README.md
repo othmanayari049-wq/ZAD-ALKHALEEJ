@@ -55,3 +55,6 @@ flowchart TD
 **Status:** This update is documentation only. Full software, trained AI, operational integration, dashboard, MATLAB verification, paper, video and pitch remain planned. Earlier synthetic Python proof was reported in the project conversation; no source code or proof artifact added by this update. No real Qatar stock estimates, customers, performance, partnerships, global novelty or regulatory approval are claimed.
 
 **One source of truth:** The master framework supersedes previous four/seven-commodity proposals. Archived documents and earlier SVGs are retained for history and may show outdated scope. No authorized government stock or confidential commercial records are assumed available.
+
+## G2 executed baseline
+[Python model and reproduction](g2/README.md) · [G2 completion](docs/G2_BASELINE_COMPLETION.md) · [Numerical result snapshot](g2/results/SUMMARY.md). G2 synthetic planning-tree baseline and hard-terminal sensitivity passed; all 5 hand-derived tests and 8 offline stress paths passed. **Next: G3 protected Ni'mah and matched risk-aware optimization.** No held-out online evaluation or MATLAB yet.

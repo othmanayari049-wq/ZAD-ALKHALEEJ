@@ -37,3 +37,6 @@ Match information, constraints (except explicit ablated mechanism), initial stat
 
 ## Canonical G1 data
 Use [data/g1](../data/g1/README.md) and [data contract](../data/g1/DATA_CONTRACT.md). Fixed 12 planning, 400 separate held-out and 8 stress scenarios. Freeze policy before held-out evaluation. Shared supplier capacity must be enforced fairly across independent and cooperative baselines; independent benchmark may need predefined quotas or an exogenous allocation mechanism, not three independent claims on the same stock. G1 validates input structure, not solver outcomes.
+
+## Executed B1 reference
+See [G2 completion](G2_BASELINE_COMPLETION.md) and [results](../g2/results/SUMMARY.md). Fixed supplier quotas proportional to reference demand. Soft terminal original target is missed (penalty too low), separate hard target solved; G3 comparisons must use matching variant and fixed quota/knowledge, and matched no-sharing CVaR objective if testing risk. Stress paths are offline oracle diagnostics, not held-out operational evaluation.

@@ -56,3 +56,6 @@ Team alignment and five-food scope confirmed by project owner. [Final decisions]
 
 ## G1 gate update
 Synthetic data and scenario engineering generated and structurally audited (see [G1 completion](docs/G1_DATA_COMPLETION.md)). Next G2 exact baseline solver and independent mathematical verification. Team/domain review of inputs remains open. No solver or dashboard built.
+
+## G2 completed at synthetic planning-model level
+Implemented/solved and independently replayed both terminal variants of the five-commodity no-sharing stochastic baseline, plus five reduced fixtures and eight offline stress paths. [G2 completion](docs/G2_BASELINE_COMPLETION.md). G3 protected cooperation and matched risk-aware baseline next. No full engine or deployment claim.

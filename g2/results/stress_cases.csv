@@ -1,0 +1,9 @@
+scenario,description,modeled_cost_qar,cash_qar,mean_daily_ebci_pct,worst_daily_ebci_pct,all_three_solver_optimal,replay_violations
+S01,Deterministic normal,143179.536000,129459.650000,100,100,true,0
+S02,Market-wide scarcity,387899.743000,57210.065000,16.615294,0,true,0
+S03,Localized access disruption,204960.621092,177631.211044,79.031232,11.698321,true,0
+S04,Strong demand surge,408823.763581,312917.394604,64.123500,0,true,0
+S05,No new supply,396104.574000,0,10.145833,0,true,0
+S06,Transfers unavailable,200417.967967,171697.017434,88.060758,0,true,0
+S07,Zero new cash,333140.919000,0,11.743590,0,true,0
+S08,Near-expiry initial batch,142144.060867,128061.999428,100,100,true,0
