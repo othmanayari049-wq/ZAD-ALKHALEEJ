@@ -1,0 +1,48 @@
+{
+  "version": "G4-MPC-1.0",
+  "scope": "synthetic development freeze; not operational validation",
+  "lookahead_days": 14,
+  "forecast": "current observed demand, quotes and access persist",
+  "policy": [
+    "no_share",
+    "cooperative",
+    "guarded"
+  ],
+  "transfer_rule": "today only, long-life, own service first, end reserve, same quotas",
+  "primary_holdout_comparison": "guarded vs no_share; cooperative diagnostic",
+  "terminal": "original G1 soft target; terminal sensitivity deferred",
+  "cgpo": "benchmark only; greedy or exact preferred at K<=3",
+  "evaluation": "400 evaluation paths, paired identical exogenous draws; no tuning after reading outcomes. Report all outcomes, failure/fallback, economic, CVaR90, EBCI, per-company service/settlement and bootstrap paired differences.",
+  "holdout_read_by_g4": false,
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "sha256": {
+    "g4/controller.py": "ef2b53c5f3b1c46d77fd5808c05e8b12a574bc302b462c7bfa2eec421a348125",
+    "g4/cgpo.py": "3acb6849047d50f4a08676d9d2be742202902f87900753405ffdc98f5f4472f1",
+    "g4/development.py": "fa4f2084593bb59bef4742841ffb433b0813fc85852a9103996ccf3590cd01a6",
+    "g4/test_g4.py": "01bd160699e363cd74b838f940e9087ac10688559049ba19efd817d070eb9d50",
+    "g4/freeze.py": "5de7dde2b798f97db86e4b3a99077b681473c7bd3554b9e7be460eea2a47b9f7",
+    "g4/replay.py": "c82126f7308db0cc416e34e0bccff340b9280aacdcb034b11fcb2ccde6d7e3f8",
+    "g2/baseline.py": "e5918eddc0499f68caf253ae4809768754f23a654d29f529170c1b7217ad4fba",
+    "g3/cooperative.py": "5efef0b0b2ceb5b1712a177b04269fdebaa0259cc487600eb179c736fbfd55d8",
+    "g2/requirements.txt": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+  },
+  "data_sha256": {
+    "data/g1/committed_orders.csv": "0fe54083d5a40e374a265be7b6d0f5e6d4e6efb308c8a03ee3f133a8504d6313",
+    "data/g1/commodities.csv": "4043081a3de7639dbb171360944f41a3290e29ae5892e2c6c218ddfbb331e84f",
+    "data/g1/companies.csv": "0f111b152145d91a236c3d5e2277ac650bea8b1df69a87c634878ebb08cf4e50",
+    "data/g1/company_sku.csv": "0b5c388db4619194bbfc9c119b6f245eb3aa192bfc888743ef7d584747c54440",
+    "data/g1/initial_batches.csv": "419f7ddb6b9afeb3aad0059a8c89267a7705fdd765c2c02eb9201bac4912848f",
+    "data/g1/planning.json": "6695ae01d8e60b3788e20f8d716f51a6f5ffec833918850d1bae52a29f5e3b40",
+    "data/g1/stress.json": "c5996c57ad0a8c77e890efd02dfcbe205b0e059f61cdab926e8dea3b780e6eb1",
+    "data/g1/supplier_access.csv": "5388bb29fc776d013e4dcb398a1f823bdf695cdd6527c96521542d7dc2da64d1",
+    "data/g1/supplier_sku.csv": "fbe27a0c12b1ca1568b47c51cbb0c3d7d297e9f8dbf5c2d946f15fcf68a13442",
+    "data/g1/suppliers.csv": "cbf943e87de08ad70205920538ff1ab245af4ec9f71f932de5d691c85e3ad0c7",
+    "data/g1/transfer_arcs.csv": "fde7059bfecd204af371467e7b48d0feae42237736eda3ea0a922620804f2bdb",
+    "data/g1/transfer_rights.csv": "eb87299dc525adad922c634cf5594719fd587f907c8321e0f6e1a5e400dfa340",
+    "data/g1/warehouse_capacity.csv": "8984a056f830facf49cd8be26c44b9bde373f3706b1f8200b131b4a41c49fc9a"
+  }
+}

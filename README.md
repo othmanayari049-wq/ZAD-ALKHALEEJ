@@ -61,3 +61,6 @@ flowchart TD
 
 ## G3 executed protected-cooperation prototype
 [Model](g3/README.md) · [Results](g3/results/SUMMARY.md) · [Completion](docs/G3_COMPLETION.md). Restricted exact LP and time-limited conditional-reserve MILP tested. Matched risk-aware cooperation yields modest synthetic economic and tail-risk improvements. **Next G4 rolling-horizon and CGPO; G5 holdout/independent validation.**
+
+## G4 executed adaptive prototype
+[Controller and CGPO](g4/README.md) · [Results](g4/results/SUMMARY.md) · [Completion](docs/G4_COMPLETION.md) · [Frozen policies](g4/POLICY_FREEZE.json). 20 development paths, 3 policies, 1800 verified network-days; CGPO matches exact but greedy is cheaper computationally. G5: untouched held-out evaluation and independent verification.

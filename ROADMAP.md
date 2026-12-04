@@ -62,3 +62,6 @@ Implemented/solved and independently replayed both terminal variants of the five
 
 ## G3 restricted scientific gate
 Protected transfer, CVaR, matched baselines and sampled Pareto trade-offs implemented and tested; [completion](docs/G3_COMPLETION.md). Broader unrestricted optimization and live controller pending. G4 observation-only rolling horizon and candidate search next.
+
+## G4 executed
+Observation-only rolling horizon and CGPO benchmark implemented and tested. [Completion](docs/G4_COMPLETION.md). Frozen prototype is not commercially protected against all realized shocks. G5 400 held-out paths and MATLAB verification next.

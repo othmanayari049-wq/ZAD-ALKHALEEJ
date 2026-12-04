@@ -28,3 +28,6 @@ G2 synthetic planning-model gate passed: exact independent stochastic MILP, posi
 
 ## G3 executed update
 [G3](G3_COMPLETION.md) restricted planning-tree model completed, eight analytical checks, 22 replay-verified model runs (one time-limited MILP). Full unrestricted activation/age-sensitive transfers and live evaluation remain open. G4 controller and CGPO, G5 held-out validation next.
+
+## G4 update
+[G4](G4_COMPLETION.md) research prototype passed physical replay and regression checks. G5 frozen paired evaluation next. Online CVaR/terminal and stronger realized protections remain research tasks; no tuning on evaluation.

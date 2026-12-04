@@ -42,3 +42,6 @@ Use [MATHEMATICAL_PROTOCOL](MATHEMATICAL_PROTOCOL.md) for method selection and t
 
 ## G3 actual evidence
 [Results](../g3/results/SUMMARY.md): matched cost and CVaR no-share/cooperation, soft/hard terminal variants, sampled epsilon frontier, zero rights and analytical tests. 22 verified runs, one time-limited. In-sample synthetic evidence only; risk-only and cooperative contributions isolated. Holdouts untouched.
+
+## G4 development evidence
+[Results](../g4/results/SUMMARY.md) and [policy freeze](../g4/POLICY_FREEZE.json). No holdout results yet. Report failed realized participation and tail-risk outcomes; no CGPO superiority claim.

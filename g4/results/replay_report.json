@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "network_days": 1800,
+  "company_days": 5400,
+  "projected_guard_records": 600,
+  "max_logged_value_error": 0,
+  "holdout_read": false
+}

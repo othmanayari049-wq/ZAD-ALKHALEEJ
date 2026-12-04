@@ -1,0 +1,8 @@
+PASS hidden node labels / altered future suffix: identical first four guarded actions
+PASS illegal shared quota/individual order rejected
+PASS illegal dispatch rejected
+PASS same-state forecast protection and settlement
+PASS injected failure uses verified independent fallback
+PASS illustrative pair synergy: exact/CGPO 90.0 greedy 95.0
+PASS higher-order counterexample: exact 80.0 CGPO 95.0
+7/7 G4 checks passed
