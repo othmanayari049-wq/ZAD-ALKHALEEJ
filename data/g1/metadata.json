@@ -1,0 +1,80 @@
+{
+  "version": "G1-v1.0.0",
+  "origin": "synthetic_assumption",
+  "horizon_days": 30,
+  "decision_interval_days": 1,
+  "groups": [
+    "retail",
+    "food_service"
+  ],
+  "firm_count": 3,
+  "sku_count": 5,
+  "planning_count": 12,
+  "evaluation_count": 400,
+  "stress_count": 8,
+  "evaluation_selector_seed": 9102026,
+  "scenario_units": "per-mille factors (1000=1.0); delays in days",
+  "factor_columns": [
+    "day",
+    "global_demand_pm",
+    "regular_capacity_pm",
+    "alternate_capacity_pm",
+    "emergency_capacity_pm",
+    "price_pm",
+    "regular_delay_days",
+    "alternate_delay_days",
+    "emergency_delay_days",
+    "B_demand_pm",
+    "B_regular_access_pm",
+    "transfer_capacity_pm",
+    "rice_demand_pm",
+    "sugar_demand_pm",
+    "oil_demand_pm",
+    "flour_demand_pm",
+    "milk_demand_pm",
+    "observation_node"
+  ],
+  "probability_note": "illustrative design weights; not estimated Qatar shock probabilities",
+  "families": [
+    {
+      "id": "normal",
+      "p": 0.2,
+      "description": "ordinary variation, no disruption"
+    },
+    {
+      "id": "local_B",
+      "p": 0.2,
+      "description": "B-only access and incoming receipt constraints, local demand pressure"
+    },
+    {
+      "id": "temporary",
+      "p": 0.2,
+      "description": "shared temporary regular-supplier reduction"
+    },
+    {
+      "id": "prolonged",
+      "p": 0.15,
+      "description": "longer shared reduction and cost pressure"
+    },
+    {
+      "id": "demand_surge",
+      "p": 0.15,
+      "description": "demand shock with relatively accessible supply"
+    },
+    {
+      "id": "market_wide",
+      "p": 0.1,
+      "description": "correlated regular, alternative and emergency constraints"
+    }
+  ],
+  "config_notes": "Do not expose family, seed, split or future path to policy. Ex-post evaluator only.",
+  "event_order": "start day: observe current customer orders, due receipts or nonarrival, current quotes and authorized transfer link conditions; then choose purchases, fulfill demand, dispatch transfers; end day age/expiry and holding. All new orders and transfers arrive no earlier than next day.",
+  "budget": "cash budgets per firm for orders, supplier activation and sender-paid transfer costs; precommitted orders already paid; settlement separate bounded zero-sum account; holding/disposal and shortage penalties economic costs only",
+  "terminal": "soft terminal on-hand service target, no new arrivals after day 30 in fixed-horizon baseline; retain exogenous pending pipeline; test horizon sensitivity later",
+  "demand": "lost sales, not backorders; groups equal weight absent evidence; per-SKU normalized deficits, no mixing kg/L",
+  "protection": "conditional on positive dispatch, donor post-fulfillment stock must cover reserve; service and financial comparison to same-information optimized independent policy; no unconditional minimum stock in scarcity",
+  "storage": "per SKU capacity and shared handling slots, both hard; slots are fictional capacity conversion, not measured density",
+  "quote": "current quote capacity, price and lead are observed; lead fixed at acceptance in synthetic model; no future quote visibility; pending order receipt rule ex-post only",
+  "expiry": "expiry_day is first unusable day; stock usable only with required remaining life; supplier life at order/dispatch synthetic; age in transit; near-expiry stress modifies initial expiry to day 2 for first batches",
+  "transfer": "sender pays modeled transport; shared arc handling slots and per-SKU/per-arc/per-donor limits; 1 or 2 day lead; both approvals assumed only as simulated eligibility, actual human authorization not established"
+}

@@ -1,0 +1,4 @@
+id,name,cash,settlementCap,origin
+A,Fictional Distributor A,105000,18000,synthetic_assumption
+B,Fictional Distributor B,92000,15000,synthetic_assumption
+C,Fictional Distributor C,116000,20000,synthetic_assumption

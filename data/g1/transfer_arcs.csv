@@ -1,0 +1,7 @@
+from,to,lead_days,shared_handling_slots_per_day,origin
+A,B,1,2.5,synthetic_assumption
+A,C,2,2.5,synthetic_assumption
+B,A,1,2.5,synthetic_assumption
+B,C,1,2.5,synthetic_assumption
+C,A,2,2.5,synthetic_assumption
+C,B,1,2.5,synthetic_assumption

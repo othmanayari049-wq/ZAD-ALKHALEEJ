@@ -4,8 +4,8 @@ No software is created in this documentation revision. Prioritize evidence and c
 | Gate | Work and deliverable | Acceptance |
 |---|---|---|
 | G0 | Consolidate master decisions, evidence and protocol | Current commit and issue tracker |
-| G1 **NEXT** | Reproducible five-commodity synthetic instance and data contract: 3 firms, daily demand/stock by SKU, arrivals, prices/costs, storage/expiry, service floors, transfer rights, budget, planning/held-out scenarios, seed | Units consistent, every assumption explicit, no national data inferred, peer-reviewed constraints |
-| G2 | Minimal exact LP/MILP: conservation, procurement, lead times, shortages, expiry; independent no-sharing B1 | Hand-solvable tests, solver status, independent feasibility check |
+| G1 **STRUCTURAL AUDIT PASSED** | Reproducible five-commodity synthetic instance and data contract: 3 firms, daily demand/stock by SKU, arrivals, prices/costs, storage/expiry, service floors, transfer rights, budget, planning/held-out scenarios, seed | Units consistent, every assumption explicit, no national data inferred, peer-reviewed constraints |
+| G2 **NEXT** | Minimal exact LP/MILP: conservation, procurement, lead times, shortages, expiry; independent no-sharing B1 | Hand-solvable tests, solver status, independent feasibility check |
 | G3 | Ni'mah and risk-aware adaptive joint model: protected fixed vs conditional release, budget/participation, CVaR and Pareto | Same information/resources; donor protections and trade-off verified |
 | G4 | Extend age structure, rolling horizon and candidate CGPO search | Exact baselines, runtime/gap and fail-safe checks |
 | G5 | Scientific comparisons, ablation, sensitivity, held-out evaluation and independent MATLAB reduced model | Reproducible outputs, no constraint violations in accepted plans, limitations documented |
@@ -19,3 +19,6 @@ G1 and G2 are prerequisites for credible five-food results. Run Python data/solv
 Round 1 deadline per handbook: 5 Dec 2026 11:59 PM Qatar time (confirm organizer updates). The full research plan is not a prerequisite for the required proof of concept; use a truthful storyboard/wireframe if full working system is not ready. Reserve time to prepare mandatory submission materials even if experiments are incomplete. Do not claim tomorrow's full implementation is guaranteed. No video, deck, dashboard or new experiments made in this commit.
 
 Parallel work: data/engineering define G1 and G2; commercial lead validates buyers and evidence; domain teammate reviews food safety/logistics and cooperation rules. Team confirms owners. No private data or external outreach without consent.
+
+## G1 completion supplement
+[Completion record](G1_DATA_COMPLETION.md) and [canonical benchmark](../data/g1/README.md) contain the generated 420-scenario synthetic dataset, generator, data contract and actual structural audit. Independent domain review remains open; next G2 baseline LP/MILP and feasibility tests. No optimization results yet.

@@ -1,0 +1,16 @@
+supplier,sku,unit,base_shared_daily_capacity,base_quote_qar_per_unit,base_quoted_lead_days,activation_fee_qar_per_company_supplier_horizon,origin
+R,rice,kg,707,3.1,5,0,synthetic_assumption
+X,rice,kg,399,3.627,8,250,synthetic_assumption
+E,rice,kg,246,4.402,2,180,synthetic_assumption
+R,sugar,kg,436,2.35,5,0,synthetic_assumption
+X,sugar,kg,247,2.75,8,250,synthetic_assumption
+E,sugar,kg,152,3.337,2,180,synthetic_assumption
+R,oil,L,362,5.25,5,0,synthetic_assumption
+X,oil,L,204,6.143,8,250,synthetic_assumption
+E,oil,L,126,7.455,2,180,synthetic_assumption
+R,flour,kg,632,2.65,5,0,synthetic_assumption
+X,flour,kg,357,3.101,8,250,synthetic_assumption
+E,flour,kg,220,3.763,2,180,synthetic_assumption
+R,milk,L,356,3.85,5,0,synthetic_assumption
+X,milk,L,201,4.505,8,250,synthetic_assumption
+E,milk,L,124,5.467,2,180,synthetic_assumption

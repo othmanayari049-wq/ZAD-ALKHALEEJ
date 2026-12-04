@@ -1,0 +1,16 @@
+company,sku,unit,base_daily_demand,food_service_share,storage_capacity_native,initial_stock_native,donor_reserve_native,terminal_stock_target_native,terminal_shortfall_penalty_qar_per_unit,minimum_daily_service_target,transfer_max_total_native,origin
+A,rice,kg,210,0.35,3780,1890,420,420,2.65,0.9,840,synthetic_assumption
+A,sugar,kg,125,0.35,2250,1000,250,250,2.05,0.9,500,synthetic_assumption
+A,oil,L,100,0.45,1800,600,200,200,4.1,0.9,400,synthetic_assumption
+A,flour,kg,185,0.55,3330,925,370,370,2.4,0.9,740,synthetic_assumption
+A,milk,L,95,0.4,1710,665,190,190,3.3,0.9,380,synthetic_assumption
+B,rice,kg,230,0.35,4140,920,460,460,2.65,0.9,920,synthetic_assumption
+B,sugar,kg,110,0.35,1980,550,220,220,2.05,0.9,440,synthetic_assumption
+B,oil,L,120,0.45,2160,600,240,240,4.1,0.9,480,synthetic_assumption
+B,flour,kg,155,0.55,2790,1085,310,310,2.4,0.9,620,synthetic_assumption
+B,milk,L,115,0.4,2070,460,230,230,3.3,0.9,460,synthetic_assumption
+C,rice,kg,175,0.35,3150,1225,350,350,2.65,0.9,700,synthetic_assumption
+C,sugar,kg,145,0.35,2610,1450,290,290,2.05,0.9,580,synthetic_assumption
+C,oil,L,95,0.45,1710,760,190,190,4.1,0.9,380,synthetic_assumption
+C,flour,kg,210,0.55,3780,1680,420,420,2.4,0.9,840,synthetic_assumption
+C,milk,L,100,0.4,1800,900,200,200,3.3,0.9,400,synthetic_assumption

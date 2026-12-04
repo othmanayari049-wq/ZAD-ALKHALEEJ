@@ -8,3 +8,6 @@ venv/
 .ipynb_checkpoints/
 .pytest_cache/
 .DS_Store
+
+# Derived G1 scenario exports (canonical factors and example are committed)
+data/g1/exports/

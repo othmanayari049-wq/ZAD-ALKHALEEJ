@@ -1,0 +1,4 @@
+id,name,lead,cost_mult,capacity_mult,activation,origin
+R,Fictional regular supplier,5,1,1.15,0,synthetic_assumption
+X,Fictional alternate supplier,8,1.17,0.65,250,synthetic_assumption
+E,Fictional emergency supplier,2,1.42,0.4,180,synthetic_assumption

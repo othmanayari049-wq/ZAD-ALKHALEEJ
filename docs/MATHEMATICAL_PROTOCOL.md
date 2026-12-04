@@ -34,3 +34,6 @@ Match information, constraints (except explicit ablated mechanism), initial stat
 
 ## Supporting references
 [Rockafellar & Uryasev (2000), CVaR](https://doi.org/10.21314/jor.2000.038) (publisher abstract confirms optimization formulation); [Grahovac & Chakravarty (2001), inventory sharing](https://doi.org/10.1287/mnsc.47.4.579.9826); [Nozari & Yordanova (2026), cognitive supply-chain digital twin](https://doi.org/10.1007/s10287-026-00570-9) (published June 1, abstract supports multi-objective twin precedent; full text restricted). Earlier partial-pooling study [PII S0925527319302324](https://www.sciencedirect.com/science/article/pii/S0925527319302324) is a reference lead; could not reopen publisher page in this update. See REFERENCES for earlier sources. Full systematic review pending.
+
+## Canonical G1 data
+Use [data/g1](../data/g1/README.md) and [data contract](../data/g1/DATA_CONTRACT.md). Fixed 12 planning, 400 separate held-out and 8 stress scenarios. Freeze policy before held-out evaluation. Shared supplier capacity must be enforced fairly across independent and cooperative baselines; independent benchmark may need predefined quotas or an exogenous allocation mechanism, not three independent claims on the same stock. G1 validates input structure, not solver outcomes.

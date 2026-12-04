@@ -53,3 +53,6 @@ Round 2 (Jan 21–24 2027 per earlier handbook plan, verify updates): integrated
 
 ## Latest decision gate — 4 December
 Team alignment and five-food scope confirmed by project owner. [Final decisions](docs/FINAL_DECISIONS.md), [market evidence](docs/MARKET_EVIDENCE.md), [Qatar ecosystem](docs/QATAR_ECOSYSTEM.md), [mathematical protocol](docs/MATHEMATICAL_PROTOCOL.md), and [execution plan](docs/EXECUTION_PLAN.md) now govern next work. G1: freeze reproducible synthetic five-food dataset and scenario inputs; then exact baseline solver and feasibility tests. Presentation/storytelling deferred to separate coordination, but protect submission deadline. No new software in this commit.
+
+## G1 gate update
+Synthetic data and scenario engineering generated and structurally audited (see [G1 completion](docs/G1_DATA_COMPLETION.md)). Next G2 exact baseline solver and independent mathematical verification. Team/domain review of inputs remains open. No solver or dashboard built.

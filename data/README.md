@@ -18,3 +18,6 @@ Official Qatar GCO/MOCI/QNA, UN Comtrade, World Bank WITS, FAOSTAT; FoodData Cen
 
 ## Next data gate
 See [market evidence](../docs/MARKET_EVIDENCE.md) for sourced 2024 trade context; these figures must not be used as actual company demand or UHT-specific imports. The next deliverable is a reproducible synthetic five-commodity instance with explicit units, seed, assumptions, supplier/demand scenarios and protected transfer conditions. See [execution plan](../docs/EXECUTION_PLAN.md).
+
+## G1 delivered
+[Canonical G1 dataset](g1/README.md): 420 synthetic scenarios and deterministic generator, with explicit units/assumptions, batch and pipeline records, shared supplier limits, protected transfer rights and structural validation report. The next task is exact baseline optimization (G2). Operational calibration and independent team/domain review remain pending. Public trade context is separate.

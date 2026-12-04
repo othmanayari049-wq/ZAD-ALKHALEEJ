@@ -1,0 +1,70 @@
+{
+  "version": "G1-v1.0.0",
+  "result": "PASS — structural data checks only",
+  "counts": {
+    "firms": 3,
+    "commodities": 5,
+    "company_skus": 15,
+    "initial_batches": 45,
+    "committed_orders": 30,
+    "supplier_sku": 15,
+    "supplier_access": 45,
+    "directed_arcs": 6,
+    "transfer_rights": 30,
+    "planning": 12,
+    "evaluation": 400,
+    "stress": 8,
+    "scenario_days": 12600,
+    "planning_observation_nodes": 274,
+    "expanded_rows": {
+      "demand": 378000,
+      "quotes": 189000,
+      "links": 567000,
+      "transfer": 75600,
+      "receipts": 12600
+    }
+  },
+  "evaluation_family_counts": {
+    "normal": 92,
+    "local_B": 67,
+    "temporary": 72,
+    "prolonged": 66,
+    "demand_surge": 65,
+    "market_wide": 38
+  },
+  "extrema": {
+    "minDailyDemand": 31,
+    "maxDailyDemand": 298,
+    "minQuote": 2.233,
+    "maxQuote": 11.145,
+    "maxLead": 13,
+    "pendingReceipts": 100
+  },
+  "checks": [
+    "5 SKUs / 3 firms / 15 company-SKU records",
+    "unique SKU and company IDs",
+    "batch totals reconcile with opening inventory and SKU capacity",
+    "opening stock fits shared warehouse slots",
+    "initial reserve and terminal targets valid",
+    "positive eligible opening batches and native units",
+    "unique batch and committed order IDs",
+    "committed receipts dated and paid before horizon",
+    "shared supplier quotes and eligible links",
+    "directed transfer rights and limits",
+    "12 planning, 400 held-out, 8 stress scenarios",
+    "disjoint scenario IDs and seeds",
+    "planning weights sum to one",
+    "evaluation weights sum to one",
+    "stress cases excluded from probability weights",
+    "all scenario days and factors well-formed",
+    "planning nodes have identical full observed factor prefixes before branching",
+    "expanded all 420 scenarios: demand, quotes, link caps, transfer caps and receipt timing validated",
+    "expanded row counts match dimensions",
+    "deterministic factor regeneration identical"
+  ],
+  "limitations": [
+    "No optimization, calibration, real business data, customer validation or independent domain review.",
+    "Stress overrides applied by consumer as defined in data contract; near-expiry and zero-cash are not ordinary probability scenarios.",
+    "Scenario manifests contain ex-post future information; must not feed into current-day policy."
+  ]
+}
