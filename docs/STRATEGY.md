@@ -1,42 +1,30 @@
-# Strategy and mentor validation
+# Business strategy and validation
+## Customer problem
+Overstocking and understocking under supply uncertainty impose different potential costs; their magnitude must be validated with actual food distributors. Localized inventory imbalance may make cooperation beneficial. Qatar's existing national systems are a complement, not a target for replacement. Scope is rice, sugar, oil, flour and milk (shelf-stable long-life SKU proposed). No complete diet claim.
 
-## Problem hypothesis
-
-After a supply warning, a planner may need to choose a feasible combination of reserves, approved alternative procurement, allocation and other recovery measures. Is this a genuinely difficult decision for Qatar's essential-food suppliers? This is unvalidated.
-
-## Scope and users
-
-Initial use case: Qatar Tamween four selected commodities, modeled at an authorized supplier/distributor. Potential stakeholder MOCI; potential users procurement, stock and distribution planners; eligible households are intended beneficiaries. No partnership, endorsement or operational access established. Tamween is not a national diet or universal resident coverage.
-
-## Value proposition
-
-Inventory records describe current stock; risk intelligence describes possible disruptions; our proposed engine evaluates and optimizes feasible next actions. Validate this distinction against actual existing software and processes, including spreadsheets and optimization platforms.
-
-## Validation meeting
-
-| Question | Evidence to seek |
+## Business model canvas
+| Element | Proposed approach |
 |---|---|
-| Is the problem real and important? | Specific operational decision example, without confidential infrastructure details |
-| Who makes the decision? | Role, authority and normal workflow |
-| Which tools already support it? | Existing methods and unmet needs |
-| Is the four-commodity scope appropriate? | Mentor recommendation and reasons |
-| What constraints are missing? | Operational feasibility, eligibility, safety, contracts |
-| What would establish differentiation? | Relevant benchmarks, suitable data and pilot partner |
+| Buyer | Qatar food importers, wholesalers and distributors; enterprise procurement leadership |
+| Users | Supply-chain/operations engineers, procurement/inventory planners, warehouse managers, AI/data integration specialists |
+| Beneficiaries | Retailers, bakeries, caterers, institutions, citizens and residents |
+| Value | Reduce avoidable shortage, emergency purchasing, excess inventory and waste; protect preparedness and decision confidence |
+| Channels | Direct enterprise conversations, authorized pilot, integration partners |
+| Revenue | B2B annual SaaS subscription, enterprise licensing/integration, resilience assessment; institutional later |
+| Resources | Optimization, operational data, domain expertise and secure integration |
+| Partners | Potential distributors/logistics/technology organizations; none confirmed |
+| Costs | Development, hosting, security, integration, validation and support |
 
-## Commercial hypothesis
+Products: ZAD Core single-company preparedness; ZAD Enterprise multi-warehouse simulation; ZAD Ni'mah opt-in protected cooperation; ZAD Institutional potential authorized preparedness analysis. Standalone value before network adoption. GCC expansion voluntary, subsequent to Qatar validation; no partnership claimed.
 
-B2B/B2G decision-support software for a supplier or distributor, with a possible institutional partnership. Test willingness to use, procurement requirements and integration effort before proposing pricing. A successful pilot would demonstrate measurable value with anonymized data. Expand to other Qatar foods, cold-chain and eventually GCC only after validation.
+## Economics
+Total modeled economic cost differs from cash spending. Estimate avoided shortage margin/loss, procurement/storage/disposal savings and capital benefits without double counting; subtract added logistics, handling, integration, subscription and support costs. First-year ROI = (annual monetized avoided losses - first-year incremental costs) / first-year incremental costs × 100%; undefined if denominator zero. Prior illustrative ROI scenario: 150,000 QAR avoided losses; 36,000 subscription, 24,000 integration, 20,000 other costs; net 70,000 and 87.5% ROI (hypothetical, not pricing or actual savings). Market sizing bottom-up from verified eligible organizations × realistic adoption × validated annual price; national food imports and Tamween center counts are relevance, not TAM. No unsupported market share, revenue or demand claims.
 
-## Mentor decision record (pending)
+## Customer/mentor validation
+Ask actual decision owner: what happened in a recent supply disruption (without confidential details)? How do you decide reserve/order/transfer? Existing tools and unsolved pain? Frequency and cost of mismatch? Data available, approved product/transfer/contract rules? Would you share conditional stock, under what safeguards and compensation? What integration, procurement and security requirements apply? Would you pay for a validated outcome? Seek one anonymized pilot and interview evidence with consent. Do not record identifying/sensitive material publicly. Mentor feedback reported by project owner: retain idea, demo should tell a story and address business statistics and mixed judging audience. Not an endorsement of performance.
 
-Date: 4 December 2026. Mentor: to be confirmed.
+## Emotional positioning
+Food is ni'mah, a blessing. Every grain represents labor, water, energy and resources. Avoidable waste and shortages both undermine that effort. Use hypothetical story, not exaggerated claims. Do not conflate household waste, fresh-food loss and our shelf-stable five-food commercial scope.
 
-- Confirmed problem:
-- Existing tools and gaps:
-- Recommended scope:
-- Data and constraints:
-- Proposed pilot:
-- Decision: continue / refine / pivot
-- Owners and next actions:
-
-No claim of government approval or actual national-scale performance.
+## Pilot and growth
+One company first, independently validated planning and integration; then willing partners with legally reviewed Ni'mah terms, traceability and service protections; then more product/location coverage only after validation; GCC later. Pricing, market size, ROI, customer interest and contracts pending. No promise of retail affordability unless measured.

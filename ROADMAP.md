@@ -1,31 +1,52 @@
-# Roadmap and milestone gates
+# Master roadmap and milestone gates
+Date: Friday 4 December 2026, Qatar. Current revision is documentation only. Work packages proposed for team review; no software tasks marked complete. Official Round 1 deadline per handbook: Saturday 5 December 2026, 11:59 PM Qatar time; verify organizer updates. Tonight/tomorrow internal targets are proposed, not organizer requirements.
 
-Proposed as of 4 December 2026. All gates remain open until evidence and team review. Round 1 target submission: 5 December 2026, 11:59 PM Qatar time (participant handbook; verify organizer updates). Future dates are planning targets.
+## Tonight (Friday Dec 4)
+| Priority | Work | Deliverable |
+|---|---|---|
+| P0 | Align team on name, business problem and five-food scope | Sign off master framework; confirm milk SKU and units |
+| P0 | Freeze architecture, input/state/decision/output contracts and ownership | Approved six layers, mathematical and data interfaces |
+| P0 | Validate evidence and differentiation | Verified official statistics, source ledger, closest literature and commercial comparison |
+| P0 | Business discovery | Buyer/user definition, mentor feedback, interview notes, costs/market hypothesis and pilot |
+| P1 | Plan proof and evaluation | Agree fictional scenario, constraints, baselines and metrics; define what is feasible before submission |
+| P1 | Story and design coordination | Agree eight-slide structure, two-minute narrative and permitted PoC format; no claim of working software |
+| P1 | Team integration check | Resolve conflicts, freeze terminology and share clear acceptance gates |
 
-| Work package | Existing issue | Deliverables | Gate |
-|---|---|---|---|
-| M01 Evidence and scope | #1 | Tamween data, mentor feedback, scope decision | Before implementation freeze |
-| M02 Digital twin & simulator | #2 | Dynamic state model, reproducible scenarios, conservation tests | Round 1 |
-| M03 Recovery optimization | #3 | Exact solver, portfolio selection, fair baselines and metrics | Round 1 |
-| M04 ThermoReserve | #4 | Storage and expiry assumptions first; thermal extension later | Pilot / Round 2 |
-| M05 Adaptive dashboard | #5 | Scenario controls, result interface and human approval | Round 1 |
-| M06 Submission | #6 | Deck ≤8 slides, proof of concept or storyboard, video ≤2 min, sharing checks | Dec 5 |
-| M07 Validation and pilot | #7 | Held-out scenarios, sensitivity, operational partner validation | Round 2/3 |
-| M08 Research and commercialization | #8 | Literature benchmark, algorithm study, customer validation, GCC extension | Future |
+## Tomorrow (Saturday Dec 5)
+| Proposed time (Qatar) | Gate |
+|---|---|
+| Morning | Review sources, confirm scope and team responsibilities; decide whether actual prototype or storyboard is feasible |
+| Midday | Freeze technical evidence and honest limitations; if experiments are implemented by team, run tests, validate outputs |
+| 4 PM | Review eight-slide deck and proof of concept against handbook |
+| 8 PM | Review video under 2 minutes and ensure readable evidence |
+| 10:30 PM | Upload team folder, test access and links, verify deadline/requirements |
+| 11:59 PM | Official submission hard stop per handbook |
 
-## Round 1 release gate
+Do not delay required deliverables for optional technologies. Current request does not create dashboard, solver, experiments, pitch, paper or video. Later implementation plan subject to team decision.
 
-- [ ] Mentor validates or refines the problem and scope.
-- [ ] Traceable public data and labeled synthetic operational assumptions.
-- [ ] Working simulated inventory and scenario controls.
-- [ ] Joint solver and equal-budget fixed/greedy comparisons, if feasible; otherwise show honest prototype limits.
-- [ ] Dashboard linked to outputs or visibly labeled mockup.
-- [ ] Test conservation, feasibility, nonanticipativity and explainability.
-- [ ] Report limitations and avoid unverified novelty/performance claims.
-- [ ] Team reviews deck, proof of concept, video and access permissions.
+## Work packages / issue tracker
+| ID | Existing issue | Deliverable |
+|---|---|---|
+| M01 | #1 | Evidence, five-food scope, customer/mentor validation |
+| M02 | #2 | Age-structured twin and scenario lab (later implementation) |
+| M03 | #3 | ACAFCO 2.0, CVaR, Pareto, CGPO and protected Ni'mah (later) |
+| M04 | #4 | Ambient ThermoReserve, milk SKU conditions and shelf life |
+| M05 | #5 | Adaptive controller and explainable interface (design now, implementation later) |
+| M06 | #6 | Eight-slide deck, allowed PoC, video and submission |
+| M07 | #7 | Validation, independent MATLAB, authorized pilot |
+| M08 | #8 | Research, commercialization, privacy/governance, GCC expansion |
+| Round 1 | #9 | Umbrella milestone issue; revised five-commodity scope |
 
-## Subsequent gates
+## Later execution sequence
+1. Data & schema: product sources/units, synthetic company inputs, approved options, scenario definitions.
+2. Python dynamic twin: balance, batch aging, lead times and pipeline.
+3. Python ACAFCO: LP/MILP, risk and Pareto, protected cooperation; CGPO benchmark.
+4. Controller and independent verifier: rolling horizon, fallback, stability.
+5. Experiments: exact baselines, holdouts, ablation, sensitivity, five-food results and costs.
+6. MATLAB: independently formulate reduced numerical instance; verify objectives/constraints, scientific plots.
+7. Dashboard: integrate actual solver, scenario controls, explanations and approvals; not now.
+8. Academic report and business evidence: methods, results, limitations, ROI hypotheses, pilot.
+9. Deployment preparation: security, authorization, standards, legal review; no public sensitive data.
 
-Round 2: working integrated prototype, richer validation and practical constraints. Round 3: operational pilot if a partner agrees and data access is authorized. Long-term: wider nutrition, refrigeration energy, advanced risk intelligence, GCC cooperation and research publication.
-
-See [issues](https://github.com/othmanayari049-wq/ZAD-ALKHALEEJ/issues), [implementation](docs/IMPLEMENTATION.md) and [strategy](docs/STRATEGY.md).
+## Future stages
+Round 2 (Jan 21–24 2027 per earlier handbook plan, verify updates): integrated prototype, practical constraints, broader tests. Round 3 (March TBC): real authorized pilot if partner agrees. Later finale (April TBC) and commercialization. Long-term calibrated DFL/DRO/GNN, scalable decomposition, optional permissioned audit if justified, regional voluntary Ni'mah and broader commodities only if explicitly approved. No chicken or frozen scope currently. 

@@ -1,17 +1,3 @@
 # Visual documentation
-
-These editable SVGs are branded ZAD ALKHALEEJ. They summarize the proposed architecture, candidate research gaps and defensive scenario workflow. Original PNG illustrations can be added separately to `assets/`.
-
-## Architecture
-
-![Architecture](../assets/architecture.svg)
-
-## Research gaps
-
-![Candidate research contributions](../assets/research-gaps.svg)
-
-## Hypothetical Hormuz disruption
-
-![Scenario response](../assets/hormuz-response.svg)
-
-All illustrations are conceptual; they do not establish global novelty or actual national-scale performance.
+Current authoritative diagrams are GitHub-renderable Mermaid in [ARCHITECTURE.md](ARCHITECTURE.md), including six layers, logical network, adaptive cycle and recovery compiler, plus [Ni'mah](NIMAH.md).
+Older SVGs in assets/ (architecture, research-gaps, hormuz-response) depict previous concepts and may contain superseded scope. Retained for history, not current product claims. Earlier PDFs are recorded in [mentor index](mentor/README.md) but not uploaded as binaries in this update. No dashboard mockup, generated image or working UI added here.

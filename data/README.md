@@ -1,16 +1,17 @@
-# Data foundation
+# ZAD strategic food basket — five items
+Authoritative scope as of 4 December 2026. These are selected commercial products, not a complete national emergency diet.
 
-Official scope: four selected Tamween commodities, based on MOCI published pack specifications. Not necessarily monthly entitlements.
+| ID | Commodity | Arabic | Suggested unit | Initial storage focus |
+|---|---|---|---|---|
+| rice | Rice | الأرز | kg | ambient, packaging/moisture/pests |
+| sugar | Sugar | السكر | kg | ambient, moisture/contamination |
+| oil | Cooking oil | زيت الطعام | L or SKU native unit | heat/light, packaging, shelf life |
+| flour | Wheat flour | دقيق القمح | kg | humidity, quality, expiry |
+| milk | Milk | الحليب | L for liquid UHT; native unit for other SKU | unopened shelf-stable long-life milk proposed; follow product label |
 
-| ID | Commodity | Published pack specification |
-|---|---|---|
-| rice | Basmati rice | 40 kg/bag |
-| sugar | White sugar | 25 kg/bag |
-| oil | Cooking oil | 12 L |
-| milk | Evaporated milk | 96 × 170 g cans |
+Milk was added by project owner. Proposed initial SKU is shelf-stable long-life milk to retain ambient scope. Confirm exact SKU and unit with team. Tamween evaporated milk is distinct (MOCI lists 96 × 170 g); do not combine milk formats without explicit conversion and eligibility. Powdered milk may be a later separate SKU within milk category. Raw wheat and wheat flour differ; record correct HS code and sourcing, no direct equivalence.
 
-Sources: [MOCI supply commodities](https://www.moci.gov.qa/en/our-services/consumer/supplies/supply-commodities-and-animal-feed-rations/), [UN Comtrade](https://comtradeplus.un.org/), [World Bank WITS](https://wits.worldbank.org/), [FAOSTAT](https://www.fao.org/faostat/en/), [USDA FoodData Central](https://fdc.nal.usda.gov/), [FoodKeeper](https://www.foodsafety.gov/keep-food-safe/foodkeeper-app).
+MOCI published Tamween packs: rice 40 kg/bag, sugar 25 kg/bag, oil 12 L, milk 96 × 170 g cans. These are pack specifications, not monthly household entitlements, national consumption or procurement costs. Flour may have separate distribution arrangements. [MOCI supplies](https://www.moci.gov.qa/en/our-services/consumer/supplies/supply-commodities-and-animal-feed-rations/); [MOCI strategic stocks initiative](https://www.moci.gov.qa/en/mec_news/h-e-minister-of-commerce-and-industry-and-h-e-minister-of-municipality-and-environment-attend-signing-ceremony-of-contracts-to-raise-the-states-strategic-stock-of-food-commodities/).
 
-Public historical national imports are not Tamween-specific procurement records. Record year, HS code, unit, value, partner and URL. Do not treat published retail subsidy prices as procurement costs.
-
-Actual operational stocks, demand, lead times, procurement costs and distribution capacities have not been obtained. Label all illustrative input records `synthetic`; document assumptions and avoid sensitive national-level operational data. Missing observed values remain missing.
+## Data sources and provenance
+Official Qatar GCO/MOCI/QNA, UN Comtrade, World Bank WITS, FAOSTAT; FoodData Central and FoodKeeper as supplementary references, verify product labels/local requirements. National imports are not company orders or Tamween-specific quantities. Distinguish kg, L, packs, cans, gross/net, product variants. Mark source, date, year, HS code, unit, method, limitations and origin (observed/synthetic/assumption). No mixing units. Actual commercial stocks, demand, lead times, capacities and cost not obtained. Leave unknown observations unknown and synthetic inputs explicit. No confidential operational data.

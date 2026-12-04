@@ -1,54 +1,53 @@
 # ZAD ALKHALEEJ | زاد الخليج
+## Enterprise Food Resilience Intelligence Platform
+*Protecting a blessing. Engineering resilience.*
 
-**Adaptive Food Resilience Intelligence Framework**  
-*Anticipate · Absorb · Adapt · Recover*
+**Master framework — 4 December 2026 · NextGen Founders · Track 01: Food Security & Supply Resilience**
 
-NextGen Founders · Track 01 — Food Security & Supply Resilience
+> Food security is our mission. Overstocking and understocking under geopolitical uncertainty are our business problem. Adaptive cooperative optimization is our solution.
 
-## What we are building
+ZAD is a proposed Qatar-first enterprise decision-support platform for food importers, wholesalers and distributors. It determines how businesses should purchase, reserve, share and allocate food under uncertain deliveries, demand and prices, with protected business interests and human authorization.
 
-A Qatar-first decision-support platform to evaluate and optimize combinations of approved food-supply recovery actions during hypothetical geopolitical disruptions. Our first application is the four selected Tamween commodities: basmati rice, white sugar, cooking oil and evaporated milk.
+**Frozen application scope: five commodities** — rice (الأرز), sugar (السكر), cooking oil (زيت الطعام), wheat flour (دقيق القمح), milk (الحليب). Initial milk modeling assumption: unopened shelf-stable long-life milk; the team must confirm SKU/pack/units. Tamween evaporated milk is a distinct optional use case, not a substitute for all milk. No poultry, frozen foods, unrelated produce, or complete nutritional-diet claim.
 
-**One decision:** Which feasible recovery actions should a procurement or inventory planner combine, given a budget, available stock and uncertain deliveries?
+## Read in this order
 
-Qatar already has food-security systems. ZAD ALKHALEEJ proposes to complement them, not replace them. The operational problem, customer demand and research novelty remain to be validated.
-
-## Start here
-
-| Document | Purpose |
+| Reference | Contents |
 |---|---|
-| [Mentor briefing](docs/mentor/README.md) | Mentor discussion pack, original PDF inventory and readable brief |
-| [Architecture and diagrams](docs/ARCHITECTURE.md) | Six layers, eight-stage loop, recovery portfolio workflow |
-| [Research and mathematics](docs/RESEARCH.md) | ACAFCO, EBCI, complementarity, experimental hypotheses |
-| [Implementation specification](docs/IMPLEMENTATION.md) | Data contract, modules, acceptance criteria and tests |
-| [Strategy and validation](docs/STRATEGY.md) | User, pilot, mentor questions, business hypotheses |
-| [Roadmap](ROADMAP.md) | Work packages, dates and completion gates |
-| [Team workflow](CONTRIBUTING.md) | Responsibilities, branches, review and reproducibility |
-| [Data guidance](data/README.md) | Public sources, synthetic assumptions, units and provenance |
-
-## Architecture at a glance
+| [Master application](docs/MASTER_FRAMEWORK.md) | Authoritative problem, identity, five-commodity application, full architecture and decisions |
+| [Architecture](docs/ARCHITECTURE.md) | Six upgraded layers and eight-stage feedback cycle; interfaces and diagrams |
+| [Mathematical specification](docs/ACAFCO.md) | ACAFCO 2.0, CVaR, constraints, EBCI, Pareto, formal decisions |
+| [CGPO algorithm](docs/CGPO.md) | Candidate complementarity-guided search, complexity and exact benchmarks |
+| [Ni'mah](docs/NIMAH.md) | Conditional stock commitments, individual protection, compensation and governance |
+| [ThermoReserve](docs/THERMORESERVE.md) | Shelf-life and ambient storage; milk SKU safeguards |
+| [Intelligence and adaptive control](docs/INTELLIGENCE_CONTROL.md) | Probabilistic AI, digital twin state, stress testing, rolling horizon |
+| [Research gaps and literature](docs/RESEARCH.md) | Candidate contributions, published precedents, why, differentiation |
+| [References](docs/REFERENCES.md) | Source register, earlier research leads, evidence rules |
+| [Competitive analysis](docs/COMPETITION.md) | Academic, commercial and hackathon comparison; no unsupported superiority |
+| [Business strategy](docs/STRATEGY.md) | Customer, value, economic model, commercialization and pilot |
+| [Application specification](docs/IMPLEMENTATION.md) | Product functions, inputs/outputs, planned technical stack; no code |
+| [Governance](docs/GOVERNANCE.md) | Safety, confidentiality, law, traceability, blockchain decision |
+| [Validation plan](docs/VALIDATION.md) | Baselines, metrics, ablations, holdouts, numerical evidence and limitations |
+| [Previous proof](docs/evidence/INITIAL_PROOF.md) | Earlier single-period synthetic experiment; not a five-food result |
+| [Assessment](docs/ASSESSMENT.md) | Earlier and revised design scores, evidence maturity, keep/upgrade/add/avoid |
+| [Data scope](data/README.md) | Five foods, units, SKU metadata, source and uncertainty rules |
+| [Roadmap](ROADMAP.md) | Tonight/tomorrow plans and future releases |
+| [Team workflow](CONTRIBUTING.md) | Ownership proposals and integration gates |
+| [Presentation and report plan](docs/PRESENTATION.md) | Future eight slides, two-minute video, academic report; planning only |
+| [Mentor pack](docs/mentor/README.md) | Prior mentor documents and decisions, historical PDF status |
+| [History](docs/archive/README.md) | Superseded scope snapshots and prior visuals |
 
 ```mermaid
 flowchart TD
- A[01 Food and Risk Intelligence] --> B[02 Multilayer Digital Twin]
- B --> C[03 Geopolitical Simulation Laboratory]
- C --> D[04 ACAFCO Scientific Engine]
- D --> E[05 Adaptive Self-Healing Controller]
- E --> F[06 Decision Intelligence Platform]
- F --> G[Human approval and outcome evaluation]
- G -->|New observations| B
+ A["01 Probabilistic Food & Risk Intelligence"] --> B["02 Age-Structured Multilayer Digital Twin"]
+ B --> C["03 Geopolitical Scenario Laboratory"]
+ C --> D["04 ACAFCO 2.0 Scientific Engine"]
+ D --> E["05 Adaptive Recovery Controller"]
+ E --> F["06 Explainable Decision Intelligence"]
+ F --> H["Human authorization / observed outcomes"]
+ H --> B
 ```
 
-Full architecture retained; initial application limited to four commodities. The prototype is a simulation-based twin, not synchronized national infrastructure. Advanced cold-chain energy, wider nutrition and GCC coordination remain planned extensions.
+**Status:** This update is documentation only. Full software, trained AI, operational integration, dashboard, MATLAB verification, paper, video and pitch remain planned. Earlier synthetic Python proof was reported in the project conversation; no source code or proof artifact added by this update. No real Qatar stock estimates, customers, performance, partnerships, global novelty or regulatory approval are claimed.
 
-## Scientific objective
-
-Maximize worst-case balanced essential-basket fulfillment, then minimize cost, under common budget, storage, safety, procurement and allocation constraints. Compare fixed-policy, greedy and joint adaptive recovery under identical information and resources.
-
-No actual national performance, confirmed stakeholder partnership, or proven global novelty is claimed. All synthetic operational inputs and hypothetical shocks must be explicitly labeled.
-
-## Development status
-
-Concept and documentation available. Software implementation and experimental validation are pending unless a reviewed commit demonstrates otherwise. See [issues](https://github.com/othmanayari049-wq/ZAD-ALKHALEEJ/issues).
-
-The older concept SVGs in `assets/` and visual gallery remain as historical context; the refined Tamween scope and diagrams in this README and the architecture document take precedence.
+**One source of truth:** The master framework supersedes previous four/seven-commodity proposals. Archived documents and earlier SVGs are retained for history and may show outdated scope. No authorized government stock or confidential commercial records are assumed available.
