@@ -1,0 +1,10 @@
+Actual regression outcomes, extracted from executed log:
+delayed_eligible_transfer_base cost 60.5; coop cost 6.5, 6 kg eligible stock delivered after one day
+no_same_day_delivery base and coop cost 60.5, no delivery before lead time
+protected_reserve base cost 60.5; coop cost 33.5, 3 kg allowed
+expired_or_short_life_excluded base and coop cost 65.5
+financial_participation_cap_zero base and coop cost 60.5 (within tolerance)
+permission_disabled base and coop cost 60.5
+weighted CVaR fractional-tail test passed
+minimal zero-sum settlement test passed
+PASS: 6 integrated hand-derived cases + 2 independent risk/settlement checks

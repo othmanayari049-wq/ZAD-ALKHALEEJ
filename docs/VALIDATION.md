@@ -39,3 +39,6 @@ Use [MATHEMATICAL_PROTOCOL](MATHEMATICAL_PROTOCOL.md) for method selection and t
 
 ## G2 actual verification
 [Results](../g2/results/SUMMARY.md) and [tests](../g2/test_log.txt): 12 planning paths, 274 observation nodes, 3/3 solver optimal status, independent batch/pipeline and financial replay. 5/5 hand-checks, 8/8 offline stress diagnostics, separate hard terminal sensitivity. No Ni'mah comparison, held-out online test or MATLAB validation yet.
+
+## G3 actual evidence
+[Results](../g3/results/SUMMARY.md): matched cost and CVaR no-share/cooperation, soft/hard terminal variants, sampled epsilon frontier, zero rights and analytical tests. 22 verified runs, one time-limited. In-sample synthetic evidence only; risk-only and cooperative contributions isolated. Holdouts untouched.

@@ -59,3 +59,6 @@ Synthetic data and scenario engineering generated and structurally audited (see 
 
 ## G2 completed at synthetic planning-model level
 Implemented/solved and independently replayed both terminal variants of the five-commodity no-sharing stochastic baseline, plus five reduced fixtures and eight offline stress paths. [G2 completion](docs/G2_BASELINE_COMPLETION.md). G3 protected cooperation and matched risk-aware baseline next. No full engine or deployment claim.
+
+## G3 restricted scientific gate
+Protected transfer, CVaR, matched baselines and sampled Pareto trade-offs implemented and tested; [completion](docs/G3_COMPLETION.md). Broader unrestricted optimization and live controller pending. G4 observation-only rolling horizon and candidate search next.

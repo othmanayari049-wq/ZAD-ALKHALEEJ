@@ -25,3 +25,6 @@ Parallel work: data/engineering define G1 and G2; commercial lead validates buye
 
 ## G2 gate update
 G2 synthetic planning-model gate passed: exact independent stochastic MILP, positive lead times, age cohort and FEFO replay, fixed shared supplier quota, pathwise cash, soft terminal + separate hard sensitivity. See [completion](G2_BASELINE_COMPLETION.md) and [model](../g2/README.md). G3 next; compare identical resource/information/terminal conditions, and match CVaR objectives to separate risk and cooperation effects. Independent domain review, holdouts and MATLAB remain open.
+
+## G3 executed update
+[G3](G3_COMPLETION.md) restricted planning-tree model completed, eight analytical checks, 22 replay-verified model runs (one time-limited MILP). Full unrestricted activation/age-sensitive transfers and live evaluation remain open. G4 controller and CGPO, G5 held-out validation next.

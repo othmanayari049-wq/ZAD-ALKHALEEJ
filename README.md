@@ -58,3 +58,6 @@ flowchart TD
 
 ## G2 executed baseline
 [Python model and reproduction](g2/README.md) · [G2 completion](docs/G2_BASELINE_COMPLETION.md) · [Numerical result snapshot](g2/results/SUMMARY.md). G2 synthetic planning-tree baseline and hard-terminal sensitivity passed; all 5 hand-derived tests and 8 offline stress paths passed. **Next: G3 protected Ni'mah and matched risk-aware optimization.** No held-out online evaluation or MATLAB yet.
+
+## G3 executed protected-cooperation prototype
+[Model](g3/README.md) · [Results](g3/results/SUMMARY.md) · [Completion](docs/G3_COMPLETION.md). Restricted exact LP and time-limited conditional-reserve MILP tested. Matched risk-aware cooperation yields modest synthetic economic and tail-risk improvements. **Next G4 rolling-horizon and CGPO; G5 holdout/independent validation.**
