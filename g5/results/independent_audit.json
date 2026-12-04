@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "scenario_records": 400,
+  "verified_policy_runs": 1200,
+  "verified_network_days": 36000,
+  "errors": [],
+  "method": "Independent expiry-cohort accounting, no optimizer/controller imports"
+}

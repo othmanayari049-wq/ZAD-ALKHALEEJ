@@ -31,3 +31,6 @@ G2 synthetic planning-model gate passed: exact independent stochastic MILP, posi
 
 ## G4 update
 [G4](G4_COMPLETION.md) research prototype passed physical replay and regression checks. G5 frozen paired evaluation next. Online CVaR/terminal and stronger realized protections remain research tasks; no tuning on evaluation.
+
+## G5 completed at synthetic policy-evaluation level
+[G5](G5_COMPLETION.md): full frozen 400 scenarios and independent accounting, paired bootstrap, sensitivity, reduced enumeration. MATLAB pending. G6 application integration next, showing limitations and actual solver outputs. Do not tune on consumed holdout.

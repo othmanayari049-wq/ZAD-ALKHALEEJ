@@ -45,3 +45,6 @@ Use [MATHEMATICAL_PROTOCOL](MATHEMATICAL_PROTOCOL.md) for method selection and t
 
 ## G4 development evidence
 [Results](../g4/results/SUMMARY.md) and [policy freeze](../g4/POLICY_FREEZE.json). No holdout results yet. Report failed realized participation and tail-risk outcomes; no CGPO superiority claim.
+
+## G5 actual held-out results
+[Summary](../g5/results/SUMMARY.md) and [reproduction](../g5/README.md): full 400 synthetic paths, 1200 runs, independent ledger 36000 network-days, 800 settlement checks, paired bootstrap, 12 sensitivity configurations. MATLAB script not executed. Average gains do not establish tail or realized participation improvement guarantees.

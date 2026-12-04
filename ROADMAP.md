@@ -65,3 +65,6 @@ Protected transfer, CVaR, matched baselines and sampled Pareto trade-offs implem
 
 ## G4 executed
 Observation-only rolling horizon and CGPO benchmark implemented and tested. [Completion](docs/G4_COMPLETION.md). Frozen prototype is not commercially protected against all realized shocks. G5 400 held-out paths and MATLAB verification next.
+
+## G5 complete synthetic evaluation
+[Completion](docs/G5_COMPLETION.md). Full 400 paired paths, independent accounting and statistical evidence. MATLAB execution and stronger risk/participation remain pending. G6 application should display trade-offs and limitations. New policy tuning requires fresh holdouts.

@@ -64,3 +64,6 @@ flowchart TD
 
 ## G4 executed adaptive prototype
 [Controller and CGPO](g4/README.md) · [Results](g4/results/SUMMARY.md) · [Completion](docs/G4_COMPLETION.md) · [Frozen policies](g4/POLICY_FREEZE.json). 20 development paths, 3 policies, 1800 verified network-days; CGPO matches exact but greedy is cheaper computationally. G5: untouched held-out evaluation and independent verification.
+
+## G5 completed full synthetic evaluation
+[Reproduction](g5/README.md) · [Results](g5/results/SUMMARY.md) · [Completion](docs/G5_COMPLETION.md). 400/400 paths, 1200 policy runs, independent ledger and paired bootstrap. Mean cost and continuity improve; CVaR worsens and realized protection limited. MATLAB pending. Next G6 honest prototype/application.
