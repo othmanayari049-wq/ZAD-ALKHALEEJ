@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ZAD</string>
+    <string name="brand_title">ZAD ALKHALEEJ</string>
+    <string name="brand_arabic">زاد الخليج</string>
+    <string name="brand_tagline">Protecting a blessing. Engineering resilience.</string>
+    <string name="nav_command">Command</string>
+    <string name="nav_twin">Digital Twin</string>
+    <string name="nav_scenario">Scenario Lab</string>
+    <string name="nav_evidence">Evidence</string>
+    <string name="prototype_badge">G4-MPC-1.0 • SYNTHETIC PROTOTYPE</string>
+</resources>
