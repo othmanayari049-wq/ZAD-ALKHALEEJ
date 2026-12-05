@@ -48,3 +48,6 @@ Use [MATHEMATICAL_PROTOCOL](MATHEMATICAL_PROTOCOL.md) for method selection and t
 
 ## G5 actual held-out results
 [Summary](../g5/results/SUMMARY.md) and [reproduction](../g5/README.md): full 400 synthetic paths, 1200 runs, independent ledger 36000 network-days, 800 settlement checks, paired bootstrap, 12 sensitivity configurations. MATLAB script not executed. Average gains do not establish tail or realized participation improvement guarantees.
+
+## G6/G7 validation status
+[G6 integration](../g6/COMPLETION.md) audited 450 additional demonstration network-days, separate from G5 evaluation. G7 manuscript uses actual prior results, no new experiments or altered policy. [Manuscript](G7_MANUSCRIPT.md) documents limitations and reproduction. MATLAB unexecuted, no real operational validation.

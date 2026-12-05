@@ -1,0 +1,6 @@
+PASS independent ledger, lot reconciliation and transfer timing: 12 preset policy runs, 360 network-days
+PASS 6 invalid custom configurations rejected
+PASS custom scenario boundary and no alteration of frozen source
+PASS offline view, day controls, policy/preset/company filters, export, evidence, method and mobile overflow
+PASS offline view, day controls, policy/preset/company filters, export, evidence, method and mobile overflow
+PASS real HTTP health, HTML, custom simulation, 90 independently audited network-days and invalid-request rejection

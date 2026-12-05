@@ -34,3 +34,6 @@ G2 synthetic planning-model gate passed: exact independent stochastic MILP, posi
 
 ## G5 completed at synthetic policy-evaluation level
 [G5](G5_COMPLETION.md): full frozen 400 scenarios and independent accounting, paired bootstrap, sensitivity, reduced enumeration. MATLAB pending. G6 application integration next, showing limitations and actual solver outputs. Do not tune on consumed holdout.
+
+## G6/G7 delivery
+[G6](../g6/COMPLETION.md) local research PoC, 450 new audited network-days. [G7](G7_COMPLETION.md) full research working paper and draft competition assets. Original G6 source + G5 evidence JSON and G7 manuscript/figures are committed. G8 final roster, narration, permissions and submission pending. Round 2 target: authorized data, risk-aware adaptive model, stronger realized participant protection and pilot-ready prototype. Phase 3 real-life testing/MVP per handbook.

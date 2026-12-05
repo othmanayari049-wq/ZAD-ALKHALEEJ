@@ -1,0 +1,87 @@
+{
+  "n": 400,
+  "settlement_checks": 800,
+  "settlement_errors": [],
+  "guard_minus_physical_ablation": {
+    "cost": {
+      "mean": -0.24903611322370126,
+      "ci95": [
+        -6.572142510785816,
+        6.549867736231512
+      ],
+      "changed_paths": 124
+    },
+    "cash": {
+      "mean": 77.7111735959943,
+      "ci95": [
+        44.03707089070251,
+        115.42684506910686
+      ],
+      "changed_paths": 128
+    },
+    "mean_daily_ebci": {
+      "mean": 0.07668501871742787,
+      "ci95": [
+        0.042897646944426646,
+        0.11208116482368913
+      ],
+      "changed_paths": 100
+    },
+    "normalized_shortage_pct": {
+      "mean": -0.017472282184081,
+      "ci95": [
+        -0.025717817031405344,
+        -0.010098199348306325
+      ],
+      "changed_paths": 117
+    }
+  },
+  "protection_rates": {
+    "cooperative": {
+      "ex_post_financial_feasible": {
+        "rate_pct": 68.0,
+        "ci95_pct": [
+          63.24999999999999,
+          72.5
+        ]
+      },
+      "horizon_company_sku_no_worse": {
+        "rate_pct": 3.5000000000000004,
+        "ci95_pct": [
+          1.7500000000000002,
+          5.5
+        ]
+      },
+      "both": {
+        "rate_pct": 2.75,
+        "ci95_pct": [
+          1.25,
+          4.5
+        ]
+      }
+    },
+    "guarded": {
+      "ex_post_financial_feasible": {
+        "rate_pct": 68.0,
+        "ci95_pct": [
+          63.5,
+          72.5
+        ]
+      },
+      "horizon_company_sku_no_worse": {
+        "rate_pct": 5.5,
+        "ci95_pct": [
+          3.25,
+          7.75
+        ]
+      },
+      "both": {
+        "rate_pct": 5.0,
+        "ci95_pct": [
+          3.0,
+          7.249999999999999
+        ]
+      }
+    }
+  }
+}

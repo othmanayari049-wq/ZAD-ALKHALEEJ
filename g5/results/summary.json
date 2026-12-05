@@ -1,0 +1,584 @@
+{
+  "attempted_records": 400,
+  "fixed_prefix_attempted": 400,
+  "complete_paired": 400,
+  "target": 400,
+  "failed_ids": [],
+  "incomplete": false,
+  "bootstrap_seed": 541026,
+  "bootstrap_resamples": 10000,
+  "interval": "paired percentile, 95%; conditional on assumed synthetic scenario distribution, not real-world uncertainty",
+  "policies": {
+    "no_share": {
+      "cost": 196596.2826855547,
+      "cash": 149690.1180663986,
+      "mean_daily_ebci": 83.33407353108755,
+      "normalized_shortage_pct": 8.861130590376634,
+      "cvar90": 37.46492552471849,
+      "cvar95": 47.35037323091814,
+      "fallback_days": 0,
+      "replayed_days": 12000,
+      "projected_guard_records": 0,
+      "zero_worst_day": 242
+    },
+    "cooperative": {
+      "cost": 195900.4936171946,
+      "cash": 150886.7908217813,
+      "mean_daily_ebci": 85.59056528187953,
+      "normalized_shortage_pct": 8.431891365471381,
+      "cvar90": 37.688648465639254,
+      "cvar95": 47.51927877471428,
+      "fallback_days": 0,
+      "replayed_days": 12000,
+      "projected_guard_records": 0,
+      "zero_worst_day": 202
+    },
+    "guarded": {
+      "cost": 195900.24458108138,
+      "cash": 150964.50199537733,
+      "mean_daily_ebci": 85.66725030059698,
+      "normalized_shortage_pct": 8.414419083287301,
+      "cvar90": 37.67353316758422,
+      "cvar95": 47.51198966505488,
+      "fallback_days": 0,
+      "replayed_days": 12000,
+      "projected_guard_records": 12000,
+      "zero_worst_day": 202
+    }
+  },
+  "paired": {
+    "cooperative": {
+      "cost": {
+        "difference": -695.7890683601273,
+        "ci95": [
+          -851.0043288270606,
+          -548.8710000825945
+        ],
+        "relative_pct": -0.35391771342543893,
+        "n_positive": 128,
+        "n_negative": 272,
+        "n_tied": 0
+      },
+      "cash": {
+        "difference": 1196.6727553827282,
+        "ci95": [
+          998.0858323323174,
+          1397.4517200996197
+        ],
+        "relative_pct": 0.7994333699783146,
+        "n_positive": 301,
+        "n_negative": 99,
+        "n_tied": 0
+      },
+      "mean_daily_ebci": {
+        "difference": 2.2564917507919664,
+        "ci95": [
+          2.022825655116727,
+          2.4962107663471107
+        ],
+        "relative_pct": 2.7077660495621734,
+        "n_positive": 380,
+        "n_negative": 15,
+        "n_tied": 5
+      },
+      "normalized_shortage_pct": {
+        "difference": -0.42923922490525135,
+        "ci95": [
+          -0.5010973582602908,
+          -0.3578335675099871
+        ],
+        "relative_pct": -4.84406837849127,
+        "n_positive": 86,
+        "n_negative": 314,
+        "n_tied": 0
+      },
+      "cvar90": {
+        "difference": 0.22372294092076572,
+        "ci95": [
+          0.1229164256837004,
+          0.34091393300115086
+        ]
+      }
+    },
+    "guarded": {
+      "cost": {
+        "difference": -696.0381044733509,
+        "ci95": [
+          -852.9128629144116,
+          -548.6384695504568
+        ],
+        "relative_pct": -0.354044387292219,
+        "n_positive": 128,
+        "n_negative": 272,
+        "n_tied": 0
+      },
+      "cash": {
+        "difference": 1274.3839289787222,
+        "ci95": [
+          1072.5197791962603,
+          1476.1993113902706
+        ],
+        "relative_pct": 0.8513480685568295,
+        "n_positive": 306,
+        "n_negative": 94,
+        "n_tied": 0
+      },
+      "mean_daily_ebci": {
+        "difference": 2.3331767695093943,
+        "ci95": [
+          2.0986380275342236,
+          2.577648834295444
+        ],
+        "relative_pct": 2.799787254656415,
+        "n_positive": 388,
+        "n_negative": 7,
+        "n_tied": 5
+      },
+      "normalized_shortage_pct": {
+        "difference": -0.4467115070893324,
+        "ci95": [
+          -0.5194291857985066,
+          -0.37494495690235424
+        ],
+        "relative_pct": -5.04124730510653,
+        "n_positive": 84,
+        "n_negative": 316,
+        "n_tied": 0
+      },
+      "cvar90": {
+        "difference": 0.2086076428657293,
+        "ci95": [
+          0.10596385412200107,
+          0.3196945334552077
+        ]
+      }
+    }
+  },
+  "family": [
+    {
+      "family": "demand_surge",
+      "n": 65,
+      "policy": "no_share",
+      "cost": 246827.30319450793,
+      "cash": 216216.50437009457,
+      "mean_daily_ebci": 86.58259520728191,
+      "normalized_shortage_pct": 4.364747538076792
+    },
+    {
+      "family": "demand_surge",
+      "n": 65,
+      "policy": "cooperative",
+      "cost": 246517.53494413066,
+      "cash": 218422.5047510383,
+      "mean_daily_ebci": 88.62884577904131,
+      "normalized_shortage_pct": 3.851854094920805
+    },
+    {
+      "family": "demand_surge",
+      "n": 65,
+      "policy": "guarded",
+      "cost": 246516.26577496214,
+      "cash": 218565.50483025218,
+      "mean_daily_ebci": 88.73183586450544,
+      "normalized_shortage_pct": 3.8258852777591947
+    },
+    {
+      "family": "local_B",
+      "n": 67,
+      "policy": "no_share",
+      "cost": 177553.77371645457,
+      "cash": 150643.066365084,
+      "mean_daily_ebci": 85.45000198230561,
+      "normalized_shortage_pct": 3.813611494717456
+    },
+    {
+      "family": "local_B",
+      "n": 67,
+      "policy": "cooperative",
+      "cost": 174200.94791743363,
+      "cash": 154219.55499541367,
+      "mean_daily_ebci": 91.11003639441083,
+      "normalized_shortage_pct": 2.218464754495799
+    },
+    {
+      "family": "local_B",
+      "n": 67,
+      "policy": "guarded",
+      "cost": 174193.72603149238,
+      "cash": 154313.30533944975,
+      "mean_daily_ebci": 91.26281561624232,
+      "normalized_shortage_pct": 2.194204839518328
+    },
+    {
+      "family": "market_wide",
+      "n": 38,
+      "policy": "no_share",
+      "cost": 233349.23216886388,
+      "cash": 81098.83107929684,
+      "mean_daily_ebci": 60.15424319767714,
+      "normalized_shortage_pct": 34.85403517582335
+    },
+    {
+      "family": "market_wide",
+      "n": 38,
+      "policy": "cooperative",
+      "cost": 233538.26033647207,
+      "cash": 80879.32223237102,
+      "mean_daily_ebci": 61.18073935941923,
+      "normalized_shortage_pct": 34.95746320494593
+    },
+    {
+      "family": "market_wide",
+      "n": 38,
+      "policy": "guarded",
+      "cost": 233513.48027006435,
+      "cash": 80857.15953576649,
+      "mean_daily_ebci": 61.2005379284578,
+      "normalized_shortage_pct": 34.95329328114066
+    },
+    {
+      "family": "normal",
+      "n": 92,
+      "policy": "no_share",
+      "cost": 151195.78824965633,
+      "cash": 133919.19672830784,
+      "mean_daily_ebci": 95.50526478835506,
+      "normalized_shortage_pct": 1.3638453581776517
+    },
+    {
+      "family": "normal",
+      "n": 92,
+      "policy": "cooperative",
+      "cost": 150684.17639833293,
+      "cash": 134428.65447946006,
+      "mean_daily_ebci": 97.19596985056184,
+      "normalized_shortage_pct": 1.1086247941419733
+    },
+    {
+      "family": "normal",
+      "n": 92,
+      "policy": "guarded",
+      "cost": 150677.08968713152,
+      "cash": 134474.34168074516,
+      "mean_daily_ebci": 97.29922801902225,
+      "normalized_shortage_pct": 1.0969138897025563
+    },
+    {
+      "family": "prolonged",
+      "n": 66,
+      "policy": "no_share",
+      "cost": 214736.0631462156,
+      "cash": 135582.92103134946,
+      "mean_daily_ebci": 73.41672717214611,
+      "normalized_shortage_pct": 17.730118930761364
+    },
+    {
+      "family": "prolonged",
+      "n": 66,
+      "policy": "cooperative",
+      "cost": 214886.56498422558,
+      "cash": 135048.16709454756,
+      "mean_daily_ebci": 74.4784912638886,
+      "normalized_shortage_pct": 17.920627967478573
+    },
+    {
+      "family": "prolonged",
+      "n": 66,
+      "policy": "guarded",
+      "cost": 214897.5989389441,
+      "cash": 135143.57453449862,
+      "mean_daily_ebci": 74.48933210061558,
+      "normalized_shortage_pct": 17.898403309477068
+    },
+    {
+      "family": "temporary",
+      "n": 72,
+      "policy": "no_share",
+      "cost": 190955.1669241803,
+      "cash": 158029.0906660555,
+      "mean_daily_ebci": 84.20501382979427,
+      "normalized_shortage_pct": 5.3488432911904376
+    },
+    {
+      "family": "temporary",
+      "n": 72,
+      "policy": "cooperative",
+      "cost": 190905.31603680333,
+      "cash": 159312.6923614133,
+      "mean_daily_ebci": 85.95140213003245,
+      "normalized_shortage_pct": 5.008477260623461
+    },
+    {
+      "family": "temporary",
+      "n": 72,
+      "policy": "guarded",
+      "cost": 190923.81779862734,
+      "cash": 159393.94597467792,
+      "mean_daily_ebci": 85.98995562618921,
+      "normalized_shortage_pct": 4.994965625713578
+    }
+  ],
+  "commodities": [
+    {
+      "policy": "no_share",
+      "sku": "rice",
+      "unit": "kg",
+      "mean_demand": 19779.2775,
+      "mean_fulfilled": 18018.483634229473,
+      "mean_shortage": 1760.793865770527,
+      "fulfillment_pct": 91.09778471043481,
+      "mean_transfer": 0.0,
+      "mean_expiry": 0.0,
+      "mean_terminal": 296.283619418731
+    },
+    {
+      "policy": "no_share",
+      "sku": "sugar",
+      "unit": "kg",
+      "mean_demand": 12138.625,
+      "mean_fulfilled": 11250.865789473686,
+      "mean_shortage": 887.7592105263158,
+      "fulfillment_pct": 92.68649282331141,
+      "mean_transfer": 0.0,
+      "mean_expiry": 0.0,
+      "mean_terminal": 179.7297039473684
+    },
+    {
+      "policy": "no_share",
+      "sku": "oil",
+      "unit": "L",
+      "mean_demand": 10111.22,
+      "mean_fulfilled": 8898.413092300623,
+      "mean_shortage": 1212.806907699377,
+      "fulfillment_pct": 88.00533558067795,
+      "mean_transfer": 0.0,
+      "mean_expiry": 0.0,
+      "mean_terminal": 141.47580677142125
+    },
+    {
+      "policy": "no_share",
+      "sku": "flour",
+      "unit": "kg",
+      "mean_demand": 17702.7175,
+      "mean_fulfilled": 16301.832997492746,
+      "mean_shortage": 1400.8845025072544,
+      "fulfillment_pct": 92.08661324168307,
+      "mean_transfer": 0.0,
+      "mean_expiry": 0.0,
+      "mean_terminal": 276.49725001160203
+    },
+    {
+      "policy": "no_share",
+      "sku": "milk",
+      "unit": "L",
+      "mean_demand": 10058.5275,
+      "mean_fulfilled": 9152.690410630545,
+      "mean_shortage": 905.837089369455,
+      "fulfillment_pct": 90.99433700042621,
+      "mean_transfer": 0.0,
+      "mean_expiry": 0.0,
+      "mean_terminal": 159.99852058022464
+    },
+    {
+      "policy": "cooperative",
+      "sku": "rice",
+      "unit": "kg",
+      "mean_demand": 19779.2775,
+      "mean_fulfilled": 18119.9344224024,
+      "mean_shortage": 1659.3430775976024,
+      "fulfillment_pct": 91.61069924016384,
+      "mean_transfer": 355.59888211382116,
+      "mean_expiry": 0.0,
+      "mean_terminal": 287.7288021487237
+    },
+    {
+      "policy": "cooperative",
+      "sku": "sugar",
+      "unit": "kg",
+      "mean_demand": 12138.625,
+      "mean_fulfilled": 11314.137681155089,
+      "mean_shortage": 824.4873188449108,
+      "fulfillment_pct": 93.20773712965915,
+      "mean_transfer": 318.7576315789474,
+      "mean_expiry": 0.0,
+      "mean_terminal": 175.72885373701803
+    },
+    {
+      "policy": "cooperative",
+      "sku": "oil",
+      "unit": "L",
+      "mean_demand": 10111.22,
+      "mean_fulfilled": 8940.944554745143,
+      "mean_shortage": 1170.2754452548581,
+      "fulfillment_pct": 88.42597188811185,
+      "mean_transfer": 128.73349206349204,
+      "mean_expiry": 0.0,
+      "mean_terminal": 137.1839073963444
+    },
+    {
+      "policy": "cooperative",
+      "sku": "flour",
+      "unit": "kg",
+      "mean_demand": 17702.7175,
+      "mean_fulfilled": 16364.045750000001,
+      "mean_shortage": 1338.67175,
+      "fulfillment_pct": 92.43804376361992,
+      "mean_transfer": 226.21104545454546,
+      "mean_expiry": 0.0,
+      "mean_terminal": 271.23538027849463
+    },
+    {
+      "policy": "cooperative",
+      "sku": "milk",
+      "unit": "L",
+      "mean_demand": 10058.5275,
+      "mean_fulfilled": 9198.233508588466,
+      "mean_shortage": 860.2939914115344,
+      "fulfillment_pct": 91.44711796620794,
+      "mean_transfer": 182.7881230278183,
+      "mean_expiry": 0.0,
+      "mean_terminal": 155.884877243121
+    },
+    {
+      "policy": "guarded",
+      "sku": "rice",
+      "unit": "kg",
+      "mean_demand": 19779.2775,
+      "mean_fulfilled": 18123.2373100244,
+      "mean_shortage": 1656.0401899755984,
+      "fulfillment_pct": 91.62739796751626,
+      "mean_transfer": 350.3467883868743,
+      "mean_expiry": 0.0,
+      "mean_terminal": 287.858253440762
+    },
+    {
+      "policy": "guarded",
+      "sku": "sugar",
+      "unit": "kg",
+      "mean_demand": 12138.625,
+      "mean_fulfilled": 11314.858043064962,
+      "mean_shortage": 823.7669569350381,
+      "fulfillment_pct": 93.21367159019215,
+      "mean_transfer": 315.2870723444395,
+      "mean_expiry": 0.0,
+      "mean_terminal": 175.8043799299711
+    },
+    {
+      "policy": "guarded",
+      "sku": "oil",
+      "unit": "L",
+      "mean_demand": 10111.22,
+      "mean_fulfilled": 8943.611037225588,
+      "mean_shortage": 1167.6089627744116,
+      "fulfillment_pct": 88.4523434088625,
+      "mean_transfer": 127.57368906760526,
+      "mean_expiry": 0.0,
+      "mean_terminal": 137.16224078828475
+    },
+    {
+      "policy": "guarded",
+      "sku": "flour",
+      "unit": "kg",
+      "mean_demand": 17702.7175,
+      "mean_fulfilled": 16368.811932963068,
+      "mean_shortage": 1333.9055670369312,
+      "fulfillment_pct": 92.46496721739511,
+      "mean_transfer": 224.45880599143416,
+      "mean_expiry": 0.0,
+      "mean_terminal": 271.7697366618531
+    },
+    {
+      "policy": "guarded",
+      "sku": "milk",
+      "unit": "L",
+      "mean_demand": 10058.5275,
+      "mean_fulfilled": 9200.102218593045,
+      "mean_shortage": 858.425281406956,
+      "fulfillment_pct": 91.46569633172494,
+      "mean_transfer": 180.70465513384562,
+      "mean_expiry": 0.0,
+      "mean_terminal": 155.91288501599757
+    }
+  ],
+  "firm": [
+    {
+      "policy": "no_share",
+      "company": "A",
+      "mean_cost": 62363.37699656498,
+      "mean_normalized_shortage_pct": 8.553856049541501,
+      "service_no_worse": null
+    },
+    {
+      "policy": "no_share",
+      "company": "B",
+      "mean_cost": 75411.33028808264,
+      "mean_normalized_shortage_pct": 11.156265289725678,
+      "service_no_worse": null
+    },
+    {
+      "policy": "no_share",
+      "company": "C",
+      "mean_cost": 58821.575400907124,
+      "mean_normalized_shortage_pct": 6.873270431862722,
+      "service_no_worse": null
+    },
+    {
+      "policy": "cooperative",
+      "company": "A",
+      "mean_cost": 62616.52213800196,
+      "mean_normalized_shortage_pct": 8.272460113809133,
+      "service_no_worse": 107
+    },
+    {
+      "policy": "cooperative",
+      "company": "B",
+      "mean_cost": 72473.43851159145,
+      "mean_normalized_shortage_pct": 9.828808214764063,
+      "service_no_worse": 251
+    },
+    {
+      "policy": "cooperative",
+      "company": "C",
+      "mean_cost": 60810.53296760121,
+      "mean_normalized_shortage_pct": 7.194405767840951,
+      "service_no_worse": 37
+    },
+    {
+      "policy": "guarded",
+      "company": "A",
+      "mean_cost": 62640.75524003031,
+      "mean_normalized_shortage_pct": 8.273823684517165,
+      "service_no_worse": 113
+    },
+    {
+      "policy": "guarded",
+      "company": "B",
+      "mean_cost": 72475.85734072268,
+      "mean_normalized_shortage_pct": 9.789944592368919,
+      "service_no_worse": 279
+    },
+    {
+      "policy": "guarded",
+      "company": "C",
+      "mean_cost": 60783.632000328376,
+      "mean_normalized_shortage_pct": 7.179488972975821,
+      "service_no_worse": 46
+    }
+  ],
+  "protection": {
+    "cooperative": {
+      "financial_feasible": 272,
+      "all_firm_sku_service_protected": 14,
+      "joint_protected": 11,
+      "expected_gross_settlement_conditional": 2639.560334665801,
+      "max_absolute_settlement": 5439.97829374345
+    },
+    "guarded": {
+      "financial_feasible": 272,
+      "all_firm_sku_service_protected": 22,
+      "joint_protected": 20,
+      "expected_gross_settlement_conditional": 2603.075044370727,
+      "max_absolute_settlement": 5301.777687293354
+    }
+  }
+}

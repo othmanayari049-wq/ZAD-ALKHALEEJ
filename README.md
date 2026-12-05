@@ -67,3 +67,6 @@ flowchart TD
 
 ## G5 completed full synthetic evaluation
 [Reproduction](g5/README.md) · [Results](g5/results/SUMMARY.md) · [Completion](docs/G5_COMPLETION.md). 400/400 paths, 1200 policy runs, independent ledger and paired bootstrap. Mean cost and continuity improve; CVaR worsens and realized protection limited. MATLAB pending. Next G6 honest prototype/application.
+
+## G6/G7 executed integration and working paper
+[Local application](g6/README.md) · [G6 completion](g6/COMPLETION.md) · [Full G7 manuscript](docs/G7_MANUSCRIPT.md) · [G7 submission preparation](docs/G7_COMPLETION.md) · [Video script](g7/VIDEO_SCRIPT.md). Original G6 source and exact G5 evidence JSON are committed; rebuild offline HTML via `python g6/build.py`. G7 full working paper and eight-slide/timed rehearsal materials prepared separately. **Next: confirm team roster, final narration, accessible PoC/video/folder, and submit before organizer deadline.** Real-company data, online CVaR, stronger realized protection, MATLAB execution and commercial validation remain open.

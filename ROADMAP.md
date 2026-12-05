@@ -68,3 +68,6 @@ Observation-only rolling horizon and CGPO benchmark implemented and tested. [Com
 
 ## G5 complete synthetic evaluation
 [Completion](docs/G5_COMPLETION.md). Full 400 paired paths, independent accounting and statistical evidence. MATLAB execution and stronger risk/participation remain pending. G6 application should display trade-offs and limitations. New policy tuning requires fresh holdouts.
+
+## G6/G7 update — 5 December 2026
+[G6 application](g6/README.md) integrated and audited, original source now committed. [G7 manuscript](docs/G7_MANUSCRIPT.md) consolidates evidence and limitations; [Round 1 preparation](docs/G7_COMPLETION.md) includes draft deck and video. G8 final team review/access/upload pending. Do not claim live deployment, trained AI, CGPO superiority or real-world performance.
