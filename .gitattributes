@@ -1,0 +1,2 @@
+# Input files are checked by hash, so Git must not change their line endings on Windows.
+* -text

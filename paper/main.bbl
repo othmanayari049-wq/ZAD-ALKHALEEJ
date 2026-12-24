@@ -1,0 +1,297 @@
+\begin{thebibliography}{39}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Hassna et~al.(2025)Hassna, Mahmood, Namany, Elomri, and
+  Al-Ansari]{hassna}
+Bashar Hassna, Farhat Mahmood, Sarah Namany, Adel Elomri, and Tareq Al-Ansari.
+\newblock Optimizing {Qatar}'s food import resilience: A multi-objective
+  framework integrating water requirement variability for key crops.
+\newblock \emph{Sustainability}, 17\penalty0 (5):\penalty0 2025, 2025.
+\newblock \doi{10.3390/su17052025}.
+
+\bibitem[Al-Dobashi and Wright(2026)]{aldobashi}
+Hussein Al-Dobashi and Steven Wright.
+\newblock Stress-testing food security in a socio-ecological system: {Qatar}'s
+  adaptive responses to sequential shocks.
+\newblock \emph{Systems}, 14\penalty0 (1):\penalty0 46, 2026.
+\newblock \doi{10.3390/systems14010046}.
+
+\bibitem[Kaitibie et~al.(2022)Kaitibie, Irungu, Ng'ombe, and
+  Missiame]{kaitibie}
+Simeon Kaitibie, Patrick Irungu, John~N. Ng'ombe, and Arnold Missiame.
+\newblock Managing food imports for food security in {Qatar}.
+\newblock \emph{Economies}, 10\penalty0 (7):\penalty0 168, 2022.
+\newblock \doi{10.3390/economies10070168}.
+
+\bibitem[Hobbs(2020)]{hobbs}
+Jill~E. Hobbs.
+\newblock Food supply chains during the {COVID-19} pandemic.
+\newblock \emph{Canadian Journal of Agricultural Economics}, 68\penalty0
+  (2):\penalty0 171--176, 2020.
+\newblock \doi{10.1111/cjag.12237}.
+
+\bibitem[Paterson et~al.(2011)Paterson, Kiesm{\"u}ller, Teunter, and
+  Glazebrook]{paterson}
+Colin Paterson, Gudrun Kiesm{\"u}ller, Ruud Teunter, and Kevin Glazebrook.
+\newblock Inventory models with lateral transshipments: A review.
+\newblock \emph{European Journal of Operational Research}, 210\penalty0
+  (2):\penalty0 125--136, 2011.
+\newblock \doi{10.1016/j.ejor.2010.05.048}.
+
+\bibitem[Grahovac and Chakravarty(2001)]{grahovac}
+Jovan Grahovac and Amiya Chakravarty.
+\newblock Sharing and lateral transshipment of inventory in a supply chain with
+  expensive low-demand items.
+\newblock \emph{Management Science}, 47\penalty0 (4):\penalty0 579--594, 2001.
+\newblock \doi{10.1287/mnsc.47.4.579.9826}.
+
+\bibitem[Glazebrook et~al.(2015)Glazebrook, Paterson, Rauscher, and
+  Archibald]{glazebrook}
+Kevin Glazebrook, Colin Paterson, Sandra Rauscher, and Thomas Archibald.
+\newblock Benefits of hybrid lateral transshipments in multi-item inventory
+  systems under periodic replenishment.
+\newblock \emph{Production and Operations Management}, 24\penalty0
+  (2):\penalty0 311--324, 2015.
+\newblock \doi{10.1111/poms.12233}.
+
+\bibitem[Ekren et~al.(2021)Ekren, Mangla, Turhanlar, Kazancoglu, and Li]{ekren}
+Banu~Yetkin Ekren, Sachin~Kumar Mangla, Ecem~Eroglu Turhanlar, Yigit
+  Kazancoglu, and Guo Li.
+\newblock Lateral inventory share-based models for {IoT}-enabled {E}-commerce
+  sustainable food supply networks.
+\newblock \emph{Computers \& Operations Research}, 130:\penalty0 105237, 2021.
+\newblock \doi{10.1016/j.cor.2021.105237}.
+
+\bibitem[Liao et~al.(2020)Liao, Li, Hu, Li, and Shen]{liao}
+Yi~Liao, Jun Li, Xinxin Hu, Ying Li, and Wenjing Shen.
+\newblock Application of lateral transshipment in cost reduction of
+  decentralized systems.
+\newblock \emph{Sustainability}, 12\penalty0 (12):\penalty0 5081, 2020.
+\newblock \doi{10.3390/su12125081}.
+
+\bibitem[Rudi et~al.(2001)Rudi, Kapur, and Pyke]{rudi}
+Nils Rudi, Sandeep Kapur, and David~F. Pyke.
+\newblock A two-location inventory model with transshipment and local decision
+  making.
+\newblock \emph{Management Science}, 47\penalty0 (12):\penalty0 1668--1680,
+  2001.
+\newblock \doi{10.1287/mnsc.47.12.1668.10235}.
+
+\bibitem[Anupindi et~al.(2001)Anupindi, Bassok, and Zemel]{anupindi}
+Ravi Anupindi, Yehuda Bassok, and Eitan Zemel.
+\newblock A general framework for the study of decentralized distribution
+  systems.
+\newblock \emph{Manufacturing \& Service Operations Management}, 3\penalty0
+  (4):\penalty0 349--368, 2001.
+\newblock \doi{10.1287/msom.3.4.349.9973}.
+
+\bibitem[Slikker et~al.(2005)Slikker, Fransoo, and Wouters]{slikker}
+Marco Slikker, Jan Fransoo, and Marc Wouters.
+\newblock Cooperation between multiple news-vendors with transshipments.
+\newblock \emph{European Journal of Operational Research}, 167\penalty0
+  (2):\penalty0 370--380, 2005.
+\newblock \doi{10.1016/j.ejor.2004.03.014}.
+
+\bibitem[Nagarajan and So{\v{s}}i{\'c}(2008)]{nagarajan}
+Mahesh Nagarajan and Greys So{\v{s}}i{\'c}.
+\newblock Game-theoretic analysis of cooperation among supply chain agents:
+  Review and extensions.
+\newblock \emph{European Journal of Operational Research}, 187\penalty0
+  (3):\penalty0 719--745, 2008.
+\newblock \doi{10.1016/j.ejor.2006.05.045}.
+
+\bibitem[Tomlin(2006)]{tomlin}
+Brian Tomlin.
+\newblock On the value of mitigation and contingency strategies for managing
+  supply chain disruption risks.
+\newblock \emph{Management Science}, 52\penalty0 (5):\penalty0 639--657, 2006.
+\newblock \doi{10.1287/mnsc.1060.0515}.
+
+\bibitem[Snyder et~al.(2016)Snyder, Atan, Peng, Rong, Schmitt, and
+  Sinsoysal]{snyder}
+Lawrence~V. Snyder, Z{\"u}mb{\"u}l Atan, Peng Peng, Ying Rong, Amanda~J.
+  Schmitt, and Burcu Sinsoysal.
+\newblock {OR/MS} models for supply chain disruptions: A review.
+\newblock \emph{IIE Transactions}, 48\penalty0 (2):\penalty0 89--109, 2016.
+\newblock \doi{10.1080/0740817X.2015.1067735}.
+
+\bibitem[Hosseini et~al.(2019)Hosseini, Ivanov, and Dolgui]{hosseini}
+Seyedmohsen Hosseini, Dmitry Ivanov, and Alexandre Dolgui.
+\newblock Review of quantitative methods for supply chain resilience analysis.
+\newblock \emph{Transportation Research Part E: Logistics and Transportation
+  Review}, 125:\penalty0 285--307, 2019.
+\newblock \doi{10.1016/j.tre.2019.03.001}.
+
+\bibitem[Avci(2019)]{avci}
+Mualla~Gonca Avci.
+\newblock Lateral transshipment and expedited shipping in disruption recovery:
+  A mean-{CVaR} approach.
+\newblock \emph{Computers \& Industrial Engineering}, 130:\penalty0 35--49,
+  2019.
+\newblock \doi{10.1016/j.cie.2019.02.013}.
+
+\bibitem[Kim et~al.(2024)Kim, Kim, and Lee]{kim}
+Byeongmok Kim, Jong~Gwang Kim, and Seokcheon Lee.
+\newblock A multi-agent reinforcement learning model for inventory
+  transshipments under supply chain disruption.
+\newblock \emph{IISE Transactions}, 56\penalty0 (7):\penalty0 715--728, 2024.
+\newblock \doi{10.1080/24725854.2023.2217248}.
+
+\bibitem[Duong and Chong(2020)]{duong}
+Linh Nguyen~Khanh Duong and Josephine Chong.
+\newblock Supply chain collaboration in the presence of disruptions: A
+  literature review.
+\newblock \emph{International Journal of Production Research}, 58\penalty0
+  (11):\penalty0 3488--3507, 2020.
+\newblock \doi{10.1080/00207543.2020.1712491}.
+
+\bibitem[Bijvank and Vis(2011)]{bijvank}
+Marco Bijvank and Iris F.~A. Vis.
+\newblock Lost-sales inventory theory: A review.
+\newblock \emph{European Journal of Operational Research}, 215\penalty0
+  (1):\penalty0 1--13, 2011.
+\newblock \doi{10.1016/j.ejor.2011.02.004}.
+
+\bibitem[Zipkin(2008)]{zipkin}
+Paul Zipkin.
+\newblock Old and new methods for lost-sales inventory systems.
+\newblock \emph{Operations Research}, 56\penalty0 (5):\penalty0 1256--1263,
+  2008.
+\newblock \doi{10.1287/opre.1070.0471}.
+
+\bibitem[Huh et~al.(2009)Huh, Janakiraman, Muckstadt, and
+  Rusmevichientong]{huh}
+Woonghee~Tim Huh, Ganesh Janakiraman, John~A. Muckstadt, and Paat
+  Rusmevichientong.
+\newblock Asymptotic optimality of order-up-to policies in lost sales inventory
+  systems.
+\newblock \emph{Management Science}, 55\penalty0 (3):\penalty0 404--420, 2009.
+\newblock \doi{10.1287/mnsc.1080.0945}.
+
+\bibitem[Bertsimas and Thiele(2006)]{bertsimas}
+Dimitris Bertsimas and Aur{\'e}lie Thiele.
+\newblock A robust optimization approach to inventory theory.
+\newblock \emph{Operations Research}, 54\penalty0 (1):\penalty0 150--168, 2006.
+\newblock \doi{10.1287/opre.1050.0238}.
+
+\bibitem[Gijsbrechts et~al.(2022)Gijsbrechts, Boute, {Van Mieghem}, and
+  Zhang]{gijsbrechts}
+Joren Gijsbrechts, Robert~N. Boute, Jan~A. {Van Mieghem}, and Dennis~J. Zhang.
+\newblock Can deep reinforcement learning improve inventory management?
+  {P}erformance on lost sales, dual-sourcing, and multi-echelon problems.
+\newblock \emph{Manufacturing \& Service Operations Management}, 24\penalty0
+  (3):\penalty0 1349--1368, 2022.
+\newblock \doi{10.1287/msom.2021.1064}.
+
+\bibitem[Nahmias(1982)]{nahmias}
+Steven Nahmias.
+\newblock Perishable inventory theory: A review.
+\newblock \emph{Operations Research}, 30\penalty0 (4):\penalty0 680--708, 1982.
+\newblock \doi{10.1287/opre.30.4.680}.
+
+\bibitem[Sahin et~al.(2013)Sahin, Narayanan, and Robinson]{sahin}
+Funda Sahin, Arunachalam Narayanan, and E.~Powell Robinson.
+\newblock Rolling horizon planning in supply chains: Review, implications and
+  directions for future research.
+\newblock \emph{International Journal of Production Research}, 51\penalty0
+  (18):\penalty0 5413--5436, 2013.
+\newblock \doi{10.1080/00207543.2013.775523}.
+
+\bibitem[Dural-Selcuk et~al.(2020)Dural-Selcuk, Rossi, Kilic, and Tarim]{dural}
+Gozdem Dural-Selcuk, Roberto Rossi, Onur~A. Kilic, and S.~Armagan Tarim.
+\newblock The benefit of receding horizon control: Near-optimal policies for
+  stochastic inventory control.
+\newblock \emph{Omega}, 97:\penalty0 102091, 2020.
+\newblock \doi{10.1016/j.omega.2019.07.007}.
+
+\bibitem[Thevenin et~al.(2021)Thevenin, Adulyasak, and Cordeau]{thevenin}
+Simon Thevenin, Yossiri Adulyasak, and Jean-Fran{\c{c}}ois Cordeau.
+\newblock Material requirements planning under demand uncertainty using
+  stochastic optimization.
+\newblock \emph{Production and Operations Management}, 30\penalty0
+  (2):\penalty0 475--493, 2021.
+\newblock \doi{10.1111/poms.13277}.
+
+\bibitem[Forel and Grunow(2023)]{forel}
+Alexandre Forel and Martin Grunow.
+\newblock Dynamic stochastic lot sizing with forecast evolution in
+  rolling-horizon planning.
+\newblock \emph{Production and Operations Management}, 32\penalty0
+  (2):\penalty0 449--468, 2023.
+\newblock \doi{10.1111/poms.13881}.
+
+\bibitem[Schwartz et~al.(2006)Schwartz, Wang, and Rivera]{schwartz}
+Jay~D. Schwartz, Wenlin Wang, and Daniel~E. Rivera.
+\newblock Simulation-based optimization of process control policies for
+  inventory management in supply chains.
+\newblock \emph{Automatica}, 42\penalty0 (8):\penalty0 1311--1320, 2006.
+\newblock \doi{10.1016/j.automatica.2006.03.019}.
+
+\bibitem[Chen and Chen(2025)]{chen}
+Shengjie Chen and Yanju Chen.
+\newblock Designing a resilient supply chain network: A multi-objective
+  data-driven distributionally robust optimization method.
+\newblock \emph{Computers \& Operations Research}, 173:\penalty0 106868, 2025.
+\newblock \doi{10.1016/j.cor.2024.106868}.
+
+\bibitem[Asghari et~al.(2027)Asghari, Afshari, Jaber, and Searcy]{asghari}
+Mohammad Asghari, Hamid Afshari, Mohamad~Y. Jaber, and Cory Searcy.
+\newblock Cascading disruptions in multi-factory supply chains:
+  Stability-constrained distributionally robust planning.
+\newblock \emph{European Journal of Operational Research}, 337\penalty0
+  (2):\penalty0 830--848, 2027.
+\newblock \doi{10.1016/j.ejor.2026.07.022}.
+
+\bibitem[Ashraf et~al.(2026)Ashraf, Ali, and Eltawil]{ashraf}
+Mahmoud Ashraf, Islam Ali, and Amr Eltawil.
+\newblock A hybrid deep learning-based approach for disruption detection and
+  recovery planning in a prototype cognitive digital supply chain twin.
+\newblock \emph{Expert Systems with Applications}, 297:\penalty0 129531, 2026.
+\newblock \doi{10.1016/j.eswa.2025.129531}.
+
+\bibitem[Yordanova and Nozari(2026)]{yordanova}
+Zornitsa Yordanova and Hamed Nozari.
+\newblock Fuzzy--{AI} digital twins for sustainable, resilient food supply
+  chains.
+\newblock \emph{International Journal of Information Management Data Insights},
+  6\penalty0 (2):\penalty0 100458, 2026.
+\newblock \doi{10.1016/j.jjimei.2026.100458}.
+
+\bibitem[Rockafellar and Uryasev(2000)]{rockafellar}
+R.~Tyrrell Rockafellar and Stanislav Uryasev.
+\newblock Optimization of conditional value-at-risk.
+\newblock \emph{Journal of Risk}, 2\penalty0 (3):\penalty0 21--41, 2000.
+\newblock \doi{10.21314/JOR.2000.038}.
+
+\bibitem[Efron(1979)]{efron}
+Bradley Efron.
+\newblock Bootstrap methods: Another look at the jackknife.
+\newblock \emph{Annals of Statistics}, 7\penalty0 (1):\penalty0 1--26, 1979.
+\newblock \doi{10.1214/aos/1176344552}.
+
+\bibitem[Holm(1979)]{holm}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+\newblock URL \url{https://www.jstor.org/stable/4615733}.
+
+\bibitem[Huangfu and Hall(2018)]{huangfu}
+Q.~Huangfu and J.~A.~J. Hall.
+\newblock Parallelizing the dual revised simplex method.
+\newblock \emph{Mathematical Programming Computation}, 10\penalty0
+  (1):\penalty0 119--142, 2018.
+\newblock \doi{10.1007/s12532-017-0130-5}.
+
+\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, et~al.]{virtanen}
+Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, et~al.
+\newblock {SciPy} 1.0: Fundamental algorithms for scientific computing in
+  {Python}.
+\newblock \emph{Nature Methods}, 17\penalty0 (3):\penalty0 261--272, 2020.
+\newblock \doi{10.1038/s41592-019-0686-2}.
+
+\end{thebibliography}
