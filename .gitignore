@@ -17,3 +17,8 @@ g5/results/E*.json.gz
 g5/results/*.tmp
 g9_confirm/confirm/
 g5/figures/
+g5/results/commodities.csv
+g5/results/family.csv
+g5/results/firm.csv
+g5/results/paired_scenarios.csv
+g9_confirm/figures/*.png

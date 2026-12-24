@@ -24,7 +24,7 @@ def main():
     for nm,folder,seed in [('original',ROOT/'g5/results',541026),('confirm',HERE/'confirm',20261225)]:
         M=load_mpc(folder);ids_=list(M);n=len(ids_);fam=np.array([M[i]['meta']['family'] for i in ids_]);R={x['no']['id']:x for x in RS[nm]};assert set(R)==set(ids_)
         A={('mpc','no'):[M[i]['policies']['no_share'] for i in ids_],('mpc','phys'):[M[i]['policies']['cooperative'] for i in ids_],('mpc','yes'):[M[i]['policies']['guarded'] for i in ids_],('rule','no'):[R[i]['no'] for i in ids_],('rule','yes'):[R[i]['yes'] for i in ids_]}
-        V={k:{m:np.array([r[m] for r in v]) for m in KS} for k,v in A.items()};ids=np.random.default_rng(seed).integers(0,n,(B,n));o=dict(n=n,families={f:int((fam==f).sum()) for f in set(fam)})
+        V={k:{m:np.array([r[m] for r in v]) for m in KS} for k,v in A.items()};ids=np.random.default_rng(seed).integers(0,n,(B,n));o=dict(n=n,families={f:int((fam==f).sum()) for f in sorted(set(fam))})
         o['levels']={'_'.join(k):{**{m:float(x.mean()) for m,x in v.items()},'cvar90':float(cvar(v['normalized_shortage_pct'])),'cvar95':float(cvar(v['normalized_shortage_pct'],.95)),'zero_day':int(sum(r['worst_daily_ebci']<=1e-8 for r in A[k]))} for k,v in V.items()}
         o['mpc_share']=test(V['mpc','no'],V['mpc','yes'],ids);o['rule_share']=test(V['rule','no'],V['rule','yes'],ids);o['ordering']=test(V['mpc','no'],V['rule','no'],ids);o['rule_vs_guarded']=test(V['mpc','yes'],V['rule','no'],ids);o['rule_share_vs_guarded']=test(V['mpc','yes'],V['rule','yes'],ids)
         # difference in sharing effects between ordering policies

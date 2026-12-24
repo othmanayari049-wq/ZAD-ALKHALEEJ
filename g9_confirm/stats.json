@@ -2,12 +2,12 @@
  "original": {
   "n": 400,
   "families": {
-   "temporary": 72,
-   "market_wide": 38,
+   "demand_surge": 65,
    "local_B": 67,
+   "market_wide": 38,
    "normal": 92,
    "prolonged": 66,
-   "demand_surge": 65
+   "temporary": 72
   },
   "levels": {
    "mpc_no": {
@@ -808,12 +808,12 @@
  "confirm": {
   "n": 1000,
   "families": {
-   "temporary": 200,
-   "market_wide": 96,
+   "demand_surge": 148,
    "local_B": 191,
+   "market_wide": 96,
    "normal": 211,
    "prolonged": 154,
-   "demand_surge": 148
+   "temporary": 200
   },
   "levels": {
    "mpc_no": {
