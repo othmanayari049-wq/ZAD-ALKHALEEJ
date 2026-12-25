@@ -1,5 +1,10 @@
 # Manuscript
-`ZAD_manuscript.pdf` is the compiled paper. To rebuild it, run `latexmk -pdf main.tex` in this folder, or upload the folder to Overleaf. Text in red still needs input from the authors.
+
+[Full manuscript](ZAD_manuscript.pdf) · [Anonymous manuscript](ZAD_anonymous.pdf) · [Public research materials](https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing)
+
+The source files are [main.tex](main.tex) and [blinded.tex](blinded.tex). Each uses the same [bibliography](references.bib) and three monochrome vector figures. Run pdfLaTeX, BibTeX and then pdfLaTeX twice on the selected file, or use latexmk. Include the figures directory and bibliography in the source ZIP.
+
+The full copy marks the author details and AI information that remain to be completed. Confirm any additional AI use in both versions before submission. The anonymous copy omits the team name, author details and identifying repository links.
 
 | In the paper | Script | Data |
 |---|---|---|

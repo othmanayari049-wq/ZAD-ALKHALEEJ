@@ -1,43 +1,88 @@
-% Compile: latexmk -pdf main.tex   (or pdflatex, bibtex, pdflatex, pdflatex)
-\documentclass[11pt,a4paper]{article}
+% Compile with pdfLaTeX, BibTeX, then pdfLaTeX twice.
+\documentclass[a4paper,10pt,twocolumn]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{mathptmx}
-\usepackage[scaled=.9]{helvet}
-\usepackage{textcomp}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{amsmath}
-\usepackage{graphicx,booktabs,tabularx,xcolor,microtype,enumitem}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{mathptmx,courier,textcomp}
+\usepackage[left=17mm,right=17mm,top=21mm,bottom=20mm,headheight=13pt,headsep=12pt,footskip=23pt]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,microtype,enumitem}
+\usepackage[gray]{xcolor}
+\usepackage{caption,fancyhdr,titlesec,stfloats,flushend,needspace}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{doi}
-\usepackage{orcidlink}
-% \usepackage{lineno}\linenumbers   % switch on if the journal wants line numbers
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape M. Ayari et al.}
+\fancyhead[R]{\small\itshape Inventory sharing under supply disruption}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\itshape}{\thesubsection.}{.48em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+\setlength{\columnsep}{6.5mm}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt plus .25pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\dblfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\setcounter{dbltopnumber}{3}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\raggedbottom\setlength{\bibsep}{2pt plus .3pt}\renewcommand{\bibfont}{\footnotesize}
+\widowpenalty=7000 \clubpenalty=7000
+\setlist[itemize]{leftmargin=1em,label=\textendash,topsep=2pt,itemsep=1pt,parsep=0pt}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{name=Fig.}
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
 \newcommand{\thead}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
-% Anything still missing prints in red. Remove \todo{...} once filled in.
-\newcommand{\todo}[1]{\textcolor{red!75!black}{\textit{[#1]}}}
-\hypersetup{pdftitle={Inventory sharing among food distributors under supply disruption},pdfauthor={Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali}}
-\title{\bfseries Inventory sharing among food distributors under supply disruption: separating the value of sharing from the value of ordering}
-% ORCID: replace \todo{ORCID} by \orcidlink{0000-0000-0000-0000}
-\author{Mohamed Ayari\thanks{Corresponding author. \todo{email address}}~\todo{ORCID}\quad Andrea Tancio~\todo{ORCID}\quad Mezna Gawas\quad Mohammed Ali}
-\date{\todo{Affiliation of each author: department, institution, city, country}}
-\begin{document}
-\maketitle
-\begin{abstract}
-\noindent Food distributors could cover local shortages by sharing stock, but each firm must protect its own customers, budget and reserve. It is also unclear how much of a measured sharing benefit reflects a weak ordering policy. We separate the two effects in a synthetic 30-day benchmark with three distributors, five staple foods and six disruption families. Conditional sharing is tested under a rolling-horizon optimizer (MPC) and under a simple order-up-to rule. The MPC policies were frozen before evaluation on 400 held-out scenarios, and all policies were tested on 1,000 fresh scenarios from an independent generator. On the fresh sample, sharing lowered mean economic cost by 0.35\% under MPC and 0.52\% under the rule. It raised daily basket continuity by 2.3 and 3.0 percentage points. Gains came mainly from local disruptions. Sharing did not reduce tail shortage, and every participant was protected in only 4\% (MPC) and 55\% (rule) of scenarios. Ordering mattered far more: without sharing, the rule cost 7.3\% less than MPC, which held little buffer stock because it planned on a single persistence forecast. Sharing is a useful complement to sound ordering, not a substitute for it. The results describe a simulator and are not savings forecasts for real firms.
-\end{abstract}
 
-\noindent \textbf{Keywords:} lateral transshipment; inventory sharing; supply disruption; model predictive control; order-up-to policy; food supply resilience
+\newcommand{\pending}[1]{\textit{[#1]}}
+\newcommand{\decl}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\hypersetup{pdftitle={Inventory sharing among food distributors under supply disruption},pdfauthor={Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali}}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\twocolumn[{%
+\begin{minipage}{\textwidth}
+\centering
+{\fontsize{16.4}{20}\selectfont\bfseries Inventory sharing among food distributors under supply disruption:\\separating the value of sharing from the value of ordering\par}
+\vspace{9pt}
+{\large Mohamed Ayari\textsuperscript{a,*}\qquad Andrea Tancio\textsuperscript{b}\qquad Mezna Gawas\textsuperscript{b}\qquad Mohammed Ali\textsuperscript{b}\par}
+\vspace{7pt}
+{\small \textsuperscript{a}\pending{Affiliation of Mohamed Ayari}\qquad
+\textsuperscript{b}\pending{Shared affiliation of Andrea Tancio, Mezna Gawas and Mohammed Ali}\par}
+\vspace{5pt}
+{\footnotesize\textsuperscript{*}Corresponding author\enspace Mohamed Ayari\enspace\pending{Institutional email}\qquad
+ORCID iDs\enspace M. Ayari \pending{ORCID}\enspace A. Tancio \pending{ORCID}\par}
+\vspace{8pt}\hrule height .5pt\vspace{6pt}
+\begin{minipage}{.965\linewidth}
+\small
+\noindent\textbf{Abstract}\hfill{\footnotesize Main text, including tables and figures\enspace 4,138 words}\par\vspace{3pt}
+\noindent Food distributors could cover local shortages by sharing stock, but each firm must protect its own customers, budget and reserve. It is also unclear how much of a measured sharing benefit reflects a weak ordering policy. We separate the two effects in a synthetic 30-day simulation of three distributors, five staple foods and six disruption families. Conditional sharing is tested under a rolling-horizon optimizer (MPC), frozen before evaluation, and under a simple order-up-to rule. On 1,000 fresh scenarios from an independent generator, sharing lowered mean economic cost by 0.35\% under MPC and 0.52\% under the rule, and raised daily basket continuity by 2.3 and 3.0 percentage points. Gains came mainly from local disruptions. Sharing did not reduce tail shortage, and every participant was protected in only 4\% (MPC) and 55\% (rule) of scenarios. Ordering mattered far more: without sharing, the rule cost 7.3\% less than MPC, which held little buffer stock. Sharing complements sound ordering but does not replace it. The results describe a simulator, not savings for real firms.\par
+\smallskip\noindent{\footnotesize\textit{Keywords.}\enspace lateral transshipment; inventory sharing; supply disruption; model predictive control; order-up-to policy; food supply resilience\par}
+\end{minipage}\par
+\vspace{7pt}\hrule height .4pt\vspace{11pt}
+\end{minipage}
+}]
+\thispagestyle{plain}
 
 \section{Introduction}
 
 Distributors of staple food can hold a surplus of one product while a competitor nearby runs out of it. Lateral transfers between them could close that gap, but each firm has its own customers, budget and reserve to protect. The question matters most where imports dominate. More than 90\% of Qatar's food supply relies on international trade~\citep{hassna}, and the country has absorbed three distinct supply shocks since 2017~\citep{aldobashi}. Work on import policy there has focused on finding alternative source markets~\citep{kaitibie}. The COVID-19 pandemic showed that demand and supply shocks to food can also arrive together~\citep{hobbs}.
 
-
 Inventory sharing has a long literature~\citep{paterson}, and its benefits are not automatic~\citep{grahovac}. Two questions stay open for firms that remain independent. The first is whether sharing still helps once each firm's reserve, service and finances are protected. The second is whether a measured benefit belongs to sharing itself or to weaknesses in the ordering policy it is paired with. Testing sharing with a single ordering policy leaves the second question unanswered.
-
 
 We address both with a synthetic benchmark of three distributors, five shelf-stable staples and six disruption families over 30 days. We ask:
 
@@ -56,16 +101,13 @@ The study makes three contributions. It separates the sharing effect from the or
 
 \textbf{Sharing between independent firms.} Rudi et al.~\citep{rudi} study two locations that each maximize their own profit and derive transfer prices that align them with the joint optimum. Anupindi et al.~\citep{anupindi} combine competition in stocking with cooperation in sharing. Slikker et al.~\citep{slikker} analyse how a group of newsvendors can divide the gains from transshipment, and Nagarajan and So\v{s}i\'c~\citep{nagarajan} review cooperative games in supply chains. We do not solve for an equilibrium or a stable allocation. We measure who gains and who loses once the scenario has played out.
 
-
 \textbf{Supply disruption.} Tomlin~\citep{tomlin} shows that the right mix of extra stock and backup sourcing depends on how often disruptions occur and how long they last. Snyder et al.~\citep{snyder} and Hosseini et al.~\citep{hosseini} review disruption and resilience models. Avci~\citep{avci} compares transshipment with expedited shipping using a mean-CVaR objective and finds transshipment the cost-efficient option. Kim et al.~\citep{kim} use multi-agent reinforcement learning to coordinate transfers while retailers keep control of their own orders. Duong and Chong~\citep{duong} review how collaboration supports response and recovery.
 
 \textbf{Ordering policies.} Optimal ordering under lost sales is complex, and much of the literature studies heuristics~\citep{bijvank,zipkin}. Order-up-to rules become asymptotically optimal as the lost-sales penalty grows~\citep{huh}. Robust optimization can lead to policies of the same base-stock type~\citep{bertsimas}. Such heuristics remain demanding benchmarks for newer methods, including deep reinforcement learning~\citep{gijsbrechts}. Perishable stock adds further state~\citep{nahmias}, although the products here are long-lived.
 
-
 \textbf{Rolling-horizon planning.} Rolling plans are standard in practice, yet Sahin et al.~\citep{sahin} report that exact methods do not always perform best inside them. Dural-Selcuk et al.~\citep{dural} show that a receding horizon improves stochastic lot-sizing policies that already account for uncertainty. Planning models that represent demand uncertainty~\citep{thevenin} or forecast updates~\citep{forel} cut cost relative to deterministic planning. Schwartz et al.~\citep{schwartz} use simulation to tune predictive-control policies for inventory. Our controller instead uses a single persistence forecast and no tuned buffer, and Section~\ref{sec:results} shows how costly that choice is.
 
 \textbf{Richer models.} Distributionally robust models address resilient network design~\citep{chen} and cascading disruptions~\citep{asghari}. Digital twins support disruption detection and recovery~\citep{ashraf} and food supply planning~\citep{yordanova}. We use a simpler simulator so that each effect can be isolated and checked.
-
 
 \textbf{Food resilience in Qatar.} Hassna et al.~\citep{hassna} optimize the choice of supplier countries for three crops. Kaitibie et al.~\citep{kaitibie} estimate how far Qatar can substitute between import sources. Al-Dobashi and Wright~\citep{aldobashi} trace policy responses to successive shocks. All three work at national level. We study daily decisions inside distribution firms.
 
@@ -73,50 +115,48 @@ The study makes three contributions. It separates the sharing effect from the or
 
 The benchmark is synthetic. Its parameters are design choices, not estimates of Qatari prices, stocks or shock probabilities.
 
-
 \textbf{Network.} Three fictional distributors (A, B, C) sell rice, sugar, cooking oil, wheat flour and unopened shelf-stable milk (Table~\ref{tab:1}). Each buys from a regular, an alternate and an emergency supplier (Table~\ref{tab:2}). Six directed links allow transfers between firms, with a one- or two-day transit time and 2.5 handling slots per link per day. New-purchase budgets are QAR 105,000 (A), 92,000 (B) and 116,000 (C). Opening stock covers 4 to 10 days of demand, and prepaid orders worth two and three days of demand are scheduled for days 3 and 8.
 
-\begin{table}[tb]
-\centering
-\small
+\begin{table}[!htb]
+\centering\setlength{\tabcolsep}{1pt}
+\footnotesize
 \caption{Product parameters}\label{tab:1}
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-Product & \thead{Daily demand\\A / B / C} & \thead{Base price\\(QAR)} & \thead{Holding\\(QAR/unit/day)} & \thead{Shortage penalty\\(QAR/unit)} & \thead{Shelf life\\(days)} \\
+Product & \thead{Daily\\demand\\A/B/C} & \thead{Base\\price\\(QAR)} & \thead{Holding\\(QAR/unit/\\day)} & \thead{Shortage\\penalty\\(QAR/unit)} & \thead{Shelf\\life\\(days)} \\
 \midrule
-Rice (kg) & 210 / 230 / 175 & 3.10 & 0.018 & 5.30 & 330 \\
-Sugar (kg) & 125 / 110 / 145 & 2.35 & 0.014 & 4.10 & 360 \\
-Oil (L) & 100 / 120 / 95 & 5.25 & 0.026 & 8.20 & 240 \\
-Flour (kg) & 185 / 155 / 210 & 2.65 & 0.017 & 4.80 & 150 \\
-Milk (L) & 95 / 115 / 100 & 3.85 & 0.024 & 6.60 & 120 \\
+Rice (kg) & 210/230/175 & 3.10 & 0.018 & 5.30 & 330 \\
+Sugar (kg) & 125/110/145 & 2.35 & 0.014 & 4.10 & 360 \\
+Oil (L) & 100/120/95 & 5.25 & 0.026 & 8.20 & 240 \\
+Flour (kg) & 185/155/210 & 2.65 & 0.017 & 4.80 & 150 \\
+Milk (L) & 95/115/100 & 3.85 & 0.024 & 6.60 & 120 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
-\begin{table}[tb]
-\centering
-\small
+\begin{table}[!htb]
+\centering\setlength{\tabcolsep}{1.4pt}
+\footnotesize
 \caption{Supplier parameters}\label{tab:2}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
-Supplier & \thead{Lead time\\(days)} & \thead{Price\\multiple} & \thead{Daily capacity (share\\of network demand)} & \thead{Activation fee\\per firm (QAR)} \\
+Supplier & \thead{Lead time\\(days)} & \thead{Price\\multiple} & \thead{Daily capacity\\(share of network\\demand)} & \thead{Activation fee\\per firm\\(QAR)} \\
 \midrule
 Regular & 5 & 1.00 & 1.15 & 0 \\
 Alternate & 8 & 1.17 & 0.65 & 250 \\
 Emergency & 2 & 1.42 & 0.40 & 180 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \textbf{Daily sequence.} Each day a firm receives due shipments, observes demand, quotes and capacities, serves its customers, and then places orders and transfers. Unserved demand is lost. Stock is issued first-expired, first-out. Missing the two-day closing stock target on day 30 costs half the shortage penalty per unit. All supplier capacity is split between firms by fixed demand-proportional quotas, so sharing cannot win by taking another firm's supply.
 
-
 \textbf{Disruptions.} Each scenario belongs to one of six families (Table~\ref{tab:3}). Onset falls on days 3 to 10 and the disruption lasts 5 to 24 days, cut off at day 30. Two severities are equally likely. Demand, capacity and price also carry daily noise of up to 5\%.
 
-\begin{table}[tb]
+\begin{table}[!htb]
 \centering
-\small
+\footnotesize
 \caption{Disruption families, more severe variant}\label{tab:3}
-\begin{tabularx}{\textwidth}{@{}lcX@{}}
+\begin{tabularx}{\linewidth}{@{}lc>{\raggedright\arraybackslash}X@{}}
 \toprule
 Family & Probability & Main changes while active \\
 \midrule
@@ -138,7 +178,10 @@ Indices are firm $i$, product $k$, supplier $r$ and day $t$. $D$ is demand, $q$ 
 Every policy is scored by the same realized cost over $T=30$ days:
 
 \begin{equation}
-J = \sum_{i,k,r,t} c_{rkt} x_{irkt} + \sum_{i,r,t} f_r a_{irt} + \sum_{i,j,k,t} g_{ijk} y_{ijkt} + H + \sum_{i,k} \tau_k z_{ik}
+\begin{aligned}
+J &= \sum_{i,k,r,t} c_{rkt} x_{irkt} + \sum_{i,r,t} f_r a_{irt}\\
+ &\quad + \sum_{i,j,k,t} g_{ijk} y_{ijkt} + H + \sum_{i,k} \tau_k z_{ik}
+\end{aligned}
 \end{equation}
 \begin{equation}
 H = \sum_{i,k,t} \left( h_k I_{ikt} + \ell_k (D_{ikt} - q_{ikt}) + w_k W_{ikt} \right)
@@ -147,7 +190,10 @@ H = \sum_{i,k,t} \left( h_k I_{ikt} + \ell_k (D_{ikt} - q_{ikt}) + w_k W_{ikt} \
 The first three terms are purchases, activation fees and transfer costs, which together are cash spending. $H$ collects holding, lost sales and disposal, and the last term penalizes the closing shortfall. Stock follows
 
 \begin{equation}
-I_{ikt} = I_{ik,t-1} + A_{ikt} + \sum_j Y^{\mathrm{in}}_{jikt} - \sum_j y_{ijkt} - q_{ikt} - W_{ikt}
+\begin{aligned}
+I_{ikt} &= I_{ik,t-1} + A_{ikt} + \sum_j Y^{\mathrm{in}}_{jikt}\\
+ &\quad - \sum_j y_{ijkt} - q_{ikt} - W_{ikt}
+\end{aligned}
 \end{equation}
 \noindent where $A$ is supplier receipts and $Y^{\mathrm{in}}$ is transfers arriving after transit. Orders respect the firm's quota, its link limit, its remaining budget, and product-level and shared warehouse capacity.
 
@@ -165,7 +211,10 @@ Each day the controller assumes that current demand, prices, capacities and dela
 \item \textbf{MPC, guarded sharing.} The plan must also match the projected daily service of the no-sharing plan solved from the same state. Each firm's projected cost, net of a capped zero-sum payment $b_i$, must not rise:
 \end{itemize}
 \begin{equation}
-\hat q^{\,\mathrm{share}}_{ikt} \ge \hat q^{\,\mathrm{ref}}_{ikt}, \qquad \hat J^{\,\mathrm{share}}_i - b_i \le \hat J^{\,\mathrm{ref}}_i, \qquad \sum_i b_i = 0, \qquad |b_i| \le B_i
+\begin{gathered}
+\hat q^{\,\mathrm{share}}_{ikt} \ge \hat q^{\,\mathrm{ref}}_{ikt}, \quad \hat J^{\,\mathrm{share}}_i - b_i \le \hat J^{\,\mathrm{ref}}_i, \\
+\sum_i b_i = 0, \quad |b_i| \le B_i
+\end{gathered}
 \end{equation}
 
 If a plan fails a check on a copy of the current state, the controller falls back to the no-sharing plan. The caps $B_i$ are QAR 18,000, 15,000 and 20,000.
@@ -179,7 +228,6 @@ x_{ikt} = \max\big\{0,\ \min(\theta,\ T-t)\,D_{ikt} - \mathrm{IP}_{ikt}\big\}
 \end{equation}
 \noindent where $\mathrm{IP}$ is stock on hand plus everything on order. The order is cut back to fit quota, budget and warehouse limits. We searched 120 parameter sets on the 12 planning scenarios only. They varied the cover $\theta$ (6 to 18 days), an emergency-order trigger, use of the alternate supplier and a closing-stock allowance. The cheapest set was $\theta$ $=$ 18 days with the other three options off.
 
-
 \textbf{Rule-based sharing.} The ordering parameters stay fixed. A firm whose stock, plus arrivals due within the transit time, covers less than $\alpha$ days of demand receives stock up to that level. Donors keep the larger of their reserve and $\beta$ days of demand. A search over 36 pairs on the same 12 scenarios selected $\alpha$ $=$ 1 and $\beta$ $=$ 0, so the reserve alone binds donors.
 
 \subsection{Reference bound}
@@ -190,9 +238,7 @@ For each original scenario we also solve independent planning with the whole pat
 
 \textbf{Two samples.} The original sample holds 400 scenarios. The MPC code and inputs were fixed by SHA-256 hash before these were run. The fresh sample holds 1,000 scenarios drawn by a second, independently written implementation of the same scenario law with a different random generator. We added it because the first generator showed an unintended lag-1 correlation of about $-$0.30 in the daily demand noise.
 
-
 \textbf{Order of analysis.} The MPC policies and their primary comparison were fixed first. The order-up-to rule was listed as a baseline in the original protocol but was run only after the MPC results on the original sample were known. The transfer rule was added after the rule's no-sharing results were known on both samples, and before any of its own transfer results were seen. All rule parameters came from the 12 planning scenarios. The fresh sample is therefore our primary evidence.
-
 
 \textbf{Outcomes.} The primary outcomes are economic cost and the essential basket continuity index (EBCI), the average over days of the worst fulfilment ratio across the 15 firm-product pairs:
 
@@ -208,25 +254,24 @@ L = \frac{100}{15}\sum_{i,k}\left(1-\frac{\sum_t q_{ikt}}{\sum_t D_{ikt}}\right)
 
 CVaR$_{90}$ is the mean of $L$ over the worst 10\% of scenarios~\citep{rockafellar}. It is measured after the fact. No online policy optimizes it.
 
-
 \textbf{Realized participation.} After each scenario we compare every firm's outcome with and without sharing. Financial protection holds if a capped zero-sum payment could leave no firm with a higher cost. Service protection holds if none of the 15 firm-product pairs has lower 30-day fulfilment.
-
 
 \textbf{Inference.} All policies face identical scenarios. We report paired mean differences with 95\% percentile bootstrap intervals from 10,000 resamples of scenarios~\citep{efron}. P-values are Holm-adjusted over the five outcomes~\citep{holm}. Family-level results are descriptive. Intervals describe uncertainty within the simulator only.
 
-
 \textbf{Verification.} A separate ledger, which imports none of the planning or control code, rebuilds stock by expiry date, cash, cost, capacity and reserves for every day. Models were solved with HiGHS~\citep{huangfu} through SciPy~\citep{virtanen}.
+
+\textbf{Use of generative AI.} Claude Opus 5.6 (Anthropic) was used to write and run code for the replication, the rule-based baseline, the confirmation and sensitivity experiments, and the plots, because these checks were added after the original study. It was also used to structure, draft and edit the manuscript. The order-up-to rule was already listed in the study protocol. Numerical results were checked by the independent ledger and by recomputing the main tables from the saved scenario data.
 
 \section{Results}\label{sec:results}
 
 Unless stated otherwise, results come from the fresh sample of 1,000 scenarios. The original sample gave the same direction for every outcome.
 
 \subsection{Sharing helps under both ordering policies}
-\begin{table}[tb]
+\begin{table*}[!tp]
 \centering
-\footnotesize
+\small
 \caption{Mean outcomes, fresh sample (n $=$ 1,000)}\label{tab:4}
-\begin{tabular}{@{}llrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
 Ordering & Sharing & \thead{Economic\\cost (QAR)} & \thead{Cash\\(QAR)} & \thead{EBCI\\(\%)} & \thead{Shortage\\(\%)} & \thead{CVaR$_{90}$\\(\%)} \\
 \midrule
@@ -236,13 +281,13 @@ MPC & Guarded & 194,907 & 149,020 & 85.49 & 8.54 & 39.64 \\
 Order-up-to rule & None & 181,362 & 139,762 & 87.29 & 6.91 & 32.20 \\
 Order-up-to rule & Threshold & 180,416 & 141,239 & 90.27 & 6.31 & 32.23 \\
 \bottomrule
-\end{tabular}
-\end{table}
-\begin{table}[tb]
+\end{tabular*}
+\end{table*}
+\begin{table*}[!tp]
 \centering
 \small
 \caption{Effect of sharing: paired mean difference with 95\% interval, fresh sample}\label{tab:5}
-\begin{tabular}{@{}lcc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
 \toprule
 Outcome & \thead{MPC\\(guarded $-$ none)} & \thead{Order-up-to rule\\(threshold $-$ none)} \\
 \midrule
@@ -252,36 +297,34 @@ Shortage (points) & $-$0.50 [$-$0.54, $-$0.45] & $-$0.60 [$-$0.67, $-$0.54] \\
 Cash (QAR) & $+$1,420 [$+$1,290, $+$1,551] & $+$1,477 [$+$1,320, $+$1,641] \\
 CVaR$_{90}$ (points) & $+$0.12 [$+$0.08, $+$0.18] & $+$0.03 [$+$0.03, $+$0.03] \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabular*}
+\end{table*}
 
 Table~\ref{tab:4} gives mean outcomes and Table~\ref{tab:5} the effect of sharing. Sharing lowered economic cost by 0.35\% under MPC and by 0.52\% under the rule. It raised continuity by 2.3 and 3.0 points (Figure~\ref{fig:1}). All Holm-adjusted p-values are 0.001, the smallest value 10,000 resamples can give after adjustment. The cost saving was larger under the rule by QAR 267 [192, 341], so the benefit does not depend on a weak ordering policy. Sharing also raised cash spending by about 1\%, because firms pay for transport and buy more.
 
-
 The saving is an average. Cost fell in 664 of 1,000 scenarios under MPC and rose in 336. Under the rule it fell in 502, rose in 242 and did not change in 256, where no transfer was triggered. The projected guard added little: guarded and physical sharing differ by QAR 3 and 0.06 points.
 
-\begin{figure}[tb]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_sharing_effect.pdf}
 \caption{Effect of sharing under each ordering policy in both samples. Dots are paired mean differences (sharing minus no sharing) and bars are 95\% bootstrap intervals. Lower is better for cost and tail shortage; higher is better for continuity.}\label{fig:1}
-\end{figure}
+\end{figure*}
 \subsection{Ordering policy matters far more than sharing}
 
 Replacing MPC with the order-up-to rule, without any sharing, cut cost by QAR 14,224 [13,472, 14,968], or 7.3\%. That is about 15 times the saving from sharing under the rule. EBCI rose by 4.06 points [3.58, 4.53] and CVaR$_{90}$ fell by 7.32 points [5.19, 9.42]. The rule without sharing also beat MPC with guarded sharing, by QAR 13,545 [12,752, 14,329].
 
-
 Figure~\ref{fig:2} and Table~\ref{tab:6} explain why. MPC plans as if today's conditions will continue, so it sees no reason to hold a buffer. By day 10 it held 1.5 days of stock, against 5.7 under the rule. When a disruption arrived it bought from the expensive suppliers and still lost more sales.
 
-\begin{figure}[tb]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=0.68\textwidth]{figures/fig3_cover.pdf}
+\includegraphics[width=\linewidth]{figures/fig3_cover.pdf}
 \caption{Mean closing stock per firm and product, in days of reference demand, without sharing (original sample, n $=$ 400). The two policies match through day 5. The rule's first regular orders arrive on day 6.}\label{fig:2}
 \end{figure}
-\begin{table}[tb]
-\centering
-\small
+\begin{table}[!htb]
+\centering\setlength{\tabcolsep}{2pt}
+\footnotesize
 \caption{Where the cost difference comes from, no sharing, original sample (n $=$ 400, QAR per scenario)}\label{tab:6}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
 Component & MPC & Order-up-to rule \\
 \midrule
@@ -295,11 +338,10 @@ Closing-shortfall penalty & 9,476 & 7,859 \\
 \textbf{Economic cost} & \textbf{196,596} & \textbf{182,121} \\
 \emph{Of which paid above base prices} & \emph{20,803} & \emph{7,186} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 On the same scenarios, perfect-information planning cost QAR 171,486. MPC was 14.6\% above that bound and the rule 6.2\% above it. The ranking does not hinge on fine tuning. On the planning scenarios, with the other rule options off, every cover setting tested from 8 to 18 days cost less than guarded MPC. A 6-day setting cost more.
-
 
 The rule is not better everywhere. Because it buys only from the regular supplier, it left slightly more shortage than MPC in local disruptions (4.3\% against 3.8\%) and in temporary ones (5.7\% against 5.2\%).
 
@@ -307,24 +349,23 @@ The rule is not better everywhere. Because it buys only from the regular supplie
 
 Local disruptions gave the largest effect (Figure~\ref{fig:3}): a saving of QAR 2,895 under MPC and 3,537 under the rule, with EBCI gains of 5.2 and 6.5 points. Under MPC, sharing raised cost slightly in prolonged (QAR 134) and market-wide (QAR 138) disruptions. Under the rule it lowered cost in both, by QAR 335 and 187. In normal conditions the rule met all demand and triggered no transfers.
 
-\begin{figure}[tb]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_families.pdf}
 \caption{Effect of sharing by disruption family, fresh sample. Dots are paired mean differences and bars are 95\% bootstrap intervals.}\label{fig:3}
-\end{figure}
+\end{figure*}
 \subsection{Sharing does not reduce tail risk}
 
 CVaR$_{90}$ rose under both policies. The increase is 0.12 points under MPC and 0.03 under the rule. Both are small beside the 7.3-point reduction from better ordering, but neither is favourable. When every firm is short, transfers cannot create supply.
 
-
 Tail risk can be reduced when the plan targets it. In a separate offline test on the 12-scenario planning tree, adding CVaR$_{90}$ to the objective cut it from 23.64\% to 18.74\% for QAR 498 more expected cost. Adding sharing took it only to 18.55\%. These figures assume known scenario probabilities and are not comparable with Table~\ref{tab:4}.
 
 \subsection{Participants are often not all protected}
-\begin{table}[tb]
-\centering
-\small
+\begin{table}[!htb]
+\centering\setlength{\tabcolsep}{2pt}
+\footnotesize
 \caption{Realized protection, fresh sample (share of scenarios, 95\% interval)}\label{tab:7}
-\begin{tabularx}{\textwidth}{@{}Xcc@{}}
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
 \toprule
 Condition & \thead{MPC,\\guarded} & \thead{Order-up-to rule,\\threshold} \\
 \midrule
@@ -337,15 +378,15 @@ Both & 4.4\% [3.2, 5.7] & 54.7\% [51.6, 57.8] \\
 
 Table~\ref{tab:7} reports realized protection. Under MPC, sharing left every participant whole in only 4.4\% of scenarios, although every daily plan had passed the projected guard. Plans with and without sharing drift apart as new shocks arrive, so a day-by-day guarantee does not add up to a 30-day one. The rule did better at 54.7\%, but that figure includes the 256 scenarios with no transfers. Among the 744 with transfers, 291 (39\%) met both conditions.
 
-
 Gains and losses fall unevenly. Under the rule, firm B's mean cost fell by QAR 4,050, while A's rose by 1,182 and C's by 1,923. Sharing would need actual compensation to be acceptable to A and C.
 
 \subsection{Sensitivity}
-\begin{table}[tb]
+\begin{table*}[!tp]
 \centering
-\footnotesize
+\small
+\renewcommand{\arraystretch}{1.06}
 \caption{Change in cost and EBCI from sharing, 120 further scenarios}\label{tab:8}
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Variant & \thead{MPC: cost\\(QAR)} & \thead{MPC: EBCI\\(points)} & \thead{Rule: cost\\(QAR)} & \thead{Rule: EBCI\\(points)} \\
 \midrule
@@ -358,9 +399,9 @@ Shortage penalties halved & $+$36 [$+$32, $+$39] & $+$0.30 & $+$288 [$+$191, $+$
 7-day look-ahead & $+$603 [$+$345, $+$849] & $+$3.31 & -- & -- \\
 21-day look-ahead & $-$993 [$-$1,341, $-$676] & $+$2.37 & -- & -- \\
 \bottomrule
-\end{tabular}
-\par\smallskip\raggedright\footnotesize Brackets give 95\% intervals. A dash means that the variant does not apply to the rule, which has no look-ahead.
-\end{table}
+\end{tabular*}
+\par\smallskip\raggedright\small Brackets give 95\% intervals. A dash means that the variant does not apply to the rule, which has no look-ahead.
+\end{table*}
 
 EBCI improved in every variant (Table~\ref{tab:8}). The cost saving did not survive two of them. With shortage penalties halved, a lost sale costs less than the stock and transport needed to prevent it. With a 7-day look-ahead, a likely reason is that delayed regular orders arrive beyond the planning window, so MPC cannot plan to replace what it gives away. For the transfer rule, 29 of the 36 parameter pairs searched were cheaper than no sharing on the planning scenarios.
 
@@ -372,14 +413,12 @@ We re-ran all 1,200 original policy runs in a new environment and reproduced eve
 
 \textbf{Fix ordering first, then share.} Sharing paid off under both ordering policies, and paid off more under the better one. Yet a firm that kept a weak ordering policy and joined a sharing scheme would capture only a small part of the available gain. A sharing benefit measured against a single baseline says little unless that baseline is competitive.
 
-
 \textbf{What the MPC result does and does not show.} The controller lost because it planned on one persistence forecast with no safety stock. That is a finding about this design, not about optimization. It fits earlier theory: order-up-to rules do well when lost sales cost far more than holding stock~\citep{huh}, and here a lost unit of rice costs QAR 5.30, against QAR 0.018 to hold it for a day. It also fits evidence that planning should represent uncertainty~\citep{thevenin,forel}. The perfect-information bound shows that better plans exist, and the offline test shows that a risk-aware objective can reduce the tail. An MPC with scenario forecasts, or with a buffer tuned by simulation~\citep{schwartz}, is the natural next comparison. The rule also had an advantage: its parameters were tuned on scenarios from the same family mix, while the controller had no tuned parameters.
-
 
 \textbf{Protection must be judged on outcomes.} A guard on each day's projection did not protect participants over 30 days. Firms weighing such a scheme should ask for protection on realized outcomes, for example settlement at the end of the period.
 
 \subsection{Limitations}
-\begin{itemize}\setlength{\itemsep}{2pt}
+\begin{itemize}\setlength{\itemsep}{0pt}
 \item All inputs are synthetic. Prices, stocks, demand and shock probabilities are not calibrated to Qatar or to any firm, so the QAR figures are not savings forecasts.
 \item The fresh sample shares the scenario law of the first. It guards against chance and generator artefacts, not against a wrong model of the world.
 \item The rule and its transfer version were run after the MPC results were known. Their parameters came only from the planning scenarios, but they were not part of the original freeze.
@@ -392,23 +431,25 @@ We re-ran all 1,200 original policy runs in a new environment and reproduced eve
 
 In this benchmark, conditional sharing lowered average cost by 0.35\% to 0.52\% and raised daily basket continuity by 2.3 to 3.0 points. The effect held on 1,000 fresh scenarios and under two very different ordering policies. It came mainly from local disruptions, did not reduce tail risk, and often left at least one participant worse off.
 
-
 The choice of ordering policy mattered about 15 times more. A simple order-up-to rule with a stock buffer cost 7.3\% less than a rolling-horizon optimizer that planned on a single forecast. Future work should pair sharing with a risk-aware controller, protect participants on realized outcomes, and test both on real distributor data.
 
+\Needspace{9\baselineskip}
+\section*{Author contributions}
+\noindent \textbf{Mohamed Ayari:} Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Visualization, Writing -- original draft, Writing -- review and editing, Project administration.
+
+\par\smallskip\noindent\textbf{Andrea Tancio}\enspace\pending{Contribution to be confirmed}
+\par\smallskip\noindent\textbf{Mezna Gawas}\enspace\pending{Contribution to be confirmed}
+\par\smallskip\noindent\textbf{Mohammed Ali}\enspace\pending{Contribution to be confirmed}
 
 \section*{Declarations}
-\paragraph{Data and code availability.} The benchmark, frozen policies, simulation code, results for every scenario, and scripts that regenerate each table and figure are in the project repository, \url{https://github.com/othmanayari049-wq/ZAD-ALKHALEEJ}. \todo{Before submission: make the repository public, choose a licence, and add an archive DOI, for example from Zenodo.}
+\decl{Funding}This research received no external funding.
+\decl{Competing interests}This study began as the authors' entry to the NextGen Founders hackathon (December 2026), where ZAD ALKHALEEJ was proposed as a decision-support product for food distributors. The authors declare no other competing interests.
+\decl{Ethics}The study uses simulated data only. It involves no human participants and no confidential business records.
+\decl{Data and code availability}The benchmark, frozen policies, simulation code, results for every scenario and replication scripts are available in the \href{https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing/tree/aef32f586e37459098f6b30fd937f7928e24033f}{ZAD ALKHALEEJ archive, version 1.0}.\par\nobreak\noindent{\footnotesize\url{https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing}}
+\decl{Acknowledgements}The authors used Claude Opus 5.6 (Anthropic) for the coding, drafting and editing tasks described in Section 5. The authors reviewed and edited the output and take full responsibility for the content of the article.
+\pending{Confirm any other AI tools and their uses.}
 
-\paragraph{Author contributions.} \textbf{Mohamed Ayari:} Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Visualization, Writing -- original draft, Writing -- review and editing, Project administration. \todo{Proposed, valid only once each person has read the full draft, commented on it and approved it: Andrea Tancio, Mezna Gawas and Mohammed Ali: Writing -- review and editing. Add the project role each one actually held.}
-
-\paragraph{Funding.} This research received no external funding.
-
-\paragraph{Competing interests.} This study began as the authors' entry to the NextGen Founders hackathon (December 2026), where ZAD ALKHALEEJ was proposed as a decision-support product for food distributors. The authors declare no other competing interests.
-
-\paragraph{Declaration of generative AI use.} During the preparation of this work the authors used Claude (Anthropic) to structure, draft and edit the manuscript, and to write and run code for the replication, the rule-based baseline, the confirmation and sensitivity experiments, and the plots. The authors reviewed and edited the output as needed and take full responsibility for the content of the article. \todo{Add any other AI tool used in the project, including for the original code.}
-
-\paragraph{Ethics.} The study uses simulated data only. It involves no human participants and no confidential business records.
-
+\clearpage
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 \end{document}

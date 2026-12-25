@@ -6,7 +6,7 @@
 
 The public release contains synthetic inputs, scenario outcomes, verification scripts and replication instructions. The private `paper/` directory contains a working draft with author queries. Use the public archive for sharing the study materials.
 
-**Inventory sharing among food distributors under supply disruption: separating the value of sharing from the value of ordering** ([Earlier working paper](paper/ZAD_manuscript.pdf) · [Working source](paper/) · [results](g9_confirm/))
+**Inventory sharing among food distributors under supply disruption: separating the value of sharing from the value of ordering** ([Manuscript with author details](paper/ZAD_manuscript.pdf) · [Anonymous manuscript](paper/ZAD_anonymous.pdf) · [LaTeX source](paper/) · [results](g9_confirm/))
 
 - Sharing stock lowered mean cost by 0.35% under the optimization-based controller (MPC) and by 0.52% under a simple order-up-to rule, on 1,000 fresh synthetic scenarios.
 - The order-up-to rule cost 7.3% less than the MPC without any sharing. This supersedes earlier statements in this repository that present the MPC controller as the recommended policy.
