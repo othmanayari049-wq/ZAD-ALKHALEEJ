@@ -4,7 +4,7 @@
 
 [Public data and simulation code](https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing) · [Version 1.0 files](https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing/tree/aef32f586e37459098f6b30fd937f7928e24033f)
 
-The public release contains synthetic inputs, scenario outcomes, verification scripts and replication instructions. The private `paper/` directory contains a working draft with author queries. Use the public archive for sharing the study materials.
+The public release contains synthetic inputs, scenario outcomes, verification scripts and replication instructions. The private `paper/` directory contains the full and anonymous manuscripts. Use the public archive for sharing the study materials.
 
 **Inventory sharing among food distributors under supply disruption: separating the value of sharing from the value of ordering** ([Manuscript with author details](paper/ZAD_manuscript.pdf) · [Anonymous manuscript](paper/ZAD_anonymous.pdf) · [LaTeX source](paper/) · [results](g9_confirm/))
 

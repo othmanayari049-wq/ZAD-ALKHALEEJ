@@ -46,9 +46,10 @@
 \renewcommand{\arraystretch}{1.12}
 \newcommand{\thead}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
 
-\newcommand{\pending}[1]{\textit{[#1]}}
 \newcommand{\decl}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
 \hypersetup{pdftitle={Inventory sharing among food distributors under supply disruption},pdfauthor={Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali}}
+\newcommand*{\contactemail}{ma2407342@qu.edu.qa}
+\newcommand*{\orcidid}[2]{#1\,\href{https://orcid.org/#2}{#2}}
 \begin{document}
 \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
 \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
@@ -59,13 +60,19 @@
 \centering
 {\fontsize{16.4}{20}\selectfont\bfseries Inventory sharing among food distributors under supply disruption:\\separating the value of sharing from the value of ordering\par}
 \vspace{9pt}
-{\large Mohamed Ayari\textsuperscript{a,*}\qquad Andrea Tancio\textsuperscript{b}\qquad Mezna Gawas\textsuperscript{b}\qquad Mohammed Ali\textsuperscript{b}\par}
+{\large Mohamed Ayari\textsuperscript{a,*}\qquad Andrea Tancio\textsuperscript{b}\qquad
+Mezna Gawas\textsuperscript{b}\qquad Mohammed Ali\textsuperscript{b}\par}
 \vspace{7pt}
-{\small \textsuperscript{a}\pending{Affiliation of Mohamed Ayari}\qquad
-\textsuperscript{b}\pending{Shared affiliation of Andrea Tancio, Mezna Gawas and Mohammed Ali}\par}
+{\small\itshape
+\textsuperscript{a} Department of Computer Science and Engineering, College of Engineering, Qatar University, Doha, Qatar\\
+\textsuperscript{b} University of Doha for Science and Technology, Doha, Qatar\par}
+\vspace{4pt}
+{\footnotesize\textit{Fields of study}\enspace Computer Engineering (M. Ayari)\quad Data Science (A. Tancio and M. Ali)\quad Strategy (M. Gawas)\par}
 \vspace{5pt}
-{\footnotesize\textsuperscript{*}Corresponding author\enspace Mohamed Ayari\enspace\pending{Institutional email}\qquad
-ORCID iDs\enspace M. Ayari \pending{ORCID}\enspace A. Tancio \pending{ORCID}\par}
+{\footnotesize\textsuperscript{*}Corresponding author\enspace
+\href{mailto:\contactemail}{\contactemail} (M. Ayari)\qquad
+\textit{ORCID}\enspace\orcidid{M. Ayari}{0009-0003-6565-630X}\quad
+\orcidid{A. Tancio}{0009-0005-3867-5059}\par}
 \vspace{8pt}\hrule height .5pt\vspace{6pt}
 \begin{minipage}{.965\linewidth}
 \small
@@ -76,7 +83,7 @@ ORCID iDs\enspace M. Ayari \pending{ORCID}\enspace A. Tancio \pending{ORCID}\par
 \vspace{7pt}\hrule height .4pt\vspace{11pt}
 \end{minipage}
 }]
-\thispagestyle{plain}
+\thispagestyle{plain}\setlength{\baselineskip}{11.55pt}
 
 \section{Introduction}
 
@@ -434,20 +441,22 @@ In this benchmark, conditional sharing lowered average cost by 0.35\% to 0.52\% 
 The choice of ordering policy mattered about 15 times more. A simple order-up-to rule with a stock buffer cost 7.3\% less than a rolling-horizon optimizer that planned on a single forecast. Future work should pair sharing with a risk-aware controller, protect participants on realized outcomes, and test both on real distributor data.
 
 \Needspace{9\baselineskip}
-\section*{Author contributions}
-\noindent \textbf{Mohamed Ayari:} Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Visualization, Writing -- original draft, Writing -- review and editing, Project administration.
+\section*{Author contributions}\small
+\noindent \textbf{Mohamed Ayari} led optimization and software development. His contributions included conceptualization, methodology, software, validation, formal analysis, data curation, visualization, project administration, original drafting, and manuscript review and editing.
 
-\par\smallskip\noindent\textbf{Andrea Tancio}\enspace\pending{Contribution to be confirmed}
-\par\smallskip\noindent\textbf{Mezna Gawas}\enspace\pending{Contribution to be confirmed}
-\par\smallskip\noindent\textbf{Mohammed Ali}\enspace\pending{Contribution to be confirmed}
+\par\smallskip\noindent\textbf{Andrea Tancio} coordinated the team and provided technical support for the ZAD ALKHALEEJ project.
+
+\smallskip\noindent\textbf{Mezna Gawas} contributed to project strategy, pitch design and the assessment of distribution logistics.
+
+\smallskip\noindent\textbf{Mohammed Ali} contributed to background research and software development.
 
 \section*{Declarations}
 \decl{Funding}This research received no external funding.
 \decl{Competing interests}This study began as the authors' entry to the NextGen Founders hackathon (December 2026), where ZAD ALKHALEEJ was proposed as a decision-support product for food distributors. The authors declare no other competing interests.
 \decl{Ethics}The study uses simulated data only. It involves no human participants and no confidential business records.
 \decl{Data and code availability}The benchmark, frozen policies, simulation code, results for every scenario and replication scripts are available in the \href{https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing/tree/aef32f586e37459098f6b30fd937f7928e24033f}{ZAD ALKHALEEJ archive, version 1.0}.\par\nobreak\noindent{\footnotesize\url{https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing}}
-\decl{Acknowledgements}The authors used Claude Opus 5.6 (Anthropic) for the coding, drafting and editing tasks described in Section 5. The authors reviewed and edited the output and take full responsibility for the content of the article.
-\pending{Confirm any other AI tools and their uses.}
+\section*{Declaration of generative AI use}
+During the preparation of this work, the authors used Claude Opus 5.5 (Anthropic) in order to restructure and edit the manuscript text and to prepare its \LaTeX{} layout. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 \clearpage
 \bibliographystyle{unsrtnat}

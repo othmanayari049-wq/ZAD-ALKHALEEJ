@@ -4,7 +4,7 @@
 
 The source files are [main.tex](main.tex) and [blinded.tex](blinded.tex). Each uses the same [bibliography](references.bib) and three monochrome vector figures. Run pdfLaTeX, BibTeX and then pdfLaTeX twice on the selected file, or use latexmk. Include the figures directory and bibliography in the source ZIP.
 
-The full copy marks the author details and AI information that remain to be completed. Confirm any additional AI use in both versions before submission. The anonymous copy omits the team name, author details and identifying repository links.
+The anonymous copy omits the team name, author details and identifying repository links.
 
 | In the paper | Script | Data |
 |---|---|---|
