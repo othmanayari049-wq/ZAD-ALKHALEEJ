@@ -1,4 +1,30 @@
 # ZAD ALKHALEEJ | زاد الخليج
+
+## Research and replication
+
+[Public data and simulation code](https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing) · [Version 1.0 files](https://huggingface.co/datasets/f6oxc/zad-alkhaleej-inventory-sharing/tree/aef32f586e37459098f6b30fd937f7928e24033f)
+
+The public release contains synthetic inputs, scenario outcomes, verification scripts and replication instructions. The private `paper/` directory contains a working draft with author queries. Use the public archive for sharing the study materials.
+
+**Inventory sharing among food distributors under supply disruption: separating the value of sharing from the value of ordering** ([Earlier working paper](paper/ZAD_manuscript.pdf) · [Working source](paper/) · [results](g9_confirm/))
+
+- Sharing stock lowered mean cost by 0.35% under the optimization-based controller (MPC) and by 0.52% under a simple order-up-to rule, on 1,000 fresh synthetic scenarios.
+- The order-up-to rule cost 7.3% less than the MPC without any sharing. This supersedes earlier statements in this repository that present the MPC controller as the recommended policy.
+- Sharing did not reduce mean shortage in the worst 10% of scenarios and often left at least one company worse off.
+- All data are synthetic. These are not savings forecasts for real firms.
+
+```
+pip install -r requirements.txt
+python reproduce.py --check    # seconds: recompute the main tables from saved results
+python reproduce.py            # online experiments, with scenario logs cached for resumption
+```
+
+---
+
+## Hackathon project archive
+
+The following project plans, milestone notes and earlier drafts record the development of the prototype. Use the research summary above for the final comparisons.
+
 ## Enterprise Food Resilience Intelligence Platform
 *Protecting a blessing. Engineering resilience.*
 
@@ -10,21 +36,7 @@ ZAD is a proposed Qatar-first enterprise decision-support platform for food impo
 
 **Frozen application scope: five commodities** — rice (الأرز), sugar (السكر), cooking oil (زيت الطعام), wheat flour (دقيق القمح), milk (الحليب). Initial milk modeling assumption: unopened shelf-stable long-life milk; milk scope confirmed by project owner; exact operational SKU/pack/units remain to be specified. Tamween evaporated milk is a distinct optional use case, not a substitute for all milk. No poultry, frozen foods, unrelated produce, or complete nutritional-diet claim.
 
-## Research paper and reproduction
-**Inventory sharing among food distributors under supply disruption: separating the value of sharing from the value of ordering** ([PDF](paper/ZAD_manuscript.pdf) · [LaTeX source](paper/) · [results](g9_confirm/))
-
-- Sharing stock lowered mean cost by 0.35% under the optimization-based controller (MPC) and by 0.52% under a simple order-up-to rule, on 1,000 fresh synthetic scenarios.
-- The order-up-to rule cost 7.3% less than the MPC without any sharing. This supersedes earlier statements in this repository that present the MPC controller as the recommended policy.
-- Sharing did not reduce worst-case shortage and often left at least one company worse off.
-- All data are synthetic. These are not savings forecasts for real firms.
-
-```
-pip install -r requirements.txt
-python reproduce.py --check    # seconds: recompute the main tables from saved results
-python reproduce.py            # full run from scratch, about 1 to 1.5 hours
-```
-
-## Final decisions and next step
+## Historical decisions and next steps from the hackathon
 
 The owner reports team alignment. Read [Final Decisions](docs/FINAL_DECISIONS.md), [Qatar Ecosystem](docs/QATAR_ECOSYSTEM.md), [Market Evidence](docs/MARKET_EVIDENCE.md), [Competitive Advantage](docs/COMPETITIVE_ADVANTAGE.md), [Mathematical Protocol](docs/MATHEMATICAL_PROTOCOL.md) and [Execution Plan](docs/EXECUTION_PLAN.md). **G1 synthetic data generated and structurally validated:** [dataset](data/g1/README.md) · [G1 completion](docs/G1_DATA_COMPLETION.md). **Next: G2 exact baseline solver and independent feasibility tests.** No optimization/dashboard added in this revision.
 

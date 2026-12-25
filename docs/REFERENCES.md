@@ -52,7 +52,7 @@ The earlier document titled “Research literature for Qatar's preventable post-
 ## Data and pitch evidence leads
 - [WITS Qatar rice imports 2024](https://wits.worldbank.org/trade/comtrade/en/country/QAT/year/2024/tradeflow/Imports/partner/ALL/product/1006), [UN Comtrade](https://comtradeplus.un.org/), [FAOSTAT](https://www.fao.org/faostat/en/).
 - [UNEP Food Waste Index Report 2024](https://www.unep.org/resources/publication/food-waste-index-report-2024). Household waste is not post-import commercial loss. Earlier reported figures (214,290 tonnes/$201.72m rice imports; 300 designated Tamween centers in Ramadan 2025; household waste 93 kg/person/year and 250,830 tonnes/year) need source/date/definitions reconfirmed before slides. Do not treat them as current customer counts, addressable revenue, or modeled distributor loss.
-- Competition rules: NextGen Founders Participant Handbook, pp. 11–12 (team-supplied). [Submission folder](https://drive.google.com/drive/folders/1wviozd5eRExm-k7Tn6yo-z2c4kiQZWJe?usp=drive_link). Verify organizer updates/access.
+- Competition rules: NextGen Founders Participant Handbook, pp. 11–12 (team-supplied).
 
 Earlier review reported literature performance figures (Yordanova & Nozari: 12.2% cost, 15.2% emissions, 22.5% resilience improvement; Alenazi: 33.73% expected cost, 36.08% worst-case cost, 29.52% recovery-time reduction, 100% reported feasibility) as study-specific values. These numbers are retained as verification leads, not checked independently in this update, not comparable to ZAD's synthetic test and not ZAD results. Never claim superior performance by comparing dissimilar cases.
 
