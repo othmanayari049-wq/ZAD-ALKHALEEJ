@@ -22,3 +22,13 @@ g5/results/family.csv
 g5/results/firm.csv
 g5/results/paired_scenarios.csv
 g9_confirm/figures/*.png
+
+# Real-data study: raw downloads and build products
+real_data_study/raw/
+*.so
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.out
+*.blg

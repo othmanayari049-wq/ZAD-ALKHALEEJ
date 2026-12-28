@@ -1,9 +1,9 @@
 """Recompute the paper's main tables from g9_confirm/per_scenario.csv and check them against main.tex.
-Needs only NumPy (no solver). Run from anywhere: python paper/check_paper.py"""
+Needs only NumPy (no solver). Run from anywhere: python earlier_version/paper/check_paper.py"""
 import csv,re,sys
 from pathlib import Path
 import numpy as np
-HERE=Path(__file__).resolve().parent;ROOT=HERE.parent
+HERE=Path(__file__).resolve().parent;ROOT=HERE.parent.parent
 rows=list(csv.DictReader((ROOT/'g9_confirm/per_scenario.csv').open()))
 tex=(HERE/'main.tex').read_text(encoding='utf8').replace('$-$','-').replace('$+$','+').replace('\\%','%')
 def col(s,o,h,k):return np.array([float(r[k]) for r in rows if (r['sample'],r['ordering'],r['sharing'])==(s,o,h)])

@@ -17,4 +17,4 @@ The anonymous copy omits the team name, author details and identifying repositor
 | Offline CVaR test (Section 6.4) | `g2/baseline.py`, `g3/cooperative.py` | `g3/results/comparison.csv` |
 | Ledger checks (Section 6.7) | `g5/independent_audit.py`, `g9_confirm/audit_rule.py`, `audit_confirm.py` | printed on screen |
 
-`python paper/check_paper.py` recomputes 43 values in Tables 4, 5 and 7 and the text from the saved data and compares them with `main.tex`.
+`python earlier_version/paper/check_paper.py` recomputes 43 values in Tables 4, 5 and 7 and the text from the saved data and compares them with `main.tex`.

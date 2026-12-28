@@ -1,0 +1,79 @@
+port_id,port,code,start,weeks,open_at_end,mean_supply_pct,min_supply_pct,sample
+FRA_985,"Le Havre",FRA,2020-01-07,9,0,71,37,training
+MYS_1269,"Tanjung Pelepas",MYS,2020-02-18,30,0,68,50,training
+CHN_2112,"Zhuhai",CHN,2020-03-10,14,0,50,4,training
+PRT_653,"Lisbon",PRT,2020-03-10,90,0,69,25,training
+MYS_960,"Port Klang",MYS,2020-03-31,8,0,47,25,training
+PHL_694,"Manila",PHL,2020-04-07,10,0,65,51,training
+VNM_434,"Hai Phong",VNM,2020-07-28,3,0,50,28,training
+VNM_434,"Hai Phong",VNM,2020-09-01,2,0,60,60,training
+CHN_521,"Jinzhou",CHN,2020-11-24,22,0,46,25,training
+ESP_1038,"Bilbao",ESP,2020-11-24,7,0,62,41,training
+LKA_254,"Colombo",LKA,2020-11-24,4,0,73,45,training
+CHN_1429,"Zhoushan",CHN,2020-12-01,11,0,68,44,training
+MYS_960,"Port Klang",MYS,2020-12-01,12,0,57,27,training
+ARG_1059,"San Martin",ARG,2020-12-08,4,0,29,0,training
+CHN_824,"Ningbo",CHN,2020-12-08,7,0,68,55,training
+KOR_1065,"Busan",KOR,2020-12-15,9,0,76,64,training
+CHN_273,"Dalian",CHN,2020-12-29,16,0,62,25,training
+CHN_1409,"Yangpu",CHN,2021-01-19,42,0,41,0,training
+TWN_1261,"Taipei",TWN,2021-03-02,8,0,57,31,training
+MYS_1062,"Penang",MYS,2021-04-20,12,0,29,9,training
+CHN_1414,"Yantian",CHN,2021-05-25,24,0,27,7,training
+MYS_960,"Port Klang",MYS,2021-05-25,8,0,66,28,training
+RUS_787,"Nakhodka",RUS,2021-06-08,33,0,47,18,training
+CHN_1072,"Qinhuangdao",CHN,2021-06-22,8,0,74,56,training
+MYS_960,"Port Klang",MYS,2021-08-31,10,0,41,25,training
+RUS_1374,"Vostochnyy",RUS,2021-10-19,14,0,50,16,training
+CAN_1350,"Vancouver",CAN,2021-11-23,2,0,52,49,training
+KOR_1338,"Ulsan",KOR,2021-12-14,16,0,50,28,training
+LBN_132,"Beirut",LBN,2021-12-14,2,0,32,29,training
+TWN_1252,"Taichung",TWN,2022-01-04,20,0,58,16,training
+CHN_2352,"Zhenjiang New Area",CHN,2022-02-22,12,0,58,43,training
+RUS_1150,"Saint Petersburg",RUS,2022-03-08,66,0,61,33,training
+ESP_1348,"Valencia",ESP,2022-03-15,2,0,57,46,training
+RUS_1112,"Rostov-on-Don",RUS,2022-03-15,248,1,24,0,training
+AUS_816,"Newcastle",AUS,2022-07-05,3,0,48,33,training
+CHN_1072,"Qinhuangdao",CHN,2022-10-11,10,0,71,49,training
+TWN_1261,"Taipei",TWN,2022-10-11,3,0,49,41,training
+DEU_179,"Brunsbuettel",DEU,2022-12-20,5,0,52,3,training
+ARG_1059,"San Martin",ARG,2023-02-07,25,0,65,28,training
+FIN_450,"Hanko",FIN,2023-02-14,3,0,36,21,training
+FIN_597,"Kotka",FIN,2023-02-14,3,0,39,17,training
+LKA_254,"Colombo",LKA,2023-09-12,7,0,57,45,training
+FIN_450,"Hanko",FIN,2023-12-26,2,0,64,59,dropped
+ISR_435,"Haifa",ISR,2024-01-02,53,0,73,42,test
+DEU_667,"Lubeck-Travemunde",DEU,2024-03-12,10,0,69,45,test
+FIN_450,"Hanko",FIN,2024-03-12,4,0,23,10,test
+FIN_597,"Kotka",FIN,2024-03-12,4,0,24,7,test
+USA_103,"Baltimore",USA,2024-03-26,15,0,53,12,test
+CHN_1189,"Shekou (Shenzhen)",CHN,2024-08-27,4,0,55,41,test
+TWN_541,"Kaohsiung",TWN,2024-10-22,3,0,64,57,test
+TWN_1252,"Taichung",TWN,2024-11-12,4,0,43,42,test
+TUR_2034,"Yarimca",TUR,2025-04-29,5,0,54,49,test
+MEX_699,"Manzanillo",MEX,2025-05-13,3,0,48,41,test
+TWN_1261,"Taipei",TWN,2025-07-15,41,0,51,25,test
+IND_776,"Nhava Sheva (Mumbai)",IND,2025-08-05,38,0,39,13,test
+VNM_903,"Cai Mep",VNM,2025-08-26,34,0,66,44,test
+TWN_1252,"Taichung",TWN,2025-10-21,27,0,48,28,test
+TUR_735,"Mersin",TUR,2025-12-30,2,0,54,52,test
+RUS_1369,"Vladivostok",RUS,2026-01-06,18,0,66,25,test
+BGD_241,"Chittagong",BGD,2026-02-03,2,0,50,42,test
+ARE_744,"Jebel Ali",ARE,2026-02-24,42,1,16,1,test
+ARE_2025,"Khalifa Port",ARE,2026-03-03,41,1,17,0,test
+ARE_747,"Mina Saqr",ARE,2026-03-03,41,1,51,10,test
+IND_777,"Mundra",IND,2026-03-03,7,0,62,43,test
+QAT_2026,"Hamad Port",QAT,2026-03-03,41,1,38,9,test
+KWT_2067,"Shuaiba",KWT,2026-03-10,40,1,8,0,test
+TUR_2034,"Yarimca",TUR,2026-03-10,6,0,57,37,test
+ARE_306,"Dubai",ARE,2026-03-17,13,0,30,17,test
+ISR_435,"Haifa",ISR,2026-03-17,7,0,67,54,test
+SAU_275,"Dammam",SAU,2026-03-17,39,1,32,18,test
+JPN_528,"Kagoshima",JPN,2026-04-07,5,0,62,37,test
+CHN_2352,"Zhenjiang New Area",CHN,2026-04-28,3,0,48,41,test
+ESP_1153,"Santa Cruz de Tenerife",ESP,2026-04-28,2,0,20,19,test
+ESP_1153,"Santa Cruz de Tenerife",ESP,2026-05-26,10,0,34,4,test
+SAU_518,"Jeddah",SAU,2026-07-28,20,1,27,10,test
+RUS_833,"Novorossiysk",RUS,2026-08-04,19,1,3,0,test
+RUS_1369,"Vladivostok",RUS,2026-08-25,4,0,53,33,test
+TUR_504,"Istanbul",TUR,2026-09-01,15,1,60,35,test
