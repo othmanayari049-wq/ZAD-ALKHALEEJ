@@ -14,13 +14,13 @@ T=r'''\newif\ifblind\ifdefined\BLIND\blindtrue\else\blindfalse\fi
 \author{\ifblind [Author details removed for anonymous review]\else Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali\fi}
 \begin{document}\maketitle
 \section{Changes and additions to the analysis plan}
-The plan in Section S6 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
+The plan in Section S7 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
 \begin{itemize}[itemsep=1pt]
 \item Before the plan was written, an error was found on the tuning data and corrected: the forecast covered one day too many, which gave the plan without safety stock an extra day of cover.
 \item The trigger of the emergency supplier was first searched up to two days of cover, and the best value was the largest. The range was widened to ten days. Two cheaper emergency suppliers were added at the same time. The result for the planned supplier did not change.
 \item A disruption rate of 20 times the observed one was dropped, because the chances of a local and a common disruption then add to more than one.
 \item Added after the main comparisons were known: Proposition 1 and its test against spare supply, results by length of the disruption and for each disruption, the rule applied to the recorded paths, the distribution of gains between firms, the worst tenth of the runs, partners that keep larger reserves, runs without the Gulf ports, and the Hamad Port example.
-\item The addendum on real importers and sourced values (end of Section S6) was written after the main results and after counting how many importers each product has, but before any fall in receipts or any run with these values was looked at. The firm-level results with sourced costs (premium) were added afterwards.
+\item The addendum on real importers and sourced values (end of Section S7) was written after the main results and after counting how many importers each product has, but before any fall in receipts or any run with these values was looked at. The firm-level results with sourced costs (premium) were added afterwards.
 \end{itemize}
 \section{Checks}
 \begin{itemize}[itemsep=1pt]
@@ -51,6 +51,14 @@ $k$ & Stock & Lost & Lost, sh. & Cost & Cost, sh. & Stock & Lost & Lost, sh. & C
 \begin{tabular}{@{}rrrrrrr@{}}\toprule & \multicolumn{2}{c}{No disruption} & \multicolumn{2}{c}{One firm hit} & \multicolumn{2}{c}{All firms hit}\\Days & Cost & Lost & Cost & Lost & Cost & Lost\\\midrule
 '''+rs+r'''\bottomrule\end{tabular}\end{table}
 \end{landscape}
+\section{How the port disruptions were found}
+\textbf{Data.} IMF PortWatch estimates daily calls of cargo ships at each port from ship positions. We added them up by week, from January 2019 to 14 December 2026, and kept the 288 ports with enough regular traffic.
+
+\textbf{Rule.} The baseline is the median of weekly calls from 56 to 5 weeks earlier. A disruption starts when calls are below a threshold share of this baseline, and of the average for the same three weeks one year earlier, for two weeks in a row. The second condition removes ordinary seasonal lows. The baseline is then frozen. The disruption ends at the first of two consecutive weeks at or above 85\% of it. Weekly supply is the ratio of calls to the frozen baseline. Disruptions still open on 14 December 2026 are used up to that date.
+
+\textbf{Threshold.} A noisy port needs a lower threshold than a steady one. It is $\min(0.75,e^{-4\sigma_i})$, where $\sigma_i$ is the standard deviation of log calls at port $i$ around its own level and season. The factor 4 was chosen with artificial histories that contain no disruptions. They copy each port's level, season and noise under three noise models. The factor was raised until false alarms fell below 10\% of the number of events found in the recorded data, under the worst of the three. The rule then finds 78 disruptions, with a false-alarm share of 9.6\%; a later check with 700 new histories gave 10.1\%. So about eight of the 78 may be false, and most of those would be short. The artificial histories served only to set this threshold. They are not used anywhere else. With a flat threshold of 75\% the rule would have found 513 events, many of them noise.
+
+\textbf{Effect on the main result.} @@SH@@ The code of the rule is in \texttt{src/ports}.
 \section{Real importers: checks and results by product}
 \begin{table}[h]\centering\small\caption{Recorded cuts under other definitions. Shares in \% of cuts, with 95\% intervals that resample products}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule
@@ -78,6 +86,7 @@ _F=J('firms');_c=lambda v:f"{100*v[0]:.0f} [{100*v[1]:.0f}, {100*v[2]:.0f}]";_ft
 for _k,_l in(('main','Main definition'),('below 25%','Below 25\\% of usual'),('three-month window','Three-month window'),('all events','Also firms that did not return'),('weight','Weight in place of value'),('all edible codes','All edible codes')):_v=_F[_k];_ft+=f"{_l} & {_v['products']} & {_v['firms']} & {_v['events']} & {_c(_v['others80'])} & {_c(_v['others80_norm'])} & {_c(_v['need20'])} & {_c(_v['need50'])}\\\\\n"
 _fp=''.join(f"{_k} & {_v['name']} & {_v['usd']:,.0f} & {_v['events']} & {100*_v['others']:.0f} & {100*_v['normal']:.0f} & {100*_v['others80']:.0f}\\\\\n" for _k,_v in _F['by_product'].items())
 for _k,_v in(('@@FT@@',_ft),('@@FP@@',_fp),('@@FM@@',f"{_F['main']['months']:.0f}"),('@@FY@@',f"{_F['main']['per_year']:.1f}")):T=T.replace(_k,_v)
+_s=J('short');T=T.replace('@@SH@@',f"Without the {35-_s['5']['n']} test disruptions of up to four weeks, sharing saves {abs(_s['5']['L'][2]):.0f}\\% when one firm is hit and {abs(_s['5']['C'][2]):.1f}\\% when all are. With only those of eight weeks or more ({_s['8']['n']}) it saves {abs(_s['8']['L'][2]):.0f}\\% and {abs(_s['8']['C'][2]):.1f}\\%. In the main test the figures are {abs(MA['contrasts']['L|sharing, tuned safety stock']['rel']):.0f}\\% and {abs(MA['contrasts']['C|sharing, tuned safety stock']['rel']):.1f}\\%.")
 T=T.replace('@@NONE@@',f"{J('figdata')['tune']['none']:.3f}")
 _d=J('orders')['delay_days']
 for _k,_v in zip(('@@D1@@','@@DL@@','@@D3@@'),_d):T=T.replace(_k,f'{_v:.1f}')
