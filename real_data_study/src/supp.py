@@ -14,12 +14,13 @@ T=r'''\newif\ifblind\ifdefined\BLIND\blindtrue\else\blindfalse\fi
 \author{\ifblind [Author details removed for anonymous review]\else Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali\fi}
 \begin{document}\maketitle
 \section{Changes and additions to the analysis plan}
-The plan in Section S5 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
+The plan in Section S6 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
 \begin{itemize}[itemsep=1pt]
 \item Before the plan was written, an error was found on the tuning data and corrected: the forecast covered one day too many, which gave the plan without safety stock an extra day of cover.
 \item The trigger of the emergency supplier was first searched up to two days of cover, and the best value was the largest. The range was widened to ten days. Two cheaper emergency suppliers were added at the same time. The result for the planned supplier did not change.
 \item A disruption rate of 20 times the observed one was dropped, because the chances of a local and a common disruption then add to more than one.
 \item Added after the main comparisons were known: Proposition 1 and its test against spare supply, results by length of the disruption and for each disruption, the rule applied to the recorded paths, the distribution of gains between firms, the worst tenth of the runs, partners that keep larger reserves, runs without the Gulf ports, and the Hamad Port example.
+\item The addendum on real importers and sourced values (end of Section S6) was written after the main results and after counting how many importers each product has, but before any fall in receipts or any run with these values was looked at. The firm-level results with sourced costs (premium) were added afterwards.
 \end{itemize}
 \section{Checks}
 \begin{itemize}[itemsep=1pt]
@@ -50,6 +51,20 @@ $k$ & Stock & Lost & Lost, sh. & Cost & Cost, sh. & Stock & Lost & Lost, sh. & C
 \begin{tabular}{@{}rrrrrrr@{}}\toprule & \multicolumn{2}{c}{No disruption} & \multicolumn{2}{c}{One firm hit} & \multicolumn{2}{c}{All firms hit}\\Days & Cost & Lost & Cost & Lost & Cost & Lost\\\midrule
 '''+rs+r'''\bottomrule\end{tabular}\end{table}
 \end{landscape}
+\section{Real importers: checks and results by product}
+\begin{table}[h]\centering\small\caption{Recorded cuts under other definitions. Shares in \% of cuts, with 95\% intervals that resample products}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ & Products & Firms & Cuts & \multicolumn{2}{c}{Others at 80\% or more} & \multicolumn{2}{c}{Gap filled by extra supply of}\\
+Definition & & & & In a cut & No cut & 20\% & 50\%\\\midrule
+@@FT@@\bottomrule\end{tabular}\end{table}
+\begin{table}[h]\centering\small\caption{Main definition, by product. Receipts of the other regular importers in \% of usual (median)}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Code & Product & Imports, million US\$ & Cuts & In a cut & No cut & Others at 80\% or more, \% of cuts\\\midrule
+@@FP@@\bottomrule\end{tabular}\end{table}
+A cut lasts a median of @@FM@@ months, and a regular importer has on average @@FY@@ cuts a year. This is far more often than ports are disrupted (0.039 a year), because it includes uneven buying and falls that the firm chose. We therefore do not use it as the rate of disruptions.
+
+\textbf{Checks.} The counts were repeated with a second program that shares no code with the first, with identical results (\texttt{src/recheck\_firms.py}). We compared 56 records from the official files for May 2019 and May 2024 with the copy: declaration number, item, quantity, value and product code were the same in all of them.
+\clearpage
 \section{Analysis plan as written}
 \begin{lstlisting}
 '''+plan+r'''
@@ -59,6 +74,10 @@ $k$ & Stock & Lost & Lost, sh. & Cost & Cost, sh. & Stock & Lost & Lost, sh. & C
 import re
 g=re.search(r'over 900 comparisons: ([\d.e+-]+)',open(W+'/out/recheck.txt').read()).group(1);m=float(g);e=0
 while m<1:m*=10;e+=1
+_F=J('firms');_c=lambda v:f"{100*v[0]:.0f} [{100*v[1]:.0f}, {100*v[2]:.0f}]";_ft=''
+for _k,_l in(('main','Main definition'),('below 25%','Below 25\\% of usual'),('three-month window','Three-month window'),('all events','Also firms that did not return'),('weight','Weight in place of value'),('all edible codes','All edible codes')):_v=_F[_k];_ft+=f"{_l} & {_v['products']} & {_v['firms']} & {_v['events']} & {_c(_v['others80'])} & {_c(_v['others80_norm'])} & {_c(_v['need20'])} & {_c(_v['need50'])}\\\\\n"
+_fp=''.join(f"{_k} & {_v['name']} & {_v['usd']:,.0f} & {_v['events']} & {100*_v['others']:.0f} & {100*_v['normal']:.0f} & {100*_v['others80']:.0f}\\\\\n" for _k,_v in _F['by_product'].items())
+for _k,_v in(('@@FT@@',_ft),('@@FP@@',_fp),('@@FM@@',f"{_F['main']['months']:.0f}"),('@@FY@@',f"{_F['main']['per_year']:.1f}")):T=T.replace(_k,_v)
 T=T.replace('@@NONE@@',f"{J('figdata')['tune']['none']:.3f}")
 _d=J('orders')['delay_days']
 for _k,_v in zip(('@@D1@@','@@DL@@','@@D3@@'),_d):T=T.replace(_k,f'{_v:.1f}')

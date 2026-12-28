@@ -35,7 +35,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\noindent Distributors could share stock when supply fails, but it is unclear when this works. Many tests use assumed demand and disruptions, and few ask whether sharing only repairs weak ordering. We test sharing with recorded data. Demand comes from 5.3 years of daily sales of <<len>> food items in ten stores, each standing for one distributor. Supply follows the weekly paths of 77 port disruptions found in ship-tracking data. All policies use the same planner and differ only in safety stock and sharing. They were tuned on early years and tested once on later years and later disruptions. When one firm loses its supplier, sharing cuts the group's cost by <<abs(c('L','sharing, tuned safety stock')['rel']):.0f>>\% [<<relci[0]:.0f>>, <<relci[1]:.0f>>]. When every firm is hit it saves about 1\%, and in normal times <<abs(c('N','sharing, tuned safety stock')['rel']):.0f>>\% of a small cost. Sharing also needs sound ordering: without safety stock, its benefit in a one-firm disruption falls by about two thirds. A simple bound explains this. In long disruptions partners help through their spare supply, not their shelves, and safety stock bridges the wait. In 898 fresh food shops, <<100*SO['overall']['3']:.0f>>\% of the time that a shop ran out, at least one of three other shops in the city still had the product. Sharing agreements should therefore link firms with different supply routes, and cannot replace reserves against a common shock.
+\noindent Distributors could share stock when supply fails, but it is unclear when this works. Many tests use assumed demand and disruptions, and few ask whether sharing only repairs weak ordering. We test sharing with recorded data. Demand comes from 5.3 years of daily sales of <<len>> food items in ten stores, each standing for one distributor. Supply follows the weekly paths of 77 port disruptions found in ship-tracking data. All policies use the same planner and differ only in safety stock and sharing. They were tuned on early years and tested once on later years and later disruptions. When one firm loses its supplier, sharing cuts the group's cost by <<abs(c('L','sharing, tuned safety stock')['rel']):.0f>>\% [<<relci[0]:.0f>>, <<relci[1]:.0f>>]. When every firm is hit it saves about 1\%, and in normal times <<abs(c('N','sharing, tuned safety stock')['rel']):.0f>>\% of a small cost. With costs and spare supply taken from official statistics the one-firm saving is <<abs(sr('sourced','L')['rel']):.0f>>\%. Sharing also needs sound ordering: without safety stock, its benefit in a one-firm disruption falls by about two thirds. A simple bound explains why partners help through their spare supply, not their shelves. We then use customs records of <<fm['firms']>> competing food importers in Argentina. In <<100*fm['others80'][0]:.0f>>\% of <<fm['events']>> sharp falls in one firm's receipts, the other importers of the product together still received at least 80\% of their usual supply. When these recorded falls drive the simulation, sharing saves <<abs(sr('sourced','R')['rel']):.0f>>\% to <<abs(sr('base','R')['rel']):.0f>>\%. Sharing agreements should therefore link firms with different supply routes, and cannot replace reserves against a common shock.
 
 \medskip\noindent\textbf{Keywords:} inventory sharing; lateral transshipment; supply disruption; safety stock; food distribution; supply chain resilience
 \end{abstract}
@@ -52,9 +52,9 @@ We ask three questions.
 \item What limits the benefit, and does every firm gain?
 \end{enumerate}
 
-We answer with recorded data. Demand is taken from 5.3 years of daily store sales. Supply follows the week-by-week paths of real port disruptions. Policies were tuned on one period and set of disruptions, then tested once on others, following a plan written beforehand.
+We answer with recorded data. Demand is taken from 5.3 years of daily store sales. Supply follows the week-by-week paths of real port disruptions. Policies were tuned on one period and set of disruptions, then tested once on others, following a plan written beforehand. We then replace the assumed costs by published ones and the ports by the recorded receipts of real competing importers.
 
-The paper makes three contributions. (1) It shows that the value of sharing depends mainly on whether the disruption is local or common, and gives the size of the difference on recorded data. (2) It shows that safety stock and sharing are complements in a disruption: sharing is worth almost three times as much to firms that order well. In normal times they are partial substitutes. (3) It gives a simple bound on what sharing can save. In a long disruption the limit is the spare supply of the partners and not their stock. This leads to a test that managers can do on paper before signing an agreement.
+The paper makes four contributions. (1) It shows that the value of sharing depends mainly on whether the disruption is local or common, and gives the size of the difference on recorded data. (2) It shows that safety stock and sharing are complements in a disruption: sharing is worth almost three times as much to firms that order well. In normal times they are partial substitutes. (3) It gives a simple bound on what sharing can save. In a long disruption the limit is the spare supply of the partners and not their stock. This leads to a test that managers can do on paper before signing an agreement. (4) It measures, on public customs records, how often a food importer's supply falls while its competitors are still supplied.
 
 \section{Related work}
 \textbf{Sharing stock between locations.} Pooling reduces the stock needed when demands are not perfectly correlated \citep{eppen}. \citet{paterson} review models of transshipment and separate transfers that react to a stockout from transfers that prevent one. \citet{grahovac} find that sharing often, but not always, lowers total cost, and \citet{glazebrook} propose transfers that do both jobs. In food supply, \citet{ekren} study inventory sharing between online grocery locations, and \citet{vanvuchelen} study transfers of malaria medicines between health facilities in Zambia. Recent work learns transfer rules from data \citep{kim,zhao}. These studies mostly concern locations of one company under ordinary demand uncertainty.
@@ -110,6 +110,8 @@ The same data show how local disruptions are. For 71 of the 78 disruptions the c
 \caption{The 78 recorded disruptions. Colour and shape show whether another tracked port of the same country was disrupted at the same time. Size shows the length. Small dots are the 288 tracked ports. Coastlines: Natural Earth.}\label{fig:map}
 \end{figure}
 
+\textbf{Real competing importers.} Argentina's customs authority publishes every import declaration with the importer's name, product, quantity and value \citep{arca}. We use the monthly records from October 2018 to August 2026 (92 months; three are missing from the copy we used). We keep <<fm['products']>> foods, such as bananas, green coffee, frozen pork and tuna, that had at least three regular importers in at least 36 months and whose customs code names one food. Their imports were worth <<FI['usd_total']/1e3:.1f>> billion US dollars. A firm is a \emph{regular importer} in a month if it imported the product in at least ten of the twelve months before, and its \emph{usual} supply is the mean of those months. A \emph{cut} starts when it receives less than half of its usual supply over two months. We keep cuts that end within a year, because a firm that never returns may have left the product by choice. This gives <<fm['events']>> cuts at <<fm['firms']>> firms. A cut is a recorded fall in receipts. The records do not say why it happened: the supplier may have failed, but the firm may also have sold less, lacked credit or an import licence, or bought in large lots.
+
 \textbf{Real stockouts.} As a separate check we use the FreshRetailNet-50K data: hourly stock status of 50,000 shop--product pairs in 898 fresh food shops in 18 Chinese cities over 90 days \citep{frn}.
 
 \subsection{Simulation}
@@ -134,12 +136,26 @@ where $\sigma_{it}$ is the standard deviation of the firm's own errors in foreca
 \begin{equation}\label{eq:cost}
 J=100\,\frac{\sum_{i,t}\big(h\,I_{it}+b\,\ell_{it}\big)+(g+h)\sum_{i,j,t}y_{ijt}}{\sum_{i,t}D_{it}}\,,
 \end{equation}
-a percentage of the purchase cost of demand. Stock on the way between firms is charged as holding. The base values are assumptions: holding costs 30\% of unit cost a year, a lost sale costs 0.5 of unit cost, and a transfer 0.05. Section~\ref{sec:robust} varies all of them.
+a percentage of the purchase cost of demand. Stock on the way between firms is charged as holding. The base values are assumptions: holding costs 30\% of unit cost a year, a lost sale costs 0.5 of unit cost, and a transfer 0.05. Section~\ref{sec:robust} varies all of them, and Section~\ref{sec:real} replaces them by values from public sources (Table~\ref{tab:src}).
+
+\begin{table}[tb]
+\centering\small
+\caption{Assumed values and values from public sources. Costs in units of purchase cost}\label{tab:src}
+\begin{tabularx}{\textwidth}{@{}lccX@{}}\toprule
+ & Assumed & Sourced & Source of the second value\\\midrule
+Lost sale, $b$ & 0.50 & <<SV['values']['b']:.2f>> & Gross margin over cost of goods, US grocery wholesalers, 2024 \citep{aies}\\
+Supplier limit, $\kappa$ & 1.50 & <<SV['values']['kap']:.2f>> & Capacity use of 83\% in US food manufacturing, 2026 \citep{gseventeen}\\
+Holding, $h$, a year & 0.30 & <<SV['values']['h']:.2f>> & Cost of capital of 6.5\% \citep{damodaran} and pallet storage of \$19.37 a month \citep{schneider}, for a pallet of one short ton worth \$1,315 \citep{cfs}\\
+Transfer, $g$ & 0.05 & <<SV['values']['tau']:.2f>> & 100 miles and an empty return at \$2.336 a mile \citep{atri} with 20 tons, and pallet handling at both ends \citep{schneider}\\
+Lead time, $L$ & 7 days & 7 days & No direct source. Order backlogs of one producer imply about 3.5 days \citep{supplygraph}; 3, 14 and 28 days are tested in Section~\ref{sec:robust}\\\bottomrule
+\end{tabularx}
+\begin{minipage}{.98\textwidth}\footnotesize\vspace{3pt} The pallet weight, the distance and the truck load are our assumptions. Spoilage and the loss of a customer's goodwill are not included.\end{minipage}
+\end{table}
 
 \subsection{Tuning, testing and inference}
 Parameters were chosen on the training disruptions and on years that start on days 401 to 721 of the data. The objective weights the three environments by the rate of new disruptions per port in the data (0.039 a year) and the share that were local. The best values lie inside the ranges searched (Figure S2). They are $k=<<FZ['k']>>$, with $a=<<FZ['ar1'][0]>>$ and $r=<<FZ['ar1'][1]>>$ for sharing with safety stock and $a=r=1$ without. The policies were then frozen and run on the test disruptions and on years starting on days 1,251 to 1,571. No evaluated day belongs to both sets.
 
-The analysis plan was written before any policy was run on the test years. It fixes the four comparisons in each environment, twelve in total, and the measures. Intervals are 95\% bootstrap intervals with 10,000 draws that resample items and countries of the disruptions at the same time, because runs that share either are not independent. P-values are adjusted by the method of \citet{holm}. Proposition~\ref{prop} and the analyses by length, single disruption, tail, reserve level and recorded gap were added after the main comparisons had been run and are exploratory. So are two cheaper emergency suppliers and a wider search for the emergency trigger, added because the first search ended at the edge of its range.
+The analysis plan was written before any policy was run on the test years. It fixes the four comparisons in each environment, twelve in total, and the measures. Intervals are 95\% bootstrap intervals with 10,000 draws that resample items and countries of the disruptions at the same time, because runs that share either are not independent. P-values are adjusted by the method of \citet{holm}. Proposition~\ref{prop} and the analyses by length, single disruption, tail, reserve level and recorded gap were added after the main comparisons had been run and are exploratory. So are two cheaper emergency suppliers and a wider search for the emergency trigger, added because the first search ended at the edge of its range. An addendum fixed the rules for the importers and the sourced values after the main results were known, but before any of the results in Section~\ref{sec:real} were computed.
 
 A second version of the simulator, written separately in another language, gave the same results to within rounding.
 
@@ -215,7 +231,7 @@ A partner that helps gives up stock and carries a risk. Table~\ref{tab:firm} sho
 
 \begin{figure}[tb]
 \centering\includegraphics[width=\textwidth]{figures/fig_firms.pdf}
-\caption{Gains and losses of single firms in one-firm disruptions, tuned safety stock. (a) Distribution of the change in cost for <<f"{FD['firm']['n_hit']:,}">> firms that were hit and <<f"{FD['firm']['n_partner']:,}">> partners. Negative values are gains. The axis is cut at $-22$. (b) Share of firms that end the year worse off, by premium.}\label{fig:firms}
+\caption{Gains and losses of single firms in one-firm disruptions, tuned safety stock. (a) Distribution of the change in cost for <<f"{FD['firm']['n_hit']:,}">> firms that were hit and <<f"{FD['firm']['n_partner']:,}">> partners. Negative values are gains. The axis is cut at $-22$. (b) Share of firms that end the year worse off, by premium. Both panels use the assumed costs; Section~\ref{sec:real} gives the result for sourced costs.}\label{fig:firms}
 \end{figure}
 
 \FloatBarrier
@@ -242,10 +258,36 @@ A linear programme that minimises \eqref{eq:cost} subject to \eqref{eq:state} an
 \caption{Tuned policies against a plan that knows all demand and supply in advance. Means over the same 120 test runs in each environment. Lighter bars cannot be reached in practice. The scales differ.}\label{fig:foresight}
 \end{figure}
 
+\subsection{Sourced costs and real competing importers}\label{sec:real}
+The main test rests on assumed costs and on ports that stand for suppliers. We now replace both.
+
+\textbf{Sourced values.} With the values of Table~\ref{tab:src} tuning chooses the same policies, and the savings are smaller (Table~\ref{tab:real}). In a one-firm disruption sharing cuts cost by <<abs(sr('sourced','L')['rel']):.0f>>\% in place of <<abs(sr('base','L')['rel']):.0f>>\%, and the group's lost sales from <<sr('sourced','L')['lost0']:.1f>>\% to <<sr('sourced','L')['lost1']:.1f>>\%. There are two reasons. A lost sale costs only the margin, so there is less to save, and partners have 20\% spare supply in place of 50\%. When all firms are hit the saving stays near 2\%. US grocery wholesalers hold stock worth 0.73 of a month's sales \citep{mwts}, or about 27 days at cost, far more than our tuned <<p('N','buffer')['stock']:.0f>> days. With 27 days, sharing still saves <<abs(sr('stock27','L')['rel']):.0f>>\% in a one-firm disruption but only <<abs(sr('stock27','N')['rel']):.0f>>\% in a normal year.
+
+The premium must also be lower. At a margin of <<100*SV['values']['b']:.0f>>\% the firm that is hit gains with a premium of 5\% or 10\%, and <<100*PS['0.05']['oth_worse']:.0f>>\% and <<100*PS['0.1']['oth_worse']:.0f>>\% of partners end the year worse off. At 20\% it loses on average.
+
+\textbf{Are competitors still supplied?} Figure~\ref{fig:importers} uses no simulation. In <<ci(fm['others80'])>> of the cuts, the product's other regular importers together still received at least 80\% of their usual supply in the same two months. In months without a cut the figure is <<ci(fm['others80_norm'])>>. Falls are therefore more often local than common, but they are not independent. At least one other importer was that well supplied in <<100*fm['any80'][0]:.0f>>\% of the cuts. The products differ. When one importer of cocoa powder, coffee or bananas is cut, the others are usually well supplied. For pineapples, avocados and fresh salmon they often are not. Seasons probably add to this, which makes our figure cautious. A regular importer has about one such cut a year, far more than ports have disruptions, so many cuts must reflect uneven buying and not failed suppliers.
+
+The gap is usually small next to what the others buy, because most markets have many importers (median <<fm['n_med']:.0f>>). The others could have filled it completely with 20\% more supply in <<ci(fm['need20'])>> of the cuts, and with 50\% more in <<ci(fm['need50'])>>. This applies rule~\eqref{eq:rule} to the recorded sizes of real firms. The results change little for deeper cuts, three-month windows, weight in place of value, or all <<FI['all edible codes']['products']>> edible codes that qualify (Tables S4 and S5).
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{figures/fig_importers.pdf}
+\caption{Recorded receipts of competing food importers in Argentina, 2019 to 2025. (a) What the other regular importers of a product received in the two months in which one was cut, and in months without a cut. The dotted line marks 80\%. (b) Extra supply that the others would have needed to fill the whole gap. (c) Medians by product. The curves in (a) are cut at 200\%.}\label{fig:importers}
+\end{figure}
+
+\textbf{The simulator with real importers.} We then ran each cut through the simulator. The firm that was cut and the largest other regular importers of the product form the group, and each has its supply limited to its own recorded receipts whenever it is in a cut. Partners may thus be hit as well, and in <<100*PI['partner_cut']:.0f>>\% of the cases at least one was within the year. Demand still comes from the stores. This is a harder test than one firm hit, and an easier one than all firms hit. Sharing saves <<abs(sr('base','R')['rel']):.0f>>\% with the assumed values and <<abs(sr('sourced','R')['rel']):.0f>>\% with the sourced ones (Table~\ref{tab:real}).
+
+\begin{table}[tb]
+\centering\small
+\caption{Sharing with assumed and sourced values, and with the recorded supply of real importers. Cost in \% of purchase cost, with 95\% interval of the change}\label{tab:real}
+<<T_src>>
+\begin{minipage}{.98\textwidth}\footnotesize\vspace{3pt} Real importers: <<f"{SV['base']['runsR']:,}">> runs, one for each cut and item--state group with enough importers; the interval resamples items and products.\end{minipage}
+\end{table}
+
+\FloatBarrier
 \subsection{Do real shops run out together?}
 In the simulation without sharing, partners hold stock above a two-day reserve that would cover <<100*p('N','buffer')['coverable']:.0f>>\% of lost sales in normal years, <<100*p('L','buffer')['coverable']:.0f>>\% when one firm is hit and <<100*p('C','buffer')['coverable']:.0f>>\% when all are. The shop records allow a check that does not depend on our model. Among <<SO['obs']/1e6:.1f>> million shop--product--hours without stock, another randomly chosen shop of the same city had the product in <<100*SO['overall']['1']:.0f>>\% of cases, and at least one of three had it in <<100*SO['overall']['3']:.0f>>\% [<<100*SO['ci3'][0]:.0f>>, <<100*SO['ci3'][1]:.0f>>] (Figure~\ref{fig:real}a). So most of these stockouts are local enough for sharing. They are not independent, however. Independence would give <<100*SO['independent']['3']:.0f>>\% for three shops, and <<100*SO['by_spread'][-1]['share']:.0f>>\% of stockouts occur when more than three quarters of the city's shops have none (Figure~\ref{fig:real}b). A model with independent shortages would overstate the value of sharing. The records show whether a product was there, not how much, so these shares are upper limits.
 
-\begin{figure}[tb]
+\begin{figure}[!htb]
 \centering\includegraphics[width=\textwidth]{figures/fig5.pdf}
 \caption{Stockouts in 898 fresh food shops, 8:00 to 22:00, for products sold in at least four shops of a city. (a) Share of stockouts for which at least one of one, two or three other shops of the city, chosen at random, had the product. (b) Stockouts by how many of the city's shops had none.}\label{fig:real}
 \end{figure}
@@ -255,29 +297,30 @@ In the simulation without sharing, partners hold stock above a two-day reserve t
 \subsection{Implications for theory}
 Sharing between firms is usually explained by pooling: one firm's surplus meets another's shortage, and both can hold less stock. That account fits normal years, where we find a modest gain and partial substitution between stock and sharing. It does not fit disruptions. There the surplus on the shelves is soon gone, and what matters is that partners are connected to suppliers that still deliver. Sharing then works as a second source of supply, reached through a competitor. This agrees with the risk diversification argument of \citet{schmitt} and extends it from where stock is kept to who can buy. It also explains why safety stock and sharing are complements in a one-firm disruption. Stock starts the flow and spare supply keeps it going.
 
-The results also qualify claims about cooperation between competitors. Whether it makes a supply chain resilient \citep{massari,durach} depends on a condition that can be stated and measured: whether partners share the same point of failure. Evaluations that assume independent shortages, or that compare sharing with a plan without safety stock, answer a different question.
+The results also qualify claims about cooperation between competitors. Whether it makes a supply chain resilient \citep{massari,durach} depends on a condition that can be stated and measured: whether partners share the same point of failure. Evaluations that assume independent shortages, or that compare sharing with a plan without safety stock, answer a different question. The importer records point the same way. Competitors that buy the same food are neither independent nor hit as one.
 
 \subsection{Implications for practice}\label{sec:practice}
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
 \item \textbf{Fix ordering first.} In a normal year, tuned safety stock saved <<abs(c('N','ordering')['rel']):.0f>>\% of cost and sharing <<abs(c('N','sharing, tuned safety stock')['rel']):.0f>>\% of the rest. Sharing is weak without it.
-\item \textbf{Choose partners by supply route.} A partner that uses the same port and supplier helps little when it matters. Look for partners that use other routes.
+\item \textbf{Choose partners by supply route.} A partner that uses the same port and supplier helps little when it matters. Look for partners that use other routes. Public customs records, where they exist, show whether two firms were short in the same months.
 \item \textbf{Do the arithmetic before signing.} Add the spare supply of all partners, in percent of the firm's own demand. If the sum is at least the share of supply that a disruption would remove, the group can carry the firm for as long as the disruption lasts. For example, two partners that can each buy 25\% more cover a cut of one half.
-\item \textbf{Agree on the reserve and the price in advance.} A reserve of one or two days and a premium of 5\% to 20\% left more than nine in ten partners no worse off in a one-firm disruption. A reserve of seven days removed most of the benefit.
+\item \textbf{Agree on the reserve and the price in advance.} A reserve of one or two days and a premium of 5\% to 10\% left more than nine in ten partners no worse off in a one-firm disruption, with both sets of costs. The premium and the transfer cost together must stay below the margin on a sale. A reserve of seven days removed most of the benefit.
 \item \textbf{Do not count on sharing against a common shock.} In a country with one main port, a closure hits everyone. Reserves, other routes and early stock building address that risk. Sharing between firms does not.
 \end{enumerate}
 
 \subsection{Limitations}\label{sec:limits}
 \begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
 \item Demand comes from stores of one United States retailer, used in place of independent distributors. Sales hide demand lost to empty shelves. The filter for complete series used all years, so it favours stable products.
-\item Port traffic stands for a firm's supply. Real suppliers may ration customers differently, and the match between a port and a firm is ours.
-\item Costs, lead times, supplier limits and transfer terms are assumptions. We varied them widely, but they were not measured in a company.
+\item No public record shows competing distributors sharing stock in a crisis. The sharing itself is simulated everywhere in this paper, and only a trial with real firms can test it.
+\item In the main test port traffic stands for a firm's supply. The importer records are those of real competitors, but they show receipts, not orders, stock or the reason for a fall. They come from one country in a period of import controls, and firms with a common owner cannot be recognised.
+\item The sourced costs are averages of the United States and partly rest on our assumptions about pallets and trucks. Lead times are assumed. None of these values was measured in the importers we study.
 \item Firms follow the rule and report stock honestly. Trust, competition law and the loss of a customer to a competitor are outside the model. Agreements between competitors need legal advice.
 \item We study one product at a time, without shelf life or shared truck and warehouse space. For fresh food the value of stock, and so of sharing, would be lower.
 \end{itemize}
 The natural next step is a trial with a few distributors that record requests, transfers and refusals.
 
 \section{Conclusion}
-On recorded demand and disruptions, sharing stock protects food distributors well when one of them loses its supplier and hardly at all when all of them do. It works through the partners' access to supply more than through their stock, and it needs partners that already order well. Firms should therefore choose partners with other supply routes, check their spare supply, and keep their safety stock. Common shocks need other tools.
+On recorded demand and disruptions, sharing stock protects food distributors well when one of them loses its supplier and hardly at all when all of them do. The saving is smaller with published costs than with our assumed ones, but it remains. Records of real importers lie between the two cases: competitors are usually still supplied when one firm's receipts fall, though not always. It works through the partners' access to supply more than through their stock, and it needs partners that already order well. Firms should therefore choose partners with other supply routes, check their spare supply, and keep their safety stock. Common shocks need other tools.
 
 \section*{Statements and declarations}
 \textbf{Funding.} No funding was received for this work.
@@ -288,7 +331,7 @@ On recorded demand and disruptions, sharing stock protects food distributors wel
 \textbf{Author contributions.} Mohamed Ayari: conceptualization, project administration, review and editing. Andrea Tancio, Mezna Gawas and Mohammed Ali: reading and approval of the manuscript. The software, the analysis, the figures and the first draft were produced with an AI tool, as declared below.
 \fi
 
-\textbf{Data availability.} The M5 data are available from the organisers of the competition (\url{https://github.com/Mcompetitions/M5-methods}), FreshRetailNet-50K from \url{https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K}, SupplyGraph from \url{https://github.com/CIOL-SUST/SupplyGraph} and port data from \url{https://portwatch.imf.org}. The analysis plan, the code, the supply paths and all results are \ifblind provided as supplementary material.\else available at \url{https://github.com/othmanayari049-wq/ZAD-ALKHALEEJ} in the folder \texttt{real\_data\_study}.\fi{} We used a public copy of the M5 sales file (\url{https://github.com/Nixtla/m5-forecasts}) and checked that all 30,490 series are identical to a second public copy. We do not redistribute them.
+\textbf{Data availability.} The M5 data are available from the organisers of the competition (\url{https://github.com/Mcompetitions/M5-methods}), FreshRetailNet-50K from \url{https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K}, SupplyGraph from \url{https://github.com/CIOL-SUST/SupplyGraph}, the customs records from the authority \citep{arca} and port data from \url{https://portwatch.imf.org}. The analysis plan, the code, the supply paths and all results are \ifblind provided as supplementary material.\else available at \url{https://github.com/othmanayari049-wq/ZAD-ALKHALEEJ} in the folder \texttt{real\_data\_study}.\fi{} We used a public copy of the M5 sales file (\url{https://github.com/Nixtla/m5-forecasts}) and checked that all 30,490 series are identical to a second public copy. We do not redistribute them. The customs records were read from a public converted copy (\url{https://huggingface.co/datasets/alexbozz1/arca-importaciones-argentina}); 56 records sampled from two of the official files were identical in it. We share results by event without the names of the firms.
 
 \textbf{AI use declaration.} The authors used Claude (Anthropic) to search the literature, propose and refine the study design, write and run the code, prepare the figures and write the first draft of the text. Details are in Section 4.5. The authors reviewed the content and take full responsibility for it.
 

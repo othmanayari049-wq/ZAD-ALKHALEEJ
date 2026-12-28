@@ -9,15 +9,18 @@ When does sharing stock protect food distributors? This repository holds the stu
 
 Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali
 
-| Who is hit | What sharing saves (with tuned safety stock) |
-|---|---|
-| One firm loses its supplier | 63% of the group's cost |
-| Every firm is hit | about 1% |
-| Nobody (a normal year) | 21% of a small cost |
+| Who is hit | Saving with assumed costs | Saving with published costs |
+|---|---|---|
+| One firm loses its supplier | 63% of the group's cost | 38% |
+| Every firm is hit | about 1% | about 2% |
+| Recorded supply of real competing importers | 39% | 22% |
+| Nobody (a normal year) | 21% of a small cost | 20% of a small cost |
 
 - Sharing needs good ordering first. Without safety stock, its benefit in a one-firm disruption falls by about two thirds.
 - In a long disruption, the limit is how much more the partners can buy, not how much they hold.
-- The data are recorded: daily sales of 32 food items in ten stores, 77 port disruptions, and hourly stock records of 898 shops. Stores stand in for distributors, and costs are assumptions that the paper varies widely.
+- The data are recorded: daily sales of 32 food items in ten stores, 77 port disruptions, customs records of 171 competing food importers in Argentina, and hourly stock records of 898 shops. Costs are tested with assumed and with published values.
+- In 64% of 673 recorded falls in one importer's receipts, its competitors together still received at least 80% of their usual supply.
+- Limit: no public record shows real competitors sharing stock, so the sharing is simulated. Stores stand in for distributors' demand.
 
 **Check it in under a minute:**
 ```

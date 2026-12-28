@@ -19,5 +19,11 @@ T_firm=T+'\\bottomrule\\end{tabular}'
 T='\\begin{tabular}{@{}lccccccc@{}}\\toprule\n & \\multicolumn{2}{c}{Chance in a year, \\%} & \\multicolumn{2}{c}{Days of stock} & \\multicolumn{2}{c}{Expected cost, \\%} & \\\\\nRate & One firm & All firms & Alone & Sharing & Alone & Sharing & Difference\\\\\\midrule\n'
 for q in EX['freq']:T+=f"{'None' if q['m']==0 else 'Observed for ports' if q['m']==1 else str(q['m'])+' times observed'} & {100*q['pL']:.0f} & {100*q['pC']:.0f} & {q['stock0']:.1f} & {q['stock1']:.1f} & {q['cost0']:.2f} & {q['cost1']:.2f} & {iv(q['d'])}\\\\\n"
 T_freq=T+'\\bottomrule\\end{tabular}'
+FI,SV,PS,PI=J('firms'),J('sourced'),J('premium_sourced'),J('paths_info');fm=FI['main'];pc=lambda v,d=0:f"{100*v:.{d}f}";ci=lambda v:f"{100*v[0]:.0f}\\% [{100*v[1]:.0f}, {100*v[2]:.0f}]";sr=lambda k,e:SV[k]['env'][e]
+T='\\begin{tabular}{@{}llrrrr@{}}\\toprule\nValues & Environment & Alone & Sharing & Change in cost & Relative\\\\\\midrule\n'
+for k,l in(('base','Assumed'),('sourced','From sources'),('stock27','From sources,')):
+    for i,(e,n) in enumerate((('N','No disruption'),('L','One firm hit'),('C','All firms hit'),('R','Real importers'))):v=sr(k,e);T+=f"{l if i==0 else '27 days of stock' if (k=='stock27' and i==1) else ''} & {n} & {v['base']:.2f} & {v['share']:.2f} & {iv(v['d'])} & ${v['rel']:.0f}$\\%\\\\\n"
+    T+='\\midrule\n' if k!='stock27' else '\\bottomrule\\end{tabular}'
+T_src=T
 s=open(W+'/paper/main.src.tex').read().replace('<<len>>',str(MO['items']))
 s=re.sub(r'<<(.+?)>>',lambda m:eval('f"""{'+m.group(1)+'}"""'),s);open(W+'/paper/main.tex','w').write(s);open(W+'/paper/blinded.tex','w').write('\\def\\BLIND{1}\\input{main.tex}\n')

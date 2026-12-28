@@ -6,12 +6,13 @@
 \author{\ifblind [Author details removed for anonymous review]\else Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali\fi}
 \begin{document}\maketitle
 \section{Changes and additions to the analysis plan}
-The plan in Section S5 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
+The plan in Section S6 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
 \begin{itemize}[itemsep=1pt]
 \item Before the plan was written, an error was found on the tuning data and corrected: the forecast covered one day too many, which gave the plan without safety stock an extra day of cover.
 \item The trigger of the emergency supplier was first searched up to two days of cover, and the best value was the largest. The range was widened to ten days. Two cheaper emergency suppliers were added at the same time. The result for the planned supplier did not change.
 \item A disruption rate of 20 times the observed one was dropped, because the chances of a local and a common disruption then add to more than one.
 \item Added after the main comparisons were known: Proposition 1 and its test against spare supply, results by length of the disruption and for each disruption, the rule applied to the recorded paths, the distribution of gains between firms, the worst tenth of the runs, partners that keep larger reserves, runs without the Gulf ports, and the Hamad Port example.
+\item The addendum on real importers and sourced values (end of Section S6) was written after the main results and after counting how many importers each product has, but before any fall in receipts or any run with these values was looked at. The firm-level results with sourced costs (premium) were added afterwards.
 \end{itemize}
 \section{Checks}
 \begin{itemize}[itemsep=1pt]
@@ -97,6 +98,47 @@ $k$ & Stock & Lost & Lost, sh. & Cost & Cost, sh. & Stock & Lost & Lost, sh. & C
 14 & 0.82 & 0.68 & 3.52 & 6.17 & 9.96 & 19.26\\
 \bottomrule\end{tabular}\end{table}
 \end{landscape}
+\section{Real importers: checks and results by product}
+\begin{table}[h]\centering\small\caption{Recorded cuts under other definitions. Shares in \% of cuts, with 95\% intervals that resample products}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+ & Products & Firms & Cuts & \multicolumn{2}{c}{Others at 80\% or more} & \multicolumn{2}{c}{Gap filled by extra supply of}\\
+Definition & & & & In a cut & No cut & 20\% & 50\%\\\midrule
+Main definition & 21 & 171 & 673 & 64 [52, 72] & 83 [75, 88] & 83 [71, 90] & 94 [89, 97]\\
+Below 25\% of usual & 21 & 144 & 358 & 60 [50, 70] & 81 [71, 86] & 79 [66, 89] & 91 [83, 96]\\
+Three-month window & 21 & 147 & 420 & 64 [50, 76] & 84 [75, 89] & 83 [70, 91] & 93 [87, 97]\\
+Also firms that did not return & 21 & 202 & 773 & 63 [51, 73] & 83 [75, 88] & 84 [72, 91] & 95 [90, 97]\\
+Weight in place of value & 6 & 58 & 168 & 58 [53, 70] & 71 [68, 75] & 87 [71, 94] & 95 [85, 100]\\
+All edible codes & 88 & 299 & 1470 & 64 [56, 71] & 80 [73, 84] & 74 [64, 82] & 90 [85, 93]\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[h]\centering\small\caption{Main definition, by product. Receipts of the other regular importers in \% of usual (median)}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Code & Product & Imports, million US\$ & Cuts & In a cut & No cut & Others at 80\% or more, \% of cuts\\\midrule
+0203.29.00 & Frozen pork & 674 & 49 & 87 & 102 & 59\\
+0302.14.00 & Fresh salmon & 338 & 9 & 59 & 106 & 22\\
+0701.90.00 & Potatoes & 21 & 12 & 61 & 73 & 33\\
+0803.10.00 & Plantains & 15 & 13 & 92 & 111 & 62\\
+0803.90.00 & Bananas & 1,573 & 97 & 91 & 105 & 84\\
+0804.30.00 & Pineapples & 53 & 34 & 59 & 84 & 21\\
+0804.40.00 & Avocados & 485 & 60 & 71 & 120 & 37\\
+0807.20.00 & Papayas & 13 & 7 & 119 & 131 & 71\\
+0810.50.00 & Kiwifruit & 95 & 34 & 80 & 105 & 50\\
+0901.11.10 & Green coffee & 804 & 65 & 101 & 115 & 74\\
+0901.21.00 & Roasted coffee & 254 & 22 & 100 & 104 & 86\\
+0910.11.00 & Ginger & 16 & 8 & 96 & 89 & 62\\
+1604.14.10 & Tuna, whole or pieces & 376 & 19 & 84 & 106 & 63\\
+1604.20.10 & Tuna, other preparations & 158 & 18 & 95 & 93 & 61\\
+1803.10.00 & Cocoa paste & 372 & 30 & 107 & 115 & 77\\
+1804.00.00 & Cocoa butter & 612 & 39 & 87 & 110 & 62\\
+1805.00.00 & Cocoa powder & 479 & 75 & 105 & 105 & 84\\
+1905.32.00 & Wafers & 86 & 21 & 82 & 105 & 52\\
+2005.80.00 & Sweet corn & 73 & 31 & 92 & 108 & 55\\
+2008.91.00 & Palm hearts & 62 & 12 & 103 & 94 & 75\\
+2106.10.00 & Protein concentrates & 63 & 18 & 89 & 103 & 61\\
+\bottomrule\end{tabular}\end{table}
+A cut lasts a median of 2 months, and a regular importer has on average 1.0 cuts a year. This is far more often than ports are disrupted (0.039 a year), because it includes uneven buying and falls that the firm chose. We therefore do not use it as the rate of disruptions.
+
+\textbf{Checks.} The counts were repeated with a second program that shares no code with the first, with identical results (\texttt{src/recheck\_firms.py}). We compared 56 records from the official files for May 2019 and May 2024 with the copy: declaration number, item, quantity, value and product code were the same in all of them.
+\clearpage
 \section{Analysis plan as written}
 \begin{lstlisting}
 # Test plan for the real-data study (written before any policy was run on the test period)
@@ -136,6 +178,30 @@ Firm level: who gains and loses, and the transfer price that leaves every partne
 Real stockouts (FreshRetailNet-50K): how often a product is available in another store of the same city when one store has none, split by how widespread the stockout is. Compared with the simulator's figure for N, L, C.
 Real distributor orders (SupplyGraph): variability of orders and delivery delay, to judge whether store demand is a fair stand-in.
 All results are reported whatever their sign.
+
+# Addendum: real competing importers and sourced values (written before any result below was computed)
+Date: 28 December 2026. Seen before writing: the main results above; file structure, units and the count of regular importers per product in the customs records. Not seen: any importer's falls, how other importers did in those months, or any run with the values below.
+
+## A. Real competing food firms (Argentina, customs import records)
+Source: ARCA (tax and customs authority), "Informacion de comercio exterior", item-level import declarations with the importer's name, monthly; converted copy at huggingface.co/datasets/alexbozz1/arca-importaciones-argentina (checksums checked; a sample compared with the official files). October 2018 to August 2026; months missing from the copy are treated as missing, not zero.
+- Measure: FOB dollars per firm, product (8-digit code) and month, because many foods are recorded in packs, not kilograms. Check: weight, for records in kilograms or tonnes.
+- Products, main set: codes with at least 3 regular importers in at least 36 months whose official text names one food, so that one firm's stock could serve another's customers: 0203.29.00, 0302.14.00, 0701.90.00, 0803.10.00, 0803.90.00, 0804.30.00, 0804.40.00, 0807.20.00, 0810.50.00, 0901.11.10, 0901.21.00, 0910.11.00, 1604.14.10, 1604.20.10, 1803.10.00, 1804.00.00, 1805.00.00, 1905.32.00, 2005.80.00, 2008.91.00, 2106.10.00. Check: every edible code (chapters 02-04, 07-11, 15-22) meeting the count.
+- Regular importer in month t: imports in at least 10 of the 12 months before t. Usual supply u: mean of those months.
+- Cut: a regular importer receives less than 50% of 2u over months t and t+1. One event per firm until two-month receipts are back to 75% of u. Main set: events that recover within 12 months (a firm that never returns may have left the product by choice); start no later than August 2025. Checks: below 25%; three-month window; all events.
+- Questions: (1) in the same two months, what share of their usual supply did the product's other regular importers receive, together and singly; compared with the same figure in months without a cut to the firm; (2) how much extra supply the others would have needed to cover the whole gap, as a share of their usual supply, to compare with spare supply of 20% and 50%; (3) how often a regular importer is cut, per year.
+- Limits known now: a fall in a firm's imports is not always a supplier failure (it can be the firm's sales, credit or licences); seasons make falls look common, which works against sharing.
+
+## B. Simulator driven by the recorded firms (environment R)
+Each cut event gives one run per item-state group. The hit firm and the n-1 largest other regular importers of the product (events with fewer are dropped) become the n firms. From the event month, for 12 months, a firm that is itself in a cut has supply limited to its recorded monthly receipts / u (at most the usual limit) until it recovers; a firm not in a cut has the usual limit. Onset day, start day and groups as in the main test. Policies: the ones already tuned, unchanged.
+
+## C. Sourced values in place of assumed ones
+- Lost sale: gross margin / cost of goods, US grocery wholesalers 2024 (Census AIES): 159.2/(897.0-159.2) = 0.216.
+- Supplier limit: 1/capacity use in US food manufacturing, 83.0% in 2026 Q3 (Federal Reserve G.17): 1.20.
+- Holding: cost of capital of food wholesalers 6.5% (Damodaran, January 2026) + storage 19.37 dollars a pallet and month on a pallet of one short ton worth 1,315 dollars (Commodity Flow Survey 2022, SCTG 06+07) = 17.7%; total 24% a year. Spoilage not included.
+- Transfer: 100 miles with an empty return at 2.336 dollars a mile (ATRI) with 20 tons, plus pallet handling at both ends (8.75 each) = 40.9 dollars a ton = 0.03. Distance and load are assumptions.
+- Lead time stays 7 days (no public source for distributors); 3, 14 and 28 already tested.
+Policies re-tuned on the tuning data with these values, then run once on the test set in N, L, C and R. Also: the sharing effect with the safety stock that gives 27 days of stock, the 2024 average of US grocery wholesalers (Census).
+All results are reported whatever their sign; if sharing loses its value with sourced values, the paper says so.
 
 \end{lstlisting}
 \end{document}
