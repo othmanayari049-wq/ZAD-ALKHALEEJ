@@ -1,5 +1,5 @@
 """Quick check, no raw data needed (about 20 seconds).
-1. Recompute Table 1 (means, intervals, p-values) from out/per_run.csv.gz and compare with out/main.json.
+1. Recompute the primary contrasts (means, intervals, p-values) from out/per_run.csv.gz and compare with out/main.json.
 2. Fill the paper's numbers again from out/ and compare with paper/main.tex."""
 import json,os,re,subprocess,sys
 import numpy as np,pandas as pd
@@ -15,4 +15,12 @@ m=0
 for j,(k,p) in enumerate(sorted(P,key=lambda z:z[1])):
     m=max(m,(len(P)-j)*p);ok=abs(min(1,m)-M[k]['p_holm'])<1e-9;bad+=not ok
 print('p-values checked');t=open(W+'/paper/main.tex').read();subprocess.run([sys.executable,W+'/src/paper.py'],check=True);same=open(W+'/paper/main.tex').read()==t;bad+=not same
-print('numbers in the paper match the result files' if same else 'BAD: paper and results differ');sys.exit(bad>0)
+print('numbers in the paper match the result files' if same else 'BAD: paper and results differ');v=pd.read_csv(W+'/out/revision.csv')
+assert len(v)==15 and (v.lower<=v.saving).all() and (v.saving<=v.upper).all()
+assert np.allclose(v.saving,100*(1-v.sharing/v.alone))
+for z in v[v.groups==127].itertuples():
+    assert f'{z.saving:.1f} [{z.lower:.1f}, {z.upper:.1f}]' in t
+for n,f,count,p,lo,hi in json.load(open(W+'/out/revision_customs.json')):
+    assert np.isclose(count/n,p) and f'{count}/{n}' in t
+print('Revision table and customs counts checked')
+sys.exit(bad>0)

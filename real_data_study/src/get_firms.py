@@ -4,10 +4,13 @@ import json,requests,io,hashlib,time,pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 B='https://huggingface.co/datasets/alexbozz1/arca-importaciones-argentina/resolve/main/'
 D=W+'/raw/co/arca/';os.makedirs(D,exist_ok=True)
-T=[d for d in requests.get('https://huggingface.co/api/datasets/alexbozz1/arca-importaciones-argentina/tree/main?recursive=true').json() if '/items/' in d['path'] and d['path'].endswith('.parquet')]
+T=[d for d in requests.get('https://huggingface.co/api/datasets/alexbozz1/arca-importaciones-argentina/tree/main?recursive=true').json() if '201810'<=d['path'][-14:-8]<='202608' and '/items/' in d['path'] and d['path'].endswith('.parquet')]
+expected={str(y*100+m) for y in range(2018,2027) for m in range(1,13) if 201810<=y*100+m<=202608}-{ '202308','202410','202512' }
+T=[d for d in T if d['path'][-14:-8] in expected]
+if {d['path'][-14:-8] for d in T}!=expected:raise RuntimeError('The data index does not cover the archived study months.')
 def f(d):
     m=d['path'][-14:-8];o=D+f'food_{m}.parquet'
-    if os.path.exists(o):return m,'have'
+
     for k in range(8):
         try:
             r=requests.get(B+d['path'],timeout=300)
@@ -20,3 +23,4 @@ def f(d):
 with ThreadPoolExecutor(4) as p:
     R=list(p.map(f,T))
 for r in R:print(*r)
+if len(R)!=92 or any(r[1]=='FAIL' for r in R):raise RuntimeError('Incomplete customs input. Check the file index and monthly SHA-256 digests.')

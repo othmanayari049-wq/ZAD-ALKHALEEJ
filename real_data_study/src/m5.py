@@ -6,6 +6,6 @@ ids=[];rows=[]
 with open(P+'sales_train_evaluation.csv') as h:
   r=csv.reader(h);hd=next(r);n=hd.index('d_1')
   for x in r:
-    if x[2]=='FOODS':ids.append(x[:n]);rows.append(np.array(x[n:],dtype=np.int16))
+    if x[hd.index('cat_id')]=='FOODS':ids.append(x[:n]);rows.append(np.array(x[n:],dtype=np.int16))
 S=np.stack(rows);I=pd.DataFrame(ids,columns=hd[:n]);print(S.shape,I.head(2).T)
 np.save(W+'/raw/m5_foods.npy',S);I.to_csv(W+'/raw/m5_foods_ids.csv',index=False)

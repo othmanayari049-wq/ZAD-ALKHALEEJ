@@ -1,35 +1,47 @@
 # ZAD ALKHALEEJ | زاد الخليج
 
-When does sharing stock protect food distributors? This repository holds the study, its code and its results, and the hackathon project it grew from.
+## When does sharing stock protect food distributors?
 
-## The study
-**When does sharing stock protect food distributors? Evidence from recorded demand and recorded supply disruptions**
+**A simulation using retail sales, port traffic and customs records**
 
-[Paper](real_data_study/paper/Manuscript.pdf) · [Supplement](real_data_study/paper/Supplement.pdf) · [Code and results](real_data_study/) · [Analysis plan](real_data_study/PROTOCOL.md)
+Mohamed Ayari, Andrea Tancio, Mezna Gawas and Mohammed Ali
 
-Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali
+[Manuscript, revision 4](real_data_study/paper/Manuscript.pdf) · [Supplement](real_data_study/paper/Supplement.pdf) · [Code and data guide](real_data_study/) · [Revision results](real_data_study/out/revision.csv)
 
-| Who is hit | Saving with assumed costs | Saving with published costs |
-|---|---|---|
-| One firm loses its supplier | 63% of the group's cost | 38% |
-| Every firm is hit | about 1% | about 2% |
-| Recorded supply of real competing importers | 39% | 22% |
-| Nobody (a normal year) | 21% of a small cost | 20% of a small cost |
+Sharing reduced modeled costs most when one firm faced a supply constraint and its partners could still order. The size of the benefit depended on which products qualified and how much spare capacity the model allowed. The records do not contain actual stock transfers.
 
-- Sharing needs good ordering first. Without safety stock, its benefit in a one-firm disruption falls by about two thirds.
-- In a long disruption, the limit is how much more the partners can buy, not how much they hold.
-- The data are recorded: daily sales of 32 food items in ten stores, 77 port disruptions, customs records of 171 competing food importers in Argentina, and hourly stock records of 898 shops. Costs are tested with assumed and with published values.
-- In 64% of 673 recorded falls in one importer's receipts, its competitors together still received at least 80% of their usual supply.
-- Limit: no public record shows real competitors sharing stock, so the sharing is simulated. Stores stand in for distributors' demand.
+### Estimated savings from sharing
 
-**Check it in under a minute:**
-```
+Values are relative reductions in the mean cost of holding stock, losing sales and transferring goods. They describe simulations and exclude other operating expenses.
+
+| Product screen and inputs | Groups | One firm affected | All firms affected | No disruption |
+|---|---:|---:|---:|---:|
+| Full sales history, assumed costs | 53 | 62.9% | 1.4% | 20.7% |
+| Early sales only, assumed costs | 127 | 42.2% | 2.5% | 13.3% |
+| Early sales only, alternative costs, supplier limit 1.20 | 127 | 23.0% | 2.6% | 10.0% |
+| Early sales only, alternative costs, supplier limit 1.18 | 127 | 21.8% | 2.6% | 10.1% |
+
+The original screen used sales from the evaluation period. The broader screen uses only days through 1,085 and retunes the policies. Its one-firm estimate under assumed costs has a 95% bootstrap interval of 33.7% to 49.2%. These exploratory checks reuse the evaluation period and the original scenario weights. See Section 5.8 and Supplement S8.
+
+### What was observed
+
+- Retail sales stand in for demand. The simulation pairs them with separate cargo-call histories. Of 78 archived port episodes, 42 were used for tuning and 35 for evaluation. One was excluded. The original daily extraction remains independently unverified.
+- In Argentine customs records, other importers maintained at least 80% of their usual combined import value in 428 of 673 temporary declines. Requiring ten active baseline months and complete two-month windows gave 379 of 581. A decline in value alone cannot establish supplier failure. [Customs checks](real_data_study/out/revision_customs.json)
+- The [historical plan](real_data_study/PROTOCOL.md) documents the initial design. Its timestamps and the archived code fingerprints do not establish independent preregistration.
+
+### Check the archived results
+
+```bash
 cd real_data_study
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python check.py
 ```
 
-The design, code and first draft were produced with an AI tool, Claude (Anthropic). The paper states this in full.
+The check uses stored results. The [study guide](real_data_study/README.md) explains how to obtain external inputs and rerun the analyses.
+
+### Research disclosure
+
+The authors report using Claude Opus for manuscript editing and LaTeX layout. ChatGPT assisted with code checks, exploratory sensitivity analyses and editing during revision. See the manuscript for individual author contributions and the full disclosure.
 
 ## What else is here
 | Folder | Content |

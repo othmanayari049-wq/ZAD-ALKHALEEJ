@@ -7,14 +7,14 @@ cv=''.join(f"{q['k']:g} & "+' & '.join(f"{q[e]['stock']:.1f} & {q[e]['lost']:.2f
 rs=''.join(f"{q['r']} & "+' & '.join(f"{q[e][0]:.2f} & {q[e][1]:.2f}" for e in 'NLC')+'\\\\\n' for q in EX['reserve'])
 plan=open(W+'/PROTOCOL.md').read().replace('\\','')
 T=r'''\newif\ifblind\ifdefined\BLIND\blindtrue\else\blindfalse\fi
-\documentclass[10pt,a4paper]{article}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}\usepackage[margin=2cm]{geometry}\usepackage{booktabs,longtable,pdflscape,enumitem,listings,amsmath}\usepackage[font=small,labelfont=bf]{caption}
+\documentclass[10pt,a4paper]{article}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx,courier}\usepackage[margin=2cm]{geometry}\usepackage{booktabs,longtable,pdflscape,enumitem,listings,amsmath}\usepackage[font=small,labelfont=bf]{caption}
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,breakindent=0pt,keepspaces=true}
 \renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\usepackage{graphicx}\renewcommand{\thesection}{S\arabic{section}}
-\title{\textbf{Supplementary material}\\[4pt]\large When does sharing stock protect food distributors? Evidence from recorded demand and recorded supply disruptions}\date{}
+\title{\textbf{Supplementary material}\\[4pt]\large When does sharing stock protect food distributors? A simulation using retail sales, port traffic and customs records}\date{}
 \author{\ifblind [Author details removed for anonymous review]\else Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali\fi}
 \begin{document}\maketitle
 \section{Changes and additions to the analysis plan}
-The plan in Section S7 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
+Section S7 reproduces the historical internal plan. It is retained verbatim for comparison, including original dates and parameter assumptions. The protocol and code have since changed. The archived fingerprints do not establish priority or independent preregistration.
 \begin{itemize}[itemsep=1pt]
 \item Before the plan was written, an error was found on the tuning data and corrected: the forecast covered one day too many, which gave the plan without safety stock an extra day of cover.
 \item The trigger of the emergency supplier was first searched up to two days of cover, and the best value was the largest. The range was widened to ten days. Two cheaper emergency suppliers were added at the same time. The result for the planned supplier did not change.
@@ -77,6 +77,21 @@ A cut lasts a median of @@FM@@ months, and a regular importer has on average @@F
 \begin{lstlisting}
 '''+plan+r'''
 \end{lstlisting}
+\clearpage
+\section{Revision analyses and interpretation}
+These checks were designed after inspecting the original results. They are exploratory. The historical plan above is not a description of these additional checks.
+
+\textbf{Selection.} The two thresholds in the original code use days 366--1,941 for mean sales and 310--1,941 for zero runs. The broader screen ends both on day 1,085. The evaluation start range remains 1,251--1,571. The first 53 groups retain their positions for paired comparison. The remaining 74 follow in item and state order. Original training and evaluation seeds are 11 and 2027. The full-sample port weights remain fixed. With assumed costs, $(k,a,r)=(4,2,1)$ on the broader screen. The two alternative scenarios use $(4,1.5,1)$.
+
+\textbf{Uncertainty.} For each scenario we sum costs by item and country separately for each policy. Each of 10,000 draws independently resamples items and countries, preserving their original counts. The same multiplicities apply to both policies. Savings are $100(1-C_{share}/C_{alone})$ for the weighted sums. We report the 2.5th and 97.5th percentiles. These are pointwise intervals without correction for exploratory scenario selection. In the normal scenario, country indexes matched run blocks rather than a physical shock. The original parameter grid used 4,000 draws for its differences.
+
+\textbf{Customs.} The primary implementation allows two inactive months among observed baseline months and uses the available months in each window. The stricter variants require ten positive baseline months, then also complete cut and recovery windows. Resampling product codes 10,000 times gives intervals of 52.4--72.5\%, 52.1--73.2\% and 53.6--75.0\%, respectively. The main measure uses dollar values. The weight analysis is a separate check. The annualized count divides retained events by eligible observations outside blocked spells and multiplies by twelve.
+
+\textbf{Port data.} The simulation uses the archived weekly paths, including observations above 100\%. Nine episodes have such weeks. Summary percentages may differ from uncapped means. The original false-alarm estimates in Section S5 are model-based calibration results, not independently observed error rates. Recovery beyond the observation cutoff is unknown. After the last available week, the model resumes ordinary supplier limits. The complete-episode check excludes nine test paths and retains 1,378 group--episode pairs.
+
+\textbf{Economics.} The historical 1.20 limit and the 27-day inventory assumption serve as scenarios. The revised 1.18 scenario uses $100/84.8456$ rounded to two decimals. Industrial capacity utilization need not translate into available orders. Handling at both ends, travel distance, truck load and pallet weight are assumptions. Cost comparisons exclude unchanged purchase expenditure.
+
+\textbf{Replication.} The additional code is in \texttt{src/revision.py}. Numerical outputs are in \texttt{out/revision.csv} and \texttt{out/revision\_customs.json}. The historical scripts and original outcomes are retained for comparison.
 \end{document}
 '''
 import re
