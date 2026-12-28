@@ -36,7 +36,7 @@ Table 1 of the paper lists the assumed value, the alternative value and its sour
 Linux with gcc and Python 3.12 or later: `pip install -r requirements.txt && ./run_all.sh`
 
 ## Declaration of generative AI use in the manuscript preparation process
-The authors used Claude Opus (Anthropic) only to restructure the LaTeX layout. During revision, they used ChatGPT (OpenAI) to help check the code and results, implement and run additional sensitivity analyses, and edit the manuscript. The authors take full responsibility for the content of the article.
+During the preparation of this work, the authors used Claude Opus (Anthropic) solely to restructure the LaTeX layout and ChatGPT (OpenAI) to assist with verification and sensitivity analysis. The authors take full responsibility for the accuracy, originality, scientific integrity, interpretation of results and overall content of the published article.
 
 ## Revision and limits
 

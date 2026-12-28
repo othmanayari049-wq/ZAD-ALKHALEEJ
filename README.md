@@ -41,7 +41,7 @@ The check uses stored results. The [study guide](real_data_study/README.md) expl
 
 ### Research disclosure
 
-The authors used Claude Opus (Anthropic) only to restructure the LaTeX layout. During revision, they used ChatGPT (OpenAI) to help check the code and results, implement and run additional sensitivity analyses, and edit the manuscript. The authors take full responsibility for the content of the article.
+During the preparation of this work, the authors used Claude Opus (Anthropic) solely to restructure the LaTeX layout and ChatGPT (OpenAI) to assist with verification and sensitivity analysis. The authors take full responsibility for the accuracy, originality, scientific integrity, interpretation of results and overall content of the published article.
 
 ## What else is here
 | Folder | Content |
