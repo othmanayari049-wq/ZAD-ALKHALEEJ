@@ -6,7 +6,7 @@
 
 Mohamed Ayari, Andrea Tancio, Mezna Gawas and Mohammed Ali
 
-[Manuscript, revision 4](real_data_study/paper/Manuscript.pdf) · [Supplement](real_data_study/paper/Supplement.pdf) · [Code and data guide](real_data_study/) · [Revision results](real_data_study/out/revision.csv)
+[Manuscript, revision 5](real_data_study/paper/Manuscript.pdf) · [Supplement](real_data_study/paper/Supplement.pdf) · [Code and data guide](real_data_study/) · [Revision results](real_data_study/out/revision.csv)
 
 Sharing reduced modeled costs most when one firm faced a supply constraint and its partners could still order. The size of the benefit depended on which products qualified and how much spare capacity the model allowed. The records do not contain actual stock transfers.
 
@@ -41,7 +41,7 @@ The check uses stored results. The [study guide](real_data_study/README.md) expl
 
 ### Research disclosure
 
-The authors report using Claude Opus for manuscript editing and LaTeX layout. ChatGPT assisted with code checks, exploratory sensitivity analyses and editing during revision. See the manuscript for individual author contributions and the full disclosure.
+The authors used Claude Opus (Anthropic) only to restructure the LaTeX layout. During revision, they used ChatGPT (OpenAI) to help check the code and results, implement and run additional sensitivity analyses, and edit the manuscript. The authors take full responsibility for the content of the article.
 
 ## What else is here
 | Folder | Content |
