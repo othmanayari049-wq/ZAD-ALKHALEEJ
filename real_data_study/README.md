@@ -18,7 +18,7 @@ Code, analysis plan and results. The study uses recorded demand and recorded sup
 `pip install -r requirements.txt && python check.py`
 
 ## Data you must download yourself
-1. **M5** (Walmart daily sales). Get `sales_train_evaluation.csv` from the competition page on Kaggle, or from the organisers' folder linked at https://github.com/Mcompetitions/M5-methods. Put it in `raw/m5x/`. Its terms do not let us share it here.
+1. **M5** (Walmart daily sales). Get `sales_train_evaluation.csv` from the competition page on Kaggle, or from the organisers' folder linked at https://github.com/Mcompetitions/M5-methods. Put it in `raw/m5x/`. Its terms do not let us share it here. We used the public copy at https://github.com/Nixtla/m5-forecasts. All 30,490 series match a second public copy (huggingface.co/datasets/denephew/M5_Forecasting).
 2. **FreshRetailNet-50K** (CC BY 4.0). Get `data/train.parquet` from https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K and put it in `raw/frn/`.
 3. **SupplyGraph**. Run `git clone https://github.com/CIOL-SUST/SupplyGraph raw/SupplyGraph`.
 
