@@ -3,7 +3,7 @@ import json,re
 W=__import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)));J=lambda n:json.load(open(f'{W}/out/{n}.json'))
 MA,EX,SE,SO,BO,MO,OR,FZ=map(J,('main','extra','sens','stockouts','bound','more','orders','frozen'))
 p=lambda e,n:MA['policies'][f'{e}|{n}'];c=lambda e,n:MA['contrasts'][f'{e}|{n}'];cur=lambda k:next(q for q in EX['curve'] if q['k']==k);FL=EX['fluid'];fl=lambda k:next(q for q in FL if q['kap']==k);rs=lambda r:next(q for q in EX['reserve'] if q['r']==r);sn=lambda n:next(s for s in SE if s['name']==n)['env'];fq=lambda m:next(q for q in EX['freq'] if q['m']==m)
-relci=J('relci')
+relci=J('relci');FD=J('figdata');CS=J('cases');cut=lambda k,x:FD['cuts'][k][round(100*x)]
 iv=lambda v,d=2:f"${v[0]:+.{d}f}$ [${v[1]:.{d}f}$, ${v[2]:.{d}f}$]"
 EN=dict(N='No disruption',L='One firm hit',C='All firms hit');R=[]
 CN=['ordering','sharing, no safety stock','sharing, tuned safety stock','re-optimised design'];CL=['Tuned safety stock against none','Sharing, no safety stock','Sharing, tuned safety stock','Sharing, stock tuned again']

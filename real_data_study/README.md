@@ -8,7 +8,7 @@ Code, analysis plan and results. The study uses recorded demand and recorded sup
 |---|---|
 | `PROTOCOL.md` | Analysis plan, written before the test years were used |
 | `src/` | Simulator (`sim.c`), analysis, figures and the script that fills the paper's numbers |
-| `data/` | 78 port disruptions with weekly supply paths (from IMF PortWatch) |
+| `data/` | 78 port disruptions with weekly supply paths (from IMF PortWatch) and coastlines for the map (Natural Earth) |
 | `out/` | All results as JSON or CSV |
 | `paper/` | LaTeX source and figures |
 | `check.py` | Quick check without raw data: recomputes Table 1 and compares the paper with the results |

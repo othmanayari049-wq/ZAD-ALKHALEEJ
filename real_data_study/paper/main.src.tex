@@ -11,7 +11,8 @@
 \usepackage{graphicx,booktabs,tabularx,xcolor,microtype,enumitem}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage[round,authoryear]{natbib}
-\usepackage{xurl}
+\usepackage{xurl,placeins}
+\renewcommand{\topfraction}{.92}\renewcommand{\bottomfraction}{.75}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.8}\setcounter{topnumber}{3}\setcounter{totalnumber}{5}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \usepackage{doi}
 % \usepackage{lineno}\linenumbers      % line numbers, if the journal wants them
@@ -65,7 +66,12 @@ The paper makes three contributions. (1) It shows that the value of sharing depe
 \textbf{Ordering.} Optimal ordering with lost sales is complex, and simple rules are strong benchmarks \citep{bijvank,zipkin}. Order-up-to rules become optimal in the limit as the cost of a lost sale grows \citep{huh}. Rolling plans based on a single forecast are common in practice, but they ignore uncertainty unless a buffer is added \citep{sahin}. This is why we let every policy use the same plan and vary only the buffer.
 
 \section{What sharing can and cannot do: a simple bound}\label{sec:bound}
-Consider $n$ firms with the same demand of one unit a day. Each holds stock $s$, in days of demand, when a disruption starts. The disruption lasts $D$ days. A firm that is hit receives a share $\varphi<1$ of its demand. A firm that is not hit can receive up to $\kappa\ge1$ times its demand, so $\kappa-1$ is its \emph{spare supply}. Transfers are free and instant. These assumptions favour sharing, so the result is an upper limit. Let $[x]^+=\max(x,0)$.
+Figure~\ref{fig:concept} shows the three situations that we compare. Consider $n$ firms with the same demand of one unit a day. Each holds stock $s$, in days of demand, when a disruption starts. The disruption lasts $D$ days. A firm that is hit receives a share $\varphi<1$ of its demand. A firm that is not hit can receive up to $\kappa\ge1$ times its demand, so $\kappa-1$ is its \emph{spare supply}. Transfers are free and instant. These assumptions favour sharing, so the result is an upper limit. Let $[x]^+=\max(x,0)$.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{figures/fig_concept.pdf}
+\caption{How sharing can work, for three firms with their own suppliers. (a) Firms exchange small amounts. (b) Partners order more from suppliers that still deliver and pass the goods on. (c) Every supplier is cut. This is a diagram and shows no data.}\label{fig:concept}
+\end{figure}
 
 \begin{proposition}\label{prop}
 (a) If one firm is hit, lost sales are $[(1-\varphi)D-s]^+$ without sharing and at least
@@ -88,18 +94,23 @@ One thing is missing from the bound: time. Extra orders placed by partners arriv
 \subsection{Recorded data}
 \textbf{Demand.} We use the M5 data set: daily unit sales of ten Walmart stores in California, Texas and Wisconsin over 1,941 days from January 2011 to May 2016 \citep{makridakis}. We keep food items sold in every store of a state, with at least two units a day on average from the second year on and no gap of more than 14 days without sales. This leaves <<MO['items']>> items and <<53>> item--state groups. Each store stands for one distributor and the stores of a state (three or four) form a group. The data are sales, not demand, and the stores belong to one chain. We return to this in Section~\ref{sec:limits}.
 
-To judge whether store sales vary like orders to distributors, we compare them with 221 days of distributor orders for <<OR['products']>> regularly ordered products of a large consumer goods company in Bangladesh \citep{supplygraph}. The coefficient of variation of weekly volume has a median of <<OR['orders_cv_7'][1]:.2f>> there and <<OR['m5_cv_7'][1]:.2f>> in our data. Distributor orders are more variable, so our setting is somewhat calmer than practice. Weekly changes in our data are only weakly correlated between stores (median <<OR['m5_store_corr_weekly'][1]:.2f>>).
+To judge whether store sales vary like orders to distributors, we compare them with 221 days of distributor orders for <<OR['products']>> regularly ordered products of a large consumer goods company in Bangladesh \citep{supplygraph}. The coefficient of variation of weekly volume has a median of <<OR['orders_cv_7'][1]:.2f>> there and <<OR['m5_cv_7'][1]:.2f>> in our data. Distributor orders are more variable, so our setting is somewhat calmer than practice (Figure S3). Weekly changes in our data are only weakly correlated between stores (median <<OR['m5_store_corr_weekly'][1]:.2f>>).
 
 \textbf{Supply.} We use disruptions of cargo traffic at 288 ports from 2019 to 2026, extracted from the IMF PortWatch data \citep{portwatch} in a companion study \ifblind\citep{companionb}\else\citep{companion}\fi. A disruption starts when weekly calls fall well below the port's usual level, beyond its normal noise, and ends when they recover. For each one we have the supply in every week as a share of normal. That study split them by date into 42 for training and 35 for testing, and we keep the split. The 35 test disruptions cover <<MO['countries']>> countries. They last a median of <<MO['test_weeks'][1]:.0f>> weeks (quartiles <<MO['test_weeks'][0]:.0f>> and <<MO['test_weeks'][2]:.0f>>), with average supply of <<MO['test_supply'][0]:.0f>>\% of normal (Figure~\ref{fig:data}b).
 
-The same data show how local disruptions are. For 71 of the 78 disruptions the country has other tracked ports. In <<MO['local']['alone']>> of these (<<100*MO['local']['share']:.0f>>\%, 95\% interval <<100*MO['local']['ci'][0]:.0f>> to <<100*MO['local']['ci'][1]:.0f>>) no other tracked port of the country was disrupted at the same time.
-
-\textbf{Real stockouts.} As a separate check we use the FreshRetailNet-50K data: hourly stock status of 50,000 shop--product pairs in 898 fresh food shops in 18 Chinese cities over 90 days \citep{frn}.
+The same data show how local disruptions are. For 71 of the 78 disruptions the country has other tracked ports. In <<MO['local']['alone']>> of these (<<100*MO['local']['share']:.0f>>\%, 95\% interval <<100*MO['local']['ci'][0]:.0f>> to <<100*MO['local']['ci'][1]:.0f>>) no other tracked port of the country was disrupted at the same time (Figure~\ref{fig:map}).
 
 \begin{figure}[tb]
 \centering\includegraphics[width=\textwidth]{figures/fig1.pdf}
 \caption{The data and one simulated year. (a) Weekly mean sales of one item in three stores. (b) Weekly supply in the 35 test disruptions, sorted by length. (c, d) The same item when one firm receives the supply recorded at Hamad Port, Qatar, in 2026. The grey area marks the disruption. This run was chosen by rule: for this disruption, its share of sales saved is the closest to the median.}\label{fig:data}
 \end{figure}
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{figures/fig_map.pdf}
+\caption{The 78 recorded disruptions. Colour and shape show whether another tracked port of the same country was disrupted at the same time. Size shows the length. Small dots are the 288 tracked ports. Coastlines: Natural Earth.}\label{fig:map}
+\end{figure}
+
+\textbf{Real stockouts.} As a separate check we use the FreshRetailNet-50K data: hourly stock status of 50,000 shop--product pairs in 898 fresh food shops in 18 Chinese cities over 90 days \citep{frn}.
 
 \subsection{Simulation}
 Each run covers one item, one group of firms and 365 days, after 100 days of warm-up. Every day $t$ a firm $i$ receives shipments, serves its demand $D_{it}$, may send stock to partners, and orders. Let $I_{it}$ be its stock at the end of the day, $q_{it}$ its order, $y_{ijt}$ the transfer from $i$ to $j$, and $\ell_{it}$ its lost sales. With lead time $L$ and transfer time of one day,
@@ -126,23 +137,17 @@ J=100\,\frac{\sum_{i,t}\big(h\,I_{it}+b\,\ell_{it}\big)+(g+h)\sum_{i,j,t}y_{ijt}
 a percentage of the purchase cost of demand. Stock on the way between firms is charged as holding. The base values are assumptions: holding costs 30\% of unit cost a year, a lost sale costs 0.5 of unit cost, and a transfer 0.05. Section~\ref{sec:robust} varies all of them.
 
 \subsection{Tuning, testing and inference}
-Parameters were chosen on the training disruptions and on years that start on days 401 to 721 of the data. The objective weights the three environments by the rate of new disruptions per port in the data (0.039 a year) and the share that were local. This gave $k=<<FZ['k']>>$, with $a=<<FZ['ar1'][0]>>$ and $r=<<FZ['ar1'][1]>>$ for sharing with safety stock and $a=r=1$ without. The policies were then frozen and run on the test disruptions and on years starting on days 1,251 to 1,571. No evaluated day belongs to both sets.
+Parameters were chosen on the training disruptions and on years that start on days 401 to 721 of the data. The objective weights the three environments by the rate of new disruptions per port in the data (0.039 a year) and the share that were local. The best values lie inside the ranges searched (Figure S2). They are $k=<<FZ['k']>>$, with $a=<<FZ['ar1'][0]>>$ and $r=<<FZ['ar1'][1]>>$ for sharing with safety stock and $a=r=1$ without. The policies were then frozen and run on the test disruptions and on years starting on days 1,251 to 1,571. No evaluated day belongs to both sets.
 
-The analysis plan was written before any policy was run on the test years. It fixes the four comparisons in each environment, twelve in total, and the measures. Intervals are 95\% bootstrap intervals with 10,000 draws that resample items and countries of the disruptions at the same time, because runs that share either are not independent. P-values are adjusted by the method of \citet{holm}. Proposition~\ref{prop} and the analyses by length, tail and reserve level were added after the main comparisons had been run and are exploratory. So are two cheaper emergency suppliers and a wider search for the emergency trigger, added because the first search ended at the edge of its range.
+The analysis plan was written before any policy was run on the test years. It fixes the four comparisons in each environment, twelve in total, and the measures. Intervals are 95\% bootstrap intervals with 10,000 draws that resample items and countries of the disruptions at the same time, because runs that share either are not independent. P-values are adjusted by the method of \citet{holm}. Proposition~\ref{prop} and the analyses by length, single disruption, tail, reserve level and recorded gap were added after the main comparisons had been run and are exploratory. So are two cheaper emergency suppliers and a wider search for the emergency trigger, added because the first search ended at the edge of its range.
 
 A second version of the simulator, written separately in another language, gave the same results to within rounding.
 
 \subsection{Use of generative AI}
-Claude (Anthropic, model Opus 5.6) was used to propose and refine the design, to write and run the simulation and analysis code, and to draw the figures by code directly from the results. It wrote both versions of the simulator, so their agreement guards against coding errors but not against a shared misreading of the method. The analysis plan, the code and all results are available (see Data availability).
+Claude (Anthropic, model Opus 5.6) was used to propose and refine the design, to write and run the simulation and analysis code, and to draw the figures by code. All figures except the diagram in Figure~\ref{fig:concept} are drawn directly from the data and results. It wrote both versions of the simulator, so their agreement guards against coding errors but not against a shared misreading of the method. The analysis plan, the code and all results are available (see Data availability).
 
 \section{Results}
 \subsection{The value of sharing depends on who is hit}
-Figure~\ref{fig:main} and Table~\ref{tab:main} give the main result. With tuned safety stock, sharing in a one-firm disruption cuts the group's cost from <<p('L','buffer')['cost'][0]:.2f>>\% to <<p('L','buffer+share')['cost'][0]:.2f>>\% of purchase cost, a fall of <<abs(c('L','sharing, tuned safety stock')['rel']):.0f>>\%. Cost falls in <<100*c('L','sharing, tuned safety stock')['better']:.0f>>\% of the runs. The firm that is hit loses <<EX['firm']['hit_lost'][0]:.1f>>\% of its yearly sales without sharing and <<EX['firm']['hit_lost'][1]:.1f>>\% with it. In the worst tenth of the runs, the group's lost sales fall from <<MO['tail|L|buffer']:.1f>>\% to <<MO['tail|L|buffer+share']:.1f>>\%.
-
-When all firms are hit, the same sharing rule changes cost by <<abs(c('C','sharing, tuned safety stock')['rel']):.1f>>\%, from <<p('C','buffer')['cost'][0]:.2f>>\% to <<p('C','buffer+share')['cost'][0]:.2f>>\%. The saving is statistically clear and practically small. Lost sales stay near <<p('C','buffer+share')['lost'][0]:.0f>>\%, and near <<MO['tail|C|buffer+share']:.0f>>\% in the worst tenth. Without any disruption sharing saves <<abs(c('N','sharing, tuned safety stock')['rel']):.0f>>\%, but of a cost that is already below 1\%.
-
-The Hamad Port case makes the contrast concrete. If the supply recorded there in 2026 reached only one firm of a group, sharing would cut the group's lost sales from <<EX['hamad']['L']['buffer']['lost']:.1f>>\% to <<EX['hamad']['L']['buffer+share']['lost']:.1f>>\%. If it reached all of them, sharing would change lost sales from <<EX['hamad']['C']['buffer']['lost']:.1f>>\% to <<EX['hamad']['C']['buffer+share']['lost']:.1f>>\%.
-
 \begin{figure}[tb]
 \centering\includegraphics[width=\textwidth]{figures/fig2.pdf}
 \caption{Mean cost in the test runs by ordering and sharing. Bars are split into lost sales, holding and transfers. Lines are 95\% intervals of the total. The scale differs between panels.}\label{fig:main}
@@ -154,6 +159,19 @@ The Hamad Port case makes the contrast concrete. If the supply recorded there in
 <<T_main>>
 \begin{minipage}{.98\textwidth}\footnotesize\vspace{3pt} Negative values are savings. Adjusted p-values are 0.0024 for all rows except the last (0.12). The smallest value that 10,000 draws can give after adjustment is 0.0024.\end{minipage}
 \end{table}
+
+Figure~\ref{fig:main} and Table~\ref{tab:main} give the main result. With tuned safety stock, sharing in a one-firm disruption cuts the group's cost from <<p('L','buffer')['cost'][0]:.2f>>\% to <<p('L','buffer+share')['cost'][0]:.2f>>\% of purchase cost, a fall of <<abs(c('L','sharing, tuned safety stock')['rel']):.0f>>\%. Cost falls in <<100*c('L','sharing, tuned safety stock')['better']:.0f>>\% of the runs. The firm that is hit loses <<EX['firm']['hit_lost'][0]:.1f>>\% of its yearly sales without sharing and <<EX['firm']['hit_lost'][1]:.1f>>\% with it. In the worst tenth of the runs, the group's lost sales fall from <<MO['tail|L|buffer']:.1f>>\% to <<MO['tail|L|buffer+share']:.1f>>\% (Figure S1).
+
+When all firms are hit, the same sharing rule changes cost by <<abs(c('C','sharing, tuned safety stock')['rel']):.1f>>\%, from <<p('C','buffer')['cost'][0]:.2f>>\% to <<p('C','buffer+share')['cost'][0]:.2f>>\%. The saving is statistically clear and practically small. Lost sales stay near <<p('C','buffer+share')['lost'][0]:.0f>>\%, and near <<MO['tail|C|buffer+share']:.0f>>\% in the worst tenth. Without any disruption sharing saves <<abs(c('N','sharing, tuned safety stock')['rel']):.0f>>\%, but of a cost that is already below 1\%.
+
+The result does not rest on a few events. Figure~\ref{fig:cases} shows each of the 35 test disruptions. With one firm hit, sharing lowers the mean cost in <<'all 35' if CS['L'][0]==35 else CS['L'][0]>>, by <<CS['L'][1]:.0f>>\% to <<CS['L'][2]:.0f>>\%. With all firms hit, it lowers the mean cost in <<CS['C'][0]>>, but never by more than <<CS['C'][3]:.1f>> points, against up to <<CS['L'][3]:.1f>> points with one firm hit.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.92\textwidth]{figures/fig_cases.pdf}
+\caption{Mean cost for each of the 35 test disruptions, tuned safety stock. Each point is the mean over 53 groups. Labels give the port, the start and the length of the supply path that was used. They do not say that the ports' own firms were studied. In (b) the markers overlap because sharing changes little. The scales differ.}\label{fig:cases}
+\end{figure}
+
+The Hamad Port case makes the contrast concrete. If the supply recorded there in 2026 reached only one firm of a group, sharing would cut the group's lost sales from <<EX['hamad']['L']['buffer']['lost']:.1f>>\% to <<EX['hamad']['L']['buffer+share']['lost']:.1f>>\%. If it reached all of them, sharing would change lost sales from <<EX['hamad']['C']['buffer']['lost']:.1f>>\% to <<EX['hamad']['C']['buffer+share']['lost']:.1f>>\%.
 
 \subsection{Sharing needs sound ordering}
 Without safety stock the plan loses <<p('N','plan')['lost'][0]:.0f>>\% of sales even in a normal year. Adding the tuned safety stock, on average <<p('N','buffer')['stock']:.1f>> days of stock in place of <<p('N','plan')['stock']:.1f>>, removes <<abs(c('N','ordering')['rel']):.0f>>\% of the cost. No sharing scheme comes close to this. Even free and instant pooling leaves a group without safety stock at <<p('N','plan+pool')['cost'][0]:.1f>>\%.
@@ -172,6 +190,8 @@ Could a firm do without partners by holding more stock? In a one-firm disruption
 
 Partners can cover this because they can buy more. Figure~\ref{fig:rule}a varies their spare supply. The bound without stock, the weekly sum of $\min\{1-\varphi,(n-1)(\kappa-1)\}$, predicts <<fl(1.15)['fluid']:.0f>>, <<fl(1.25)['fluid']:.0f>> and <<fl(1.5)['fluid']:.0f>> days of demand saved for spare supply of 15\%, 25\% and 50\%. The simulation gives <<fl(1.15)['rec']:.0f>>, <<fl(1.25)['rec']:.0f>> and <<fl(1.5)['rec']:.0f>>. The simulated value is higher when spare supply is scarce, because partners also give stock and because sharing evens out ordinary variation. With no spare supply at all, sharing still saves <<fl(1.0)['rec']:.0f>> days, but the firm hit loses most of the gap. At 50\%, rule \eqref{eq:rule} holds for groups of three or more in any disruption, and the simulated savings equal the full gap.
 
+Figure~\ref{fig:rulemap} turns the rule into a chart and applies it to the 78 recorded disruptions. Partners with a total spare supply of 25\% of the firm's demand could have filled <<cut('units',.25):.0f>>\% of all missing supply. With 50\% they could have filled <<cut('units',.5):.0f>>\%, and the average week would have been covered in <<cut('avg',.5):.0f>>\% of the disruptions. The worst week is harder: 50\% covers it in only <<cut('worst',.5):.0f>>\% of them. This is where stock still helps.
+
 Sharing helps in short and long disruptions (Figure~\ref{fig:rule}b), but its absolute value is greatest in long ones, where own stock runs out. The partners' willingness to give matters as well. If each keeps seven days of demand for itself in place of one, cost in a one-firm disruption rises from <<rs(1)['L'][0]:.2f>>\% to <<rs(7)['L'][0]:.2f>>\%, and most of the benefit is lost.
 
 \begin{figure}[tb]
@@ -179,8 +199,13 @@ Sharing helps in short and long disruptions (Figure~\ref{fig:rule}b), but its ab
 \caption{Limits of sharing in one-firm disruptions, tuned safety stock. (a) Sales saved by sharing, against the bound for partners that have spare supply but no stock. The dashed line is the average supply gap. (b) Cost by length of the disruption.}\label{fig:rule}
 \end{figure}
 
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{figures/fig_rulemap.pdf}
+\caption{The spare supply rule. (a) Share of a constant gap that partners can fill without stock. On and above the line, rule \eqref{eq:rule} holds. The dot is the example of Section~\ref{sec:practice}. (b) The rule applied to the weekly paths of all 78 recorded disruptions. This is arithmetic on the recorded paths and not a simulation.}\label{fig:rulemap}
+\end{figure}
+
 \subsection{Who gains?}
-A partner that helps gives up stock and carries a risk. Table~\ref{tab:firm} shows the outcome for each firm when the receiver pays the purchase cost, the transfer cost and a premium. In a one-firm disruption partners gain slightly on average even with no premium, because they also receive stock when they are short. But <<100*EX['firm']['L|0']['oth_worse']:.0f>>\% of them end the year worse off. A premium of 5\% of the purchase price reduces this to <<100*EX['firm']['L|0.05']['oth_worse']:.0f>>\%, and the firm that is hit still gains <<abs(EX['firm']['L|0.05']['hit_mean']):.1f>> points. Between 5\% and 20\% both sides gain clearly. In a normal year between a quarter and two fifths of firms are slightly worse off, whatever the premium. An agreement that pays only during disruptions may therefore be easier to accept than one for daily use.
+A partner that helps gives up stock and carries a risk. Table~\ref{tab:firm} shows the outcome for each firm when the receiver pays the purchase cost, the transfer cost and a premium. In a one-firm disruption partners gain slightly on average even with no premium, because they also receive stock when they are short. But <<100*EX['firm']['L|0']['oth_worse']:.0f>>\% of them end the year worse off. A premium of 5\% of the purchase price reduces this to <<100*EX['firm']['L|0.05']['oth_worse']:.0f>>\%, and the firm that is hit still gains <<abs(EX['firm']['L|0.05']['hit_mean']):.1f>> points. Between 5\% and 20\% both sides gain clearly (Figure~\ref{fig:firms}). Above about 40\% the firm that is hit begins to lose, because premium and transfer cost together approach the cost of a lost sale. The gains are uneven by nature: the firm that is hit gains much in a long disruption, and partners gain little but regularly. In a normal year between a quarter and two fifths of firms are slightly worse off, whatever the premium. An agreement that pays only during disruptions may therefore be easier to accept than one for daily use.
 
 \begin{table}[tb]
 \centering\small
@@ -188,6 +213,12 @@ A partner that helps gives up stock and carries a risk. Table~\ref{tab:firm} sho
 <<T_firm>>
 \end{table}
 
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{figures/fig_firms.pdf}
+\caption{Gains and losses of single firms in one-firm disruptions, tuned safety stock. (a) Distribution of the change in cost for <<f"{FD['firm']['n_hit']:,}">> firms that were hit and <<f"{FD['firm']['n_partner']:,}">> partners. Negative values are gains. The axis is cut at $-22$. (b) Share of firms that end the year worse off, by premium.}\label{fig:firms}
+\end{figure}
+
+\FloatBarrier
 \subsection{Robustness}\label{sec:robust}
 Figure~\ref{fig:sens} repeats the test under <<len(SE)-1>> other settings, with all policies tuned again on the training period each time. In a one-firm disruption sharing saves between <<min(abs(s['env']['L']['rel']) for s in SE):.0f>>\% and <<max(abs(s['env']['L']['rel']) for s in SE):.0f>>\%. When all firms are hit it never saves more than <<max(abs(s['env']['C']['rel']) for s in SE):.0f>>\%. The benefit is smallest when transfers are expensive, when stock is very costly to hold, and when partners have little spare supply. An emergency supplier that is 5\% dearer than the regular one lowers the cost of a one-firm disruption by half on its own, and sharing still saves <<abs(sn('Emergency supplier, premium 0.05')['L']['rel']):.0f>>\% of the rest. For whole product departments, where demand is much smoother, sharing saves <<abs(sn('Whole product departments')['L']['rel']):.0f>>\% in a one-firm disruption and little in normal years. Without the Gulf ports the figures are <<MO['no_gulf']['base']:.2f>>\% and <<MO['no_gulf']['share']:.2f>>\%, a saving of <<100*(1-MO['no_gulf']['share']/MO['no_gulf']['base']):.0f>>\%.
 
@@ -204,7 +235,12 @@ How often disruptions occur decides what an agreement is worth in an average yea
 <<T_freq>>
 \end{table}
 
-A linear programme that minimises \eqref{eq:cost} subject to \eqref{eq:state} and the supplier limits, with all demand and supply known in advance, shows how far the policies are from the best possible result. On 120 runs with one firm hit, it reaches <<BO['L']['best']:.2f>>\% without sharing and <<BO['L']['best_share']:.2f>>\% with it, against <<BO['L']['rule']:.2f>>\% and <<BO['L']['rule_share']:.2f>>\% for the tuned policies. When all firms are hit, foresight alone would cut cost from <<BO['C']['rule']:.1f>>\% to <<BO['C']['best']:.1f>>\%, while adding sharing to foresight would save only <<BO['C']['best']-BO['C']['best_share']:.1f>> points more. Perfect foresight is not available, but the comparison suggests where to look: against a common shock, building stock early matters far more than sharing it.
+A linear programme that minimises \eqref{eq:cost} subject to \eqref{eq:state} and the supplier limits, with all demand and supply known in advance, shows how far the policies are from the best possible result (Figure~\ref{fig:foresight}). On 120 runs with one firm hit, it reaches <<BO['L']['best']:.2f>>\% without sharing and <<BO['L']['best_share']:.2f>>\% with it, against <<BO['L']['rule']:.2f>>\% and <<BO['L']['rule_share']:.2f>>\% for the tuned policies. When all firms are hit, foresight alone would cut cost from <<BO['C']['rule']:.1f>>\% to <<BO['C']['best']:.1f>>\%, while adding sharing to foresight would save only <<BO['C']['best']-BO['C']['best_share']:.1f>> points more. Perfect foresight is not available, but the comparison suggests where to look: against a common shock, building stock early matters far more than sharing it.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=\textwidth]{figures/fig_foresight.pdf}
+\caption{Tuned policies against a plan that knows all demand and supply in advance. Means over the same 120 test runs in each environment. Lighter bars cannot be reached in practice. The scales differ.}\label{fig:foresight}
+\end{figure}
 
 \subsection{Do real shops run out together?}
 In the simulation without sharing, partners hold stock above a two-day reserve that would cover <<100*p('N','buffer')['coverable']:.0f>>\% of lost sales in normal years, <<100*p('L','buffer')['coverable']:.0f>>\% when one firm is hit and <<100*p('C','buffer')['coverable']:.0f>>\% when all are. The shop records allow a check that does not depend on our model. Among <<SO['obs']/1e6:.1f>> million shop--product--hours without stock, another randomly chosen shop of the same city had the product in <<100*SO['overall']['1']:.0f>>\% of cases, and at least one of three had it in <<100*SO['overall']['3']:.0f>>\% [<<100*SO['ci3'][0]:.0f>>, <<100*SO['ci3'][1]:.0f>>] (Figure~\ref{fig:real}a). So most of these stockouts are local enough for sharing. They are not independent, however. Independence would give <<100*SO['independent']['3']:.0f>>\% for three shops, and <<100*SO['by_spread'][-1]['share']:.0f>>\% of stockouts occur when more than three quarters of the city's shops have none (Figure~\ref{fig:real}b). A model with independent shortages would overstate the value of sharing. The records show whether a product was there, not how much, so these shares are upper limits.
@@ -214,13 +250,14 @@ In the simulation without sharing, partners hold stock above a two-day reserve t
 \caption{Stockouts in 898 fresh food shops, 8:00 to 22:00, for products sold in at least four shops of a city. (a) Share of stockouts for which at least one of one, two or three other shops of the city, chosen at random, had the product. (b) Stockouts by how many of the city's shops had none.}\label{fig:real}
 \end{figure}
 
+\FloatBarrier
 \section{Discussion}
 \subsection{Implications for theory}
 Sharing between firms is usually explained by pooling: one firm's surplus meets another's shortage, and both can hold less stock. That account fits normal years, where we find a modest gain and partial substitution between stock and sharing. It does not fit disruptions. There the surplus on the shelves is soon gone, and what matters is that partners are connected to suppliers that still deliver. Sharing then works as a second source of supply, reached through a competitor. This agrees with the risk diversification argument of \citet{schmitt} and extends it from where stock is kept to who can buy. It also explains why safety stock and sharing are complements in a one-firm disruption. Stock starts the flow and spare supply keeps it going.
 
 The results also qualify claims about cooperation between competitors. Whether it makes a supply chain resilient \citep{massari,durach} depends on a condition that can be stated and measured: whether partners share the same point of failure. Evaluations that assume independent shortages, or that compare sharing with a plan without safety stock, answer a different question.
 
-\subsection{Implications for practice}
+\subsection{Implications for practice}\label{sec:practice}
 \begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
 \item \textbf{Fix ordering first.} In a normal year, tuned safety stock saved <<abs(c('N','ordering')['rel']):.0f>>\% of cost and sharing <<abs(c('N','sharing, tuned safety stock')['rel']):.0f>>\% of the rest. Sharing is weak without it.
 \item \textbf{Choose partners by supply route.} A partner that uses the same port and supplier helps little when it matters. Look for partners that use other routes.

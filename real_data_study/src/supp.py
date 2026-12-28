@@ -9,17 +9,17 @@ plan=open(W+'/PROTOCOL.md').read().replace('\\','')
 T=r'''\newif\ifblind\ifdefined\BLIND\blindtrue\else\blindfalse\fi
 \documentclass[10pt,a4paper]{article}\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}\usepackage[margin=2cm]{geometry}\usepackage{booktabs,longtable,pdflscape,enumitem,listings,amsmath}\usepackage[font=small,labelfont=bf]{caption}
 \lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,breakindent=0pt,keepspaces=true}
-\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\usepackage{graphicx}\renewcommand{\thesection}{S\arabic{section}}
 \title{\textbf{Supplementary material}\\[4pt]\large When does sharing stock protect food distributors? Evidence from recorded demand and recorded supply disruptions}\date{}
 \author{\ifblind [Author details removed for anonymous review]\else Mohamed Ayari, Andrea Tancio, Mezna Gawas, Mohammed Ali\fi}
 \begin{document}\maketitle
 \section{Changes and additions to the analysis plan}
-The plan in Section S4 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
+The plan in Section S5 was written on 28 December 2026, before any policy was run on the test years. Its tuned parameters were stored with it. The points below differ from it or were added later.
 \begin{itemize}[itemsep=1pt]
 \item Before the plan was written, an error was found on the tuning data and corrected: the forecast covered one day too many, which gave the plan without safety stock an extra day of cover.
 \item The trigger of the emergency supplier was first searched up to two days of cover, and the best value was the largest. The range was widened to ten days. Two cheaper emergency suppliers were added at the same time. The result for the planned supplier did not change.
 \item A disruption rate of 20 times the observed one was dropped, because the chances of a local and a common disruption then add to more than one.
-\item Added after the main comparisons were known: Proposition 1 and its test against spare supply, results by length of the disruption, the worst tenth of the runs, partners that keep larger reserves, runs without the Gulf ports, and the Hamad Port example.
+\item Added after the main comparisons were known: Proposition 1 and its test against spare supply, results by length of the disruption and for each disruption, the rule applied to the recorded paths, the distribution of gains between firms, the worst tenth of the runs, partners that keep larger reserves, runs without the Gulf ports, and the Hamad Port example.
 \end{itemize}
 \section{Checks}
 \begin{itemize}[itemsep=1pt]
@@ -29,6 +29,11 @@ The plan in Section S4 was written on 28 December 2026, before any policy was ru
 \item \textbf{Delivery delay in practice.} In the distributor orders from Bangladesh, the average backlog corresponds to a delay of @@DL@@ days for the median product (quartiles @@D1@@ and @@D3@@). The lead times tested here are 3 to 28 days.
 \item \textbf{Lower bound.} On 120 test runs in each environment, no policy costs less than the plan with perfect knowledge, and sharing never raises the cost of that plan.
 \end{itemize}
+\section{Additional figures}
+\begin{figure}[h!]\centering\includegraphics[width=.86\textwidth]{figures/figS_runs.pdf}\caption{Lost sales of the group in all 1,855 test runs of each environment. The further left a curve, the better.}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=.86\textwidth]{figures/figS_tuning.pdf}\caption{Choice of the parameters on the tuning data. The chosen values are marked. Cost is the expected cost of a year in \% of purchase cost. Without sharing it is @@NONE@@\%.}\end{figure}
+\begin{figure}[h!]\centering\includegraphics[width=.86\textwidth]{figures/figS_variability.pdf}\caption{Variability of 178 store series used here and of recorded distributor orders for 27 products in Bangladesh. Days on which the company was closed make daily orders look more variable, so the weekly comparison is the fairer one.}\end{figure}
+\clearpage
 \begin{landscape}
 \section{Full results}
 \begin{longtable}{@{}lrrrrrrr@{}}
@@ -54,6 +59,7 @@ $k$ & Stock & Lost & Lost, sh. & Cost & Cost, sh. & Stock & Lost & Lost, sh. & C
 import re
 g=re.search(r'over 900 comparisons: ([\d.e+-]+)',open(W+'/out/recheck.txt').read()).group(1);m=float(g);e=0
 while m<1:m*=10;e+=1
+T=T.replace('@@NONE@@',f"{J('figdata')['tune']['none']:.3f}")
 _d=J('orders')['delay_days']
 for _k,_v in zip(('@@D1@@','@@DL@@','@@D3@@'),_d):T=T.replace(_k,f'{_v:.1f}')
 open(W+'/paper/supplement.tex','w').write(T.replace('@@GAP@@',f'${m:.0f}\\times10^{{-{e}}}$'));open(W+'/paper/supplement_blinded.tex','w').write('\\def\\BLIND{1}\\input{supplement.tex}\n')
