@@ -1,0 +1,6 @@
+{
+  "name": "ZAD",
+  "description": "ZAD ALKHALEEJ Enterprise Food Resilience Intelligence Platform mockup for five essential commodities (Rice, Sugar, Cooking Oil, Wheat Flour, Milk UHT) featuring ACAFCO 2.0, Ni'mah conditional sharing, ThermoReserve FEFO tracking, and G5 400-path evidence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
